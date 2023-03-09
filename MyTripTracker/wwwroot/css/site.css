@@ -2,11 +2,7 @@ html {
   font-size: 14px;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
+
 
 html {
   position: relative;
@@ -20,16 +16,16 @@ body {
 #nav-bar {
     height: 30%;
     background-color: #34aba2;
-    column-gap: 0.5em;
-    align-items: center;
+    column-gap: 1.5em;
+    align-items: center; /* new */
+    justify-items: center;
     height: 100%;
     display: grid;
-    grid-template-columns: 3% max-content max-content max-content max-content max-content max-content auto;
+    grid-template-columns: 3% max-content max-content max-content max-content max-content auto;
 }
 
 
 #nav-bar a:link, #nav-bar a:visited {
-        text-align: center;
         text-decoration: none;
         color: white;
         padding: 5px;
@@ -40,32 +36,31 @@ img#logo {
     width: 80%;
     padding: 10%;
     max-width: 100px;
-    grid-column-start: 2;
-    text-align: center;
+    justify-self: end;
 }
 
-@media only screen and (max-width: 800px) {
+#logo-text {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    grid-column-start: 2;
+    align-items: center; /* new */
+    justify-items: left;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+@media only screen and (max-width: 768px) {
 
     #nav-bar {
         grid-template-columns: minmax(max-content, 100%);
     }
-    img#logo {
+    #logo-text {
         grid-column-start: 1;
         margin: auto;
     }
 
 }
-
-/*.nav-bar-text {
-    border: 1px solid red;
-    display: block;
-    margin-top: auto;
-    margin-bottom: auto;
-    color: white;
-    font-size: 120%;
-}
-
-.nav-bar-buttons a:hover {
-    text-decoration: none;
-    color: white;
-}*/
