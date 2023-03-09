@@ -1,0 +1,72 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+#nav-bar {
+    height: 30%;
+    background-color: #34aba2;
+    border: 1px solid orange;
+    column-gap: 2.5em;
+    align-items: center;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 8% minmax(max-content, 10%) minmax(max-content, 10%) minmax(max-content, 10%) minmax(max-content, 10%) minmax(max-content, 10%) minmax(max-content, 10%) auto;
+}
+
+
+#nav-bar a:link, #nav-bar a:visited {
+        border: 1px solid green;
+        text-align: center;
+        text-decoration: none;
+        color: white;
+        padding: 5px;
+}
+
+img#logo {
+    display: block;
+    width: 100%;
+    max-width: 100px;
+    grid-column-start: 2;
+    text-align: center;
+}
+
+@media only screen and (max-width: 800px) {
+
+    #nav-bar {
+        grid-template-columns: minmax(max-content, 100%);
+    }
+    img#logo {
+        grid-column-start: 1;
+        margin: auto;
+    }
+
+}
+
+/*.nav-bar-text {
+    border: 1px solid red;
+    display: block;
+    margin-top: auto;
+    margin-bottom: auto;
+    color: white;
+    font-size: 120%;
+}
+
+.nav-bar-buttons a:hover {
+    text-decoration: none;
+    color: white;
+}*/

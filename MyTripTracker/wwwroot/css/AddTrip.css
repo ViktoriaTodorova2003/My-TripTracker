@@ -1,0 +1,34 @@
+﻿
+
+h1 {
+    margin-top: 3%;
+}
+
+.table-add-trip {
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 0.9em;   
+}
+
+.right-cell {
+    text-align: right;  
+}
+
+.input-here {
+    width: 70%;
+    color: red;
+}
+
+.form {
+display: grid;
+width: 30%;
+}
+
+#yacht {
+    z-index:-30;
+    display: grid;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    right: 0;
+}
