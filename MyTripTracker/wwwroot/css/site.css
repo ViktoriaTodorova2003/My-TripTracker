@@ -20,17 +20,15 @@ body {
 #nav-bar {
     height: 30%;
     background-color: #34aba2;
-    border: 1px solid orange;
-    column-gap: 2.5em;
+    column-gap: 0.5em;
     align-items: center;
     height: 100%;
     display: grid;
-    grid-template-columns: 8% minmax(max-content, 10%) minmax(max-content, 10%) minmax(max-content, 10%) minmax(max-content, 10%) minmax(max-content, 10%) minmax(max-content, 10%) auto;
+    grid-template-columns: 3% max-content max-content max-content max-content max-content max-content auto;
 }
 
 
 #nav-bar a:link, #nav-bar a:visited {
-        border: 1px solid green;
         text-align: center;
         text-decoration: none;
         color: white;
@@ -39,7 +37,8 @@ body {
 
 img#logo {
     display: block;
-    width: 100%;
+    width: 80%;
+    padding: 10%;
     max-width: 100px;
     grid-column-start: 2;
     text-align: center;
