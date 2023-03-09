@@ -1,0 +1,41 @@
+﻿@page
+@model MyTripTracker.Pages.AddTripModel
+@{
+}
+
+<head>
+	<link rel="stylesheet" href="~/css/AddTrip.css" asp-append-version="true" />
+</head>
+
+<body>
+	<h1>Here you can fill in the details of your trip</h1>
+	<form class="form" method="post">
+		<table class="table-add-trip">
+			<tr>
+				<td>Destination:</td>
+				<td class="right-cell">
+					<input asp-for="Trip.Destination" class="input-here"/>
+				</td>
+			</tr>
+			<tr>
+				<td>Hotel:</td>
+				<td class="right-cell">
+					<input asp-for="Trip.Hotel" class="input-here" />
+			</tr>
+			<tr>
+				<td>Landmarks:</td>
+				<td class="right-cell">
+					<input asp-for="Trip.Landmarks" class="input-here" />
+				</td>
+			</tr>
+			<tr>
+				<td>Rating (0-5):</td>
+				<td class="right-cell">
+					<input asp-for="Trip.Rating" class="input-here" />
+				</td>
+			</tr>
+		</table>
+		<input type="submit" value="Submit">
+	</form>
+	<img id="yacht" src="~/photos/yacht.png" />
+</body>
