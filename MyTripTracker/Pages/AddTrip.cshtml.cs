@@ -13,10 +13,13 @@ namespace MyTripTracker.Pages
 
 		public void OnPost()
 		{
-            System.Console.WriteLine(this.Trip.Destination);
-            System.Console.WriteLine(this.Trip.Hotel);
-			System.Console.WriteLine(this.Trip.Landmarks);
-			System.Console.WriteLine(this.Trip.Rating);
+            if (ModelState.IsValid)
+            {
+                System.Console.WriteLine(this.Trip.Destination);
+                System.Console.WriteLine(this.Trip.Hotel);
+			    System.Console.WriteLine(this.Trip.Landmarks);
+			    System.Console.WriteLine(this.Trip.Rating);
+			}
 		}
 	}
 }

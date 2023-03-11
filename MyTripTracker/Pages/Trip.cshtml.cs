@@ -1,4 +1,5 @@
 ﻿using System.Reflection.Metadata;
+using System.ComponentModel.DataAnnotations;
 
 namespace MyTripTracker.Pages
 {
@@ -15,10 +16,14 @@ namespace MyTripTracker.Pages
             Rating = rating;
         }
 
+        [Required]
         public string Destination { get; set; }
-        public string Hotel { get; set; }
-        public string Landmarks { get; set; }
-        public int Rating { get; set; }
+		[Required]
+		public string Hotel { get; set; }
+		[Required]
+		public string Landmarks { get; set; }
+		[Required]
+		public int Rating { get; set; }
 
         public string GetInfo()
         {

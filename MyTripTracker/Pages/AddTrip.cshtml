@@ -5,6 +5,7 @@
 
 <head>
 	<link rel="stylesheet" href="~/css/AddTrip.css" asp-append-version="true" />
+	<partial name="_ValidationScriptsPartial" />
 </head>
 
 <body>
@@ -13,25 +14,29 @@
 		<table class="table-add-trip">
 			<tr>
 				<td>Destination:</td>
+				<span style="color:red" asp-validation-for="Trip.Destination"></span>
 				<td class="right-cell">
 					<input asp-for="Trip.Destination" class="input-here"/>
 				</td>
 			</tr>
 			<tr>
 				<td>Hotel:</td>
+				<span style="color:red" asp-validation-for="Trip.Hotel"></span>
 				<td class="right-cell">
 					<input asp-for="Trip.Hotel" class="input-here" />
 			</tr>
 			<tr>
 				<td>Landmarks:</td>
+				<span style="color:red" asp-validation-for="Trip.Landmarks"></span>
 				<td class="right-cell">
 					<input asp-for="Trip.Landmarks" class="input-here" />
 				</td>
 			</tr>
 			<tr>
 				<td>Rating (0-5):</td>
+				<span style="color:red" asp-validation-for="Trip.Rating"></span>
 				<td class="right-cell">
-					<input asp-for="Trip.Rating" class="input-here" />
+					<input asp-for="Trip.Rating" class="input-here" min="0" max="5" />
 				</td>
 			</tr>
 		</table>
