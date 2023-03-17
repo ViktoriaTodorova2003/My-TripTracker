@@ -3,20 +3,21 @@
 @{
 }
 
-<head>
-	<link rel="stylesheet" href="~/css/AddTrip.css" asp-append-version="true" />
-	<partial name="_ValidationScriptsPartial" />
-</head>
+@*
+	<partial name="_ValidationScriptsPartial" />*@
 
-<body>
+
+
 	<h1>Here you can fill in the details of your trip</h1>
 	<form class="form" method="post">
 		<table class="table-add-trip">
 			<tr>
 				<td>Destination:</td>
-				<span style="color:red" asp-validation-for="Trip.Destination"></span>
 				<td class="right-cell">
 					<input asp-for="Trip.Destination" class="input-here"/>
+					<br/>
+					<span style="color:red" asp-validation-for="Trip.Destination"></span>
+
 				</td>
 			</tr>
 			<tr>
@@ -43,4 +44,7 @@
 		<input type="submit" value="Submit">
 	</form>
 	<img id="yacht" src="~/photos/yacht.png" />
-</body>
+
+<script src="~/lib/jquery/dist/jquery.js"></script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>

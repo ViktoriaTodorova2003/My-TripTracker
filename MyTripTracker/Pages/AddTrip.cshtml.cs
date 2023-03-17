@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using MyTripTrackerLibrary.Model;
 
 namespace MyTripTracker.Pages
 {
@@ -7,8 +8,10 @@ namespace MyTripTracker.Pages
     {
         [BindProperty]
         public Trip Trip { get; set; }
+
         public void OnGet()
         {
+
         }
 
 		public void OnPost()
