@@ -11,6 +11,16 @@ namespace MyTripTrackerLibrary.Storage
 	public class DatabaseManager
 	{
 		const string DatabaseConnection = "server=mssqlstud.fhict.local;database=dbi500564_i500564vt;uid=dbi500564_i500564vt;password=Jck8skU3Xw;";
+		UserRepository userRepository;
+
+		public UserRepository GetUserRepository()
+		{
+			if (this.userRepository == null)
+			{
+				this.userRepository = new UserRepository();
+			}
+			return this.userRepository;
+		}
 
 		public void AddTrip( )
 		{

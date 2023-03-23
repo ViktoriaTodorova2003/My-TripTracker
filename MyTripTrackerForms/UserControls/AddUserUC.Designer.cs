@@ -31,9 +31,9 @@
 			this.label1 = new System.Windows.Forms.Label();
 			this.label2 = new System.Windows.Forms.Label();
 			this.label4 = new System.Windows.Forms.Label();
-			this.textBox1 = new System.Windows.Forms.TextBox();
-			this.textBox2 = new System.Windows.Forms.TextBox();
-			this.textBox3 = new System.Windows.Forms.TextBox();
+			this.tbName = new System.Windows.Forms.TextBox();
+			this.tbPassword = new System.Windows.Forms.TextBox();
+			this.tbEmail = new System.Windows.Forms.TextBox();
 			this.btnCreateUser = new System.Windows.Forms.Button();
 			this.SuspendLayout();
 			// 
@@ -67,26 +67,26 @@
 			this.label4.TabIndex = 3;
 			this.label4.Text = "Password:";
 			// 
-			// textBox1
+			// tbName
 			// 
-			this.textBox1.Location = new System.Drawing.Point(275, 72);
-			this.textBox1.Name = "textBox1";
-			this.textBox1.Size = new System.Drawing.Size(187, 27);
-			this.textBox1.TabIndex = 4;
+			this.tbName.Location = new System.Drawing.Point(275, 72);
+			this.tbName.Name = "tbName";
+			this.tbName.Size = new System.Drawing.Size(187, 27);
+			this.tbName.TabIndex = 4;
 			// 
-			// textBox2
+			// tbPassword
 			// 
-			this.textBox2.Location = new System.Drawing.Point(275, 132);
-			this.textBox2.Name = "textBox2";
-			this.textBox2.Size = new System.Drawing.Size(187, 27);
-			this.textBox2.TabIndex = 5;
+			this.tbPassword.Location = new System.Drawing.Point(275, 132);
+			this.tbPassword.Name = "tbPassword";
+			this.tbPassword.Size = new System.Drawing.Size(187, 27);
+			this.tbPassword.TabIndex = 5;
 			// 
-			// textBox3
+			// tbEmail
 			// 
-			this.textBox3.Location = new System.Drawing.Point(275, 193);
-			this.textBox3.Name = "textBox3";
-			this.textBox3.Size = new System.Drawing.Size(187, 27);
-			this.textBox3.TabIndex = 6;
+			this.tbEmail.Location = new System.Drawing.Point(275, 193);
+			this.tbEmail.Name = "tbEmail";
+			this.tbEmail.Size = new System.Drawing.Size(187, 27);
+			this.tbEmail.TabIndex = 6;
 			// 
 			// btnCreateUser
 			// 
@@ -106,9 +106,9 @@
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
 			this.Controls.Add(this.btnCreateUser);
-			this.Controls.Add(this.textBox3);
-			this.Controls.Add(this.textBox2);
-			this.Controls.Add(this.textBox1);
+			this.Controls.Add(this.tbEmail);
+			this.Controls.Add(this.tbPassword);
+			this.Controls.Add(this.tbName);
 			this.Controls.Add(this.label4);
 			this.Controls.Add(this.label2);
 			this.Controls.Add(this.label1);
@@ -124,9 +124,9 @@
 		private Label label1;
 		private Label label2;
 		private Label label4;
-		private TextBox textBox1;
-		private TextBox textBox2;
-		private TextBox textBox3;
+		private TextBox tbName;
+		private TextBox tbPassword;
+		private TextBox tbEmail;
 		private Button btnCreateUser;
 	}
 }

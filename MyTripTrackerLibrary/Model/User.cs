@@ -9,21 +9,30 @@ namespace MyTripTrackerLibrary.Model
 	public class User
 	{
 		int id;
-		string name;
-		string email;
-		string password;
+		public string Name { get; set; }
+		public string Email { get; set; }
+		public string Password { get; set; }
 
-		public User(int id, string name, string email, string password) 
+		public User(string name, string email, string password) 
 		{
-			this.id = id;
-			this.name = name;
-			this.email = email;
-			this.password = password;
+
+			this.Name = name;
+			this.Email = email;
+			this.Password = password;
 		}
 
-		public void AddUser(int id, string name, string email, string password )
+		public int Id { get { return id; } }
+
+		public string GetSearchBarInfo()
 		{
-			User user = new User(id, name, email, password);
+			return $"{Id}, {Name}, {Email}";
 		}
+
+
+
+/*		public void AddUser(string name, string email, string password )
+		{
+			User user = new User(name, email, password);
+		}*/
 	}
 }

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MyTripTrackerLibrary.Service;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,16 +13,23 @@ namespace MyTripTrackerForms.UserControls
 {
 	public partial class AddUserUC : UserControl
 	{
-		public AddUserUC()
+		UserManager userManager;
+		public AddUserUC(UserManager userManager)
 		{
 			InitializeComponent();
+			this.userManager = userManager;
+
 			btnCreateUser.FlatStyle = FlatStyle.Flat;
 			btnCreateUser.FlatAppearance.BorderSize = 0;
 		}
 
 		private void btnCreateUser_Click(object sender, EventArgs e)
 		{
+			userManager.AddUser(tbName.Text, tbEmail.Text, tbPassword.Text);
 
+			tbName.Text = string.Empty;
+			tbEmail.Text = string.Empty;
+			tbPassword.Text = string.Empty;
 		}
 	}
 }

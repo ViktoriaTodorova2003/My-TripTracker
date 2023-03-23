@@ -30,6 +30,7 @@
 		{
 			this.logoBar = new System.Windows.Forms.Panel();
 			this.panel2 = new System.Windows.Forms.Panel();
+			this.btnViewUsers = new System.Windows.Forms.Button();
 			this.btnAddUser = new System.Windows.Forms.Button();
 			this.panel1 = new System.Windows.Forms.Panel();
 			this.panel2.SuspendLayout();
@@ -46,11 +47,24 @@
 			// panel2
 			// 
 			this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(42)))), ((int)(((byte)(42)))), ((int)(((byte)(42)))));
+			this.panel2.Controls.Add(this.btnViewUsers);
 			this.panel2.Controls.Add(this.btnAddUser);
 			this.panel2.Location = new System.Drawing.Point(-1, 57);
 			this.panel2.Name = "panel2";
 			this.panel2.Size = new System.Drawing.Size(175, 395);
 			this.panel2.TabIndex = 1;
+			// 
+			// btnViewUsers
+			// 
+			this.btnViewUsers.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(42)))), ((int)(((byte)(42)))), ((int)(((byte)(42)))));
+			this.btnViewUsers.ForeColor = System.Drawing.Color.White;
+			this.btnViewUsers.Location = new System.Drawing.Point(-2, 48);
+			this.btnViewUsers.Name = "btnViewUsers";
+			this.btnViewUsers.Size = new System.Drawing.Size(177, 53);
+			this.btnViewUsers.TabIndex = 1;
+			this.btnViewUsers.Text = "View Users";
+			this.btnViewUsers.UseVisualStyleBackColor = false;
+			this.btnViewUsers.Click += new System.EventHandler(this.btnViewUsers_Click);
 			// 
 			// btnAddUser
 			// 
@@ -93,5 +107,6 @@
 		private Panel panel2;
 		private Button btnAddUser;
 		private Panel panel1;
+		private Button btnViewUsers;
 	}
 }
