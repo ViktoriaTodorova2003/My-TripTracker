@@ -1,4 +1,4 @@
-﻿using MyTripTrackerLibrary.Model;
+﻿//using MyTripTrackerLibrary.Model;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -6,9 +6,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace MyTripTrackerLibrary.Storage
+namespace DatabaseLibrary.Storage
 {
-	public class TripRepository
+/*	public class TripRepository
 	{
 
 		public List<Trip> GetAllTrips()
@@ -28,11 +28,11 @@ namespace MyTripTrackerLibrary.Storage
 				Console.WriteLine(dr["Destination"].ToString());
 				Console.WriteLine(dr["Rating"].ToString());
 
-				var trip = new Trip(dr["Destination"].ToString(), dr["Hotel"].ToString(), dr["Landmarks"].ToString(), 0/*(int)dr["Rating"]*/);
+				var trip = new Trip(dr["Destination"].ToString(), dr["Hotel"].ToString(), dr["Landmarks"].ToString(), 0*//*(int)dr["Rating"]*//*);
 				allTrips.Add(trip);
 			}
 			conn.Close();
 			return allTrips;
 		}
-	}
+	}*/
 }

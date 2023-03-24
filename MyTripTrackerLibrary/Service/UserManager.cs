@@ -1,12 +1,12 @@
-﻿using MyTripTrackerLibrary.Storage;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using MyTripTrackerLibrary.Model;
 using System.Data.SqlClient;
-using MyTripTrackerLibrary.Interfaces;
+using DatabaseLibrary.Interfaces;
+using DatabaseLibrary.Storage;
 
 namespace MyTripTrackerLibrary.Service
 {
@@ -39,12 +39,12 @@ namespace MyTripTrackerLibrary.Service
 
 		public void AddUser(string name, string email, string password)
 		{
-			User user = new User(name, email, password);
+			//User user = new User(name, email, password);
 			UserRepository userRepository = databaseManager.GetUserRepository();
-			userRepository.CreateUser(user);
+			userRepository.CreateUser(name, email, password);
 		}
 
-		public void DeleteUser(string idAndEmail)
+		/*public void DeleteUser(string idAndEmail)
 		{
 			SetSelectedUser(idAndEmail);
 			UserRepository userRepository = databaseManager.GetUserRepository();
@@ -66,7 +66,7 @@ namespace MyTripTrackerLibrary.Service
 				users.Add(user);
 			}
 			return users;
-		}
+		}*/
 
 	}
 }

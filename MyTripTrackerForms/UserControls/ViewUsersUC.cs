@@ -35,16 +35,16 @@ namespace MyTripTrackerForms.UserControls
 
 		private void ViewUsersUC_Load(object sender, EventArgs e)
 		{
-			lbUsers.Items.Clear();
+/*			lbUsers.Items.Clear();
 			foreach (User u in userManager.GetUsers())
 			{
 				lbUsers.Items.Add($"({u.Id}) {u.Email}");
-			}
+			}*/
 		}
 
 		private void btnSearch_Click(object sender, EventArgs e)
 		{
-			lbUsers.Items.Clear();
+/*			lbUsers.Items.Clear();
 			foreach (User u in this.userManager.GetUsers())
 			{
 				if (u.GetSearchBarInfo().ToLower().Contains(tbSearchBar.Text.ToLower()))
@@ -56,26 +56,26 @@ namespace MyTripTrackerForms.UserControls
 			if (lbUsers.Items.Count == 0)
 			{
 				MessageBox.Show("No such user was found");
-			}
+			}*/
 		}
 
 		private void btnShowAll_Click(object sender, EventArgs e)
 		{
-			lbUsers.Items.Clear();
+/*			lbUsers.Items.Clear();
 			foreach (User u in userManager.GetUsers())
 			{
 				lbUsers.Items.Add($"({u.Id}) {u.Email}");
-			}
+			}*/
 		}
 
 		private void btnDelete_Click(object sender, EventArgs e)
 		{
-			userManager.DeleteUser(lbUsers.Text);
+/*			userManager.DeleteUser(lbUsers.Text);
 			lbUsers.Items.Clear();
 			foreach (User u in userManager.GetUsers())
 			{
 				lbUsers.Items.Add($"({u.Id}) {u.Email}");
-			}
+			}*/
 		}
 
 		private void btnEdit_Click(object sender, EventArgs e)

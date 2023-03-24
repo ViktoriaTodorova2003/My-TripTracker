@@ -1,15 +1,15 @@
-﻿using MyTripTrackerLibrary.Storage;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using DatabaseLibrary.Storage;
 
-namespace MyTripTrackerLibrary.Interfaces
+namespace DatabaseLibrary.Interfaces
 {
 	public interface IStorageManager
 	{
 		public UserRepository GetUserRepository();
-		public TripRepository GetTripRepository();
+		//public TripRepository GetTripRepository();
 	}
 }

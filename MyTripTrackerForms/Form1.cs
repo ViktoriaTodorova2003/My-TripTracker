@@ -1,8 +1,8 @@
 using System.Windows.Forms;
 using MyTripTrackerForms.UserControls;
 using MyTripTrackerLibrary.Service;
-using MyTripTrackerLibrary.Storage;
-using MyTripTrackerLibrary.Interfaces;
+using DatabaseLibrary.Storage;
+using DatabaseLibrary.Interfaces;
 
 namespace MyTripTrackerForms
 {

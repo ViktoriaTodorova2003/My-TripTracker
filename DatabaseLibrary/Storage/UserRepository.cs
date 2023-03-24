@@ -4,29 +4,27 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using MyTripTrackerLibrary.Interfaces;
-using MyTripTrackerLibrary.Model;
+using DatabaseLibrary.Interfaces;
+//using MyTripTrackerLibrary.Model;
 
-namespace MyTripTrackerLibrary.Storage
+namespace DatabaseLibrary.Storage
 {
 	public class UserRepository
 	{
-
-
-		public void CreateUser(User user)
+		public void CreateUser(string name, string email, string password)
 		{
 			var conn = DBconnection.GetConnection();
 			string sql = "INSERT INTO [User] (Name, Email, Password) VALUES (@name, @email, @password)";
 			SqlCommand cmd = new SqlCommand(sql, conn);
-			cmd.Parameters.AddWithValue("@name", user.Name);
-			cmd.Parameters.AddWithValue("@email", user.Email);
-			cmd.Parameters.AddWithValue("@password", user.Password);
+			cmd.Parameters.AddWithValue("@name", name);
+			cmd.Parameters.AddWithValue("@email", email);
+			cmd.Parameters.AddWithValue("@password", password);
 			conn.Open();
 			int effectedRows = cmd.ExecuteNonQuery();
 			conn.Close();
 		}
 
-		public void RemoveUser(User toBeDeleted)
+/*		public void RemoveUser(User toBeDeleted)
 		{		
 			string sql = "DELETE FROM [User] WHERE Email= @userEmail;";
 			var conn = DBconnection.GetConnection();
@@ -66,6 +64,6 @@ namespace MyTripTrackerLibrary.Storage
 			}
 			conn.Close();
 			return allUsers;
-		}
+		}*/
 	}
 }
