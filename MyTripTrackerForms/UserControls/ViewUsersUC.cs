@@ -71,6 +71,11 @@ namespace MyTripTrackerForms.UserControls
 		private void btnDelete_Click(object sender, EventArgs e)
 		{
 			userManager.DeleteUser(lbUsers.Text);
+			lbUsers.Items.Clear();
+			foreach (User u in userManager.GetUsers())
+			{
+				lbUsers.Items.Add($"({u.Id}) {u.Email}");
+			}
 		}
 
 		private void btnEdit_Click(object sender, EventArgs e)

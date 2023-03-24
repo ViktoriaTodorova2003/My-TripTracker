@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MyTripTrackerLibrary.Interfaces;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,7 +9,8 @@ namespace MyTripTrackerLibrary.Model
 {
 	public class User
 	{
-		int id;
+
+		public int Id { get; set; } 
 		public string Name { get; set; }
 		public string Email { get; set; }
 		public string Password { get; set; }
@@ -20,8 +22,6 @@ namespace MyTripTrackerLibrary.Model
 			this.Email = email;
 			this.Password = password;
 		}
-
-		public int Id { get { return id; } }
 
 		public string GetSearchBarInfo()
 		{

@@ -6,16 +6,17 @@ using System.Text;
 using System.Threading.Tasks;
 using MyTripTrackerLibrary.Model;
 using System.Data.SqlClient;
+using MyTripTrackerLibrary.Interfaces;
 
 namespace MyTripTrackerLibrary.Service
 {
 	public class UserManager
 	{
-		DatabaseManager databaseManager;
+		IStorageManager databaseManager;
 		List<User> users = new List<User>();
 		User selectedUser;
 
-		public UserManager(DatabaseManager databaseManager) 
+		public UserManager(IStorageManager databaseManager) 
 		{
 			this.databaseManager = databaseManager;
 		}

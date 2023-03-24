@@ -2,12 +2,13 @@ using System.Windows.Forms;
 using MyTripTrackerForms.UserControls;
 using MyTripTrackerLibrary.Service;
 using MyTripTrackerLibrary.Storage;
+using MyTripTrackerLibrary.Interfaces;
 
 namespace MyTripTrackerForms
 {
 	public partial class AdminMain : Form
 	{
-		DatabaseManager databaseManger;
+		IStorageManager databaseManger;
 		UserManager userManager;
 
 		public AdminMain()

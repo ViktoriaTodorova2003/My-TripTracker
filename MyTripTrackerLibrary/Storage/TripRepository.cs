@@ -1,0 +1,38 @@
+﻿using MyTripTrackerLibrary.Model;
+using System;
+using System.Collections.Generic;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace MyTripTrackerLibrary.Storage
+{
+	public class TripRepository
+	{
+
+		public List<Trip> GetAllTrips()
+		{
+			var conn = DBconnection.GetConnection();
+			List<Trip> allTrips = new List<Trip>();
+			//SqlConnection conn = new SqlConnection(DatabaseConnection);
+			string sql = "SELECT Id, UserId, Destination, Type, Hotel, Landmarks, Rating FROM Trip";
+			SqlCommand cmd = new SqlCommand(sql, conn);
+
+			conn.Open();
+			Object result = cmd.ExecuteScalar();
+			SqlDataReader dr = cmd.ExecuteReader();
+			while (dr.Read())
+			{
+				Console.WriteLine(dr["Id"].ToString());
+				Console.WriteLine(dr["Destination"].ToString());
+				Console.WriteLine(dr["Rating"].ToString());
+
+				var trip = new Trip(dr["Destination"].ToString(), dr["Hotel"].ToString(), dr["Landmarks"].ToString(), 0/*(int)dr["Rating"]*/);
+				allTrips.Add(trip);
+			}
+			conn.Close();
+			return allTrips;
+		}
+	}
+}

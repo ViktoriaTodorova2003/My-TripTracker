@@ -5,13 +5,15 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Data.SqlClient;
 using MyTripTrackerLibrary.Model;
+using MyTripTrackerLibrary.Interfaces;
 
 namespace MyTripTrackerLibrary.Storage
 {
-	public class DatabaseManager
+	public class DatabaseManager : IStorageManager
 	{
 		const string DatabaseConnection = "server=mssqlstud.fhict.local;database=dbi500564_i500564vt;uid=dbi500564_i500564vt;password=Jck8skU3Xw;";
 		UserRepository userRepository;
+		TripRepository tripRepository;
 
 		public UserRepository GetUserRepository()
 		{
@@ -22,29 +24,13 @@ namespace MyTripTrackerLibrary.Storage
 			return this.userRepository;
 		}
 
-		public void AddTrip( )
+		public TripRepository GetTripRepository()
 		{
-
-		}
-
-		public List<Trip> GetAllTrips()
-		{
-			List<Trip> allTrips = new List<Trip>();
-			SqlConnection conn = new SqlConnection(DatabaseConnection);
-			string sql = "SELECT Id, UserId, Destination, Type, Hotel, Landmarks, Rating FROM Trip";
-			SqlCommand cmd = new SqlCommand(sql, conn);
-
-			conn.Open();
-			Object result = cmd.ExecuteScalar();
-			SqlDataReader dr = cmd.ExecuteReader();
-			while (dr.Read())
+			if (this.tripRepository == null)
 			{
-				Console.WriteLine(dr["Id"].ToString());
-				Console.WriteLine(dr["Destination"].ToString());
-				Console.WriteLine(dr["Rating"].ToString());
+				this.tripRepository = new TripRepository();
 			}
-			conn.Close();
-			return allTrips;
+			return this.tripRepository;
 		}
 
 	}

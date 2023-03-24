@@ -4,13 +4,15 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using MyTripTrackerLibrary.Interfaces;
 using MyTripTrackerLibrary.Model;
 
 namespace MyTripTrackerLibrary.Storage
 {
 	public class UserRepository
 	{
-		
+
+
 		public void CreateUser(User user)
 		{
 			var conn = DBconnection.GetConnection();
@@ -35,7 +37,6 @@ namespace MyTripTrackerLibrary.Storage
 			conn.Close();
 		}
 
-		//Not Working Yet
 		public void UpdateUser(User toBeUpdated, string newName, string newPassword)
 		{
 			string sql = "UPDATE [User] SET Name = @name, Password = @password WHERE Email= @userEmail;";
@@ -59,7 +60,9 @@ namespace MyTripTrackerLibrary.Storage
 			List<User> allUsers = new List<User>();
 			while (dr.Read())
 			{
-				allUsers.Add(new User(dr[1].ToString(), dr[2].ToString(), dr[3].ToString()));
+				var user = new User(dr[1].ToString(), dr[2].ToString(), dr[3].ToString());
+				user.Id = (int)dr[0];
+				allUsers.Add(user);
 			}
 			conn.Close();
 			return allUsers;
