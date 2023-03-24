@@ -35,9 +35,9 @@ namespace MyTripTrackerForms
 
 		private void btnUpdate_Click(object sender, EventArgs e)
 		{
-/*			userManager.EditUser(tbName.Text, tbPassword.Text);
+			userManager.EditUser(tbName.Text, tbPassword.Text);
 			uc.Refresh();
-			this.Close();*/
+			this.Close();
 		}
 	}
 }

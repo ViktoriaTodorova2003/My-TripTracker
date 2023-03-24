@@ -37,36 +37,38 @@ namespace MyTripTrackerLibrary.Service
 			return selectedUser;
 		}
 
-		public void AddUser(string name, string email, string password)
+		public User AddUser(string name, string email, string password)
 		{
-			//User user = new User(name, email, password);
+			User user = new User(null, name, email, password);
 			UserRepository userRepository = databaseManager.GetUserRepository();
 			userRepository.CreateUser(name, email, password);
+			return user;
 		}
 
-		/*public void DeleteUser(string idAndEmail)
+		public void DeleteUser(string idAndEmail)
 		{
 			SetSelectedUser(idAndEmail);
 			UserRepository userRepository = databaseManager.GetUserRepository();
-			userRepository.RemoveUser(selectedUser);
+			userRepository.RemoveUser(selectedUser.Id);
 		}
 
-		public void EditUser( string newName, string newPassword)
+		public void EditUser(string newName, string newPassword)
 		{
 			UserRepository userRepository = databaseManager.GetUserRepository();
-			userRepository.UpdateUser(selectedUser, newName, newPassword);
+			userRepository.UpdateUser(selectedUser.Id, newName, newPassword);
 		}
 
 		public List<User> GetUsers()
 		{
 			users.Clear();
 			UserRepository userRepository = databaseManager.GetUserRepository();
-			foreach (User user in userRepository.DisplayUsers()) 
+			foreach (Dictionary<string, string> userString in userRepository.GetUsers())
 			{
+				User user = new User(int.Parse(userString["id"]), userString["name"], userString["email"], userString["password"]);
 				users.Add(user);
 			}
 			return users;
-		}*/
+		}
 
 	}
 }
