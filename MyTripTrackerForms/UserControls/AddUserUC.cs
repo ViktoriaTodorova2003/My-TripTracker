@@ -14,6 +14,8 @@ namespace MyTripTrackerForms.UserControls
 	public partial class AddUserUC : UserControl
 	{
 		UserManager userManager;
+		ServiceValidator serviceValidator = new ServiceValidator();
+
 		public AddUserUC(UserManager userManager)
 		{
 			InitializeComponent();
@@ -25,11 +27,23 @@ namespace MyTripTrackerForms.UserControls
 
 		private void btnCreateUser_Click(object sender, EventArgs e)
 		{
-			userManager.AddUser(tbName.Text, tbEmail.Text, tbPassword.Text);
+			try
+			{
+				this.serviceValidator.ValidateFilledFields(tbName.Text);
+				this.serviceValidator.ValidateFilledFields(tbEmail.Text);
+				this.serviceValidator.ValidateFilledFields(tbPassword.Text);
+				this.serviceValidator.ValidatePassword(tbPassword.Text);
 
-			tbName.Text = string.Empty;
-			tbEmail.Text = string.Empty;
-			tbPassword.Text = string.Empty;
+				userManager.AddUser(tbName.Text, tbEmail.Text, tbPassword.Text);
+
+				tbName.Text = string.Empty;
+				tbEmail.Text = string.Empty;
+				tbPassword.Text = string.Empty;
+			}
+			catch (InvalidDataException ex)
+			{
+				MessageBox.Show(ex.Message);
+			}
 		}
 	}
 }

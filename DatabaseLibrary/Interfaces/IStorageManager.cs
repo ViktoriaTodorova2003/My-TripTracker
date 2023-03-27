@@ -10,6 +10,6 @@ namespace DatabaseLibrary.Interfaces
 	public interface IStorageManager
 	{
 		public UserRepository GetUserRepository();
-		//public TripRepository GetTripRepository();
+		public TripRepository GetTripRepository();
 	}
 }

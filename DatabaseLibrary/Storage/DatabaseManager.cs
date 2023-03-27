@@ -12,7 +12,7 @@ namespace DatabaseLibrary.Storage
 	{
 		const string DatabaseConnection = "server=mssqlstud.fhict.local;database=dbi500564_i500564vt;uid=dbi500564_i500564vt;password=Jck8skU3Xw;";
 		UserRepository userRepository;
-//		TripRepository tripRepository;
+		TripRepository tripRepository;
 
 		public UserRepository GetUserRepository()
 		{
@@ -23,14 +23,14 @@ namespace DatabaseLibrary.Storage
 			return this.userRepository;
 		}
 
-/*		public TripRepository GetTripRepository()
+		public TripRepository GetTripRepository()
 		{
 			if (this.tripRepository == null)
 			{
 				this.tripRepository = new TripRepository();
 			}
 			return this.tripRepository;
-		}*/
+		}
 
 	}
 }

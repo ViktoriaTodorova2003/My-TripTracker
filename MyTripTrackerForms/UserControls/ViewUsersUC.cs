@@ -15,6 +15,7 @@ namespace MyTripTrackerForms.UserControls
 	public partial class ViewUsersUC : UserControl
 	{
 		UserManager userManager;
+		ServiceValidator serviceValidator = new ServiceValidator();
 		public ViewUsersUC(UserManager userManager)
 		{
 			InitializeComponent();
@@ -44,18 +45,26 @@ namespace MyTripTrackerForms.UserControls
 
 		private void btnSearch_Click(object sender, EventArgs e)
 		{
-			lbUsers.Items.Clear();
-			foreach (User u in this.userManager.GetUsers())
+			try
 			{
-				if (u.GetSearchBarInfo().ToLower().Contains(tbSearchBar.Text.ToLower()))
+				serviceValidator.ValidateFilledFields(tbSearchBar.Text);
+				lbUsers.Items.Clear();
+				foreach (User u in this.userManager.GetUsers())
 				{
-					lbUsers.Items.Add($"({u.Id}) {u.Email}");
+					if (u.GetSearchBarInfo().ToLower().Contains(tbSearchBar.Text.ToLower()))
+					{
+						lbUsers.Items.Add($"({u.Id}) {u.Email}");
+					}
+				}
+
+				if (lbUsers.Items.Count == 0)
+				{
+					MessageBox.Show("No such user was found");
 				}
 			}
-
-			if (lbUsers.Items.Count == 0)
+			catch (InvalidDataException ex)
 			{
-				MessageBox.Show("No such user was found");
+				MessageBox.Show(ex.Message);
 			}
 		}
 
@@ -70,19 +79,37 @@ namespace MyTripTrackerForms.UserControls
 
 		private void btnDelete_Click(object sender, EventArgs e)
 		{
-			userManager.DeleteUser(lbUsers.Text);
-			lbUsers.Items.Clear();
-			foreach (User u in userManager.GetUsers())
+			try
 			{
-				lbUsers.Items.Add($"({u.Id}) {u.Email}");
+				serviceValidator.ValidateSelectedItem(lbUsers.SelectedIndex);
+
+				userManager.DeleteUser(lbUsers.Text);
+				lbUsers.Items.Clear();
+				foreach (User u in userManager.GetUsers())
+				{
+					lbUsers.Items.Add($"({u.Id}) {u.Email}");
+				}
+			}
+			catch (InvalidDataException ex)
+			{
+				MessageBox.Show(ex.Message);
 			}
 		}
 
 		private void btnEdit_Click(object sender, EventArgs e)
 		{
-			userManager.SetSelectedUser(lbUsers.Text);
-			var EditUser = new EditUser(this.userManager, this);
-			EditUser.Show();
+			try
+			{
+				serviceValidator.ValidateSelectedItem(lbUsers.SelectedIndex);
+
+				userManager.SetSelectedUser(lbUsers.Text);
+				var EditUser = new EditUser(this.userManager, this);
+				EditUser.Show();
+			}
+			catch (InvalidDataException ex)
+			{
+				MessageBox.Show(ex.Message);
+			}
 		}
 	}
 }

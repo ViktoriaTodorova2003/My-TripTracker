@@ -9,15 +9,17 @@ namespace MyTripTrackerLibrary.Model
         public Trip()
         { }
 
-        public Trip(string destination, string hotel, string landmarks, int rating)
+        public Trip(int? id, string destination, string hotel, string landmarks, int rating)
         {
-            Destination = destination;
+			this.Id = id;
+			Destination = destination;
             Hotel = hotel;
             Landmarks = landmarks;
             Rating = rating;
         }
 
-        [Required]
+		public int? Id { get; set; }
+		[Required]
         public string Destination { get; set; }
         [Required]
         public string Hotel { get; set; }

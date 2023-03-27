@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using MyTripTrackerLibrary.Storage;
+using DatabaseLibrary.Storage;
 using MyTripTrackerLibrary.Model;
 
 namespace MyTripTracker.Pages
@@ -12,8 +12,8 @@ namespace MyTripTracker.Pages
 
         public void OnGet()
         {
-            var TR = databaseManager.GetTripRepository();
-            this.trips = TR.GetAllTrips();
+/*            var TR = databaseManager.GetTripRepository();
+            this.trips = TR.GetAllTrips();*/
         }
     }
 }
