@@ -73,5 +73,28 @@ namespace DatabaseLibrary.Storage
 			conn.Close();
 			return allUsersString;
 		}
+
+		public Dictionary<string, string>? AuthenticateUser(string email, string password) 
+		{
+			Dictionary<string, string> user;
+			var conn = DBconnection.GetConnection();
+			string sql = "SELECT Id, Name, Email, Password FROM [User] WHERE Email = @email AND Password = @password;";
+			SqlCommand cmd = new SqlCommand(sql, conn);
+			cmd.Parameters.AddWithValue("@email", email);
+			cmd.Parameters.AddWithValue("@password", password);
+			conn.Open();
+			SqlDataReader dr = cmd.ExecuteReader();
+			user = new Dictionary<string, string>();
+			if (dr.Read())
+			{				
+				user["id"] = dr[0].ToString();
+				user["name"] = dr[1].ToString();
+				user["email"] = dr[2].ToString();
+				user["password"] = dr[3].ToString();
+				conn.Close();
+				return user;
+			}
+			return null;
+		}
 	}
 }

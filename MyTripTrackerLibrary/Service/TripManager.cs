@@ -26,5 +26,16 @@ namespace MyTripTrackerLibrary.Service
 			tripRepository.CreateTrip(destination, hotel, landmarks, rating);
 			return trip;
 		}
+		public List<Trip> GetTrips()
+		{
+			trips.Clear();
+			TripRepository tripRepository = databaseManager.GetTripRepository();
+			foreach (Dictionary<string, string> tripString in tripRepository.GetTrips())
+			{
+				Trip trip = new Trip(int.Parse(tripString["id"]), tripString["destination"], tripString["hotel"], tripString["landmarks"], int.Parse(tripString["id"]));
+				trips.Add(trip);
+			}
+			return trips;
+		}
 	}
 }

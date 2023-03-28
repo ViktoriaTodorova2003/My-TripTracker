@@ -7,6 +7,7 @@ using MyTripTrackerLibrary.Model;
 using System.Data.SqlClient;
 using DatabaseLibrary.Interfaces;
 using DatabaseLibrary.Storage;
+using System.Security.Cryptography.X509Certificates;
 
 namespace MyTripTrackerLibrary.Service
 {
@@ -68,6 +69,17 @@ namespace MyTripTrackerLibrary.Service
 				users.Add(user);
 			}
 			return users;
+		}
+
+		public User? AuthenticateUser(string email, string password)
+		{
+			UserRepository userRepository = databaseManager.GetUserRepository();
+			Dictionary<string, string> userString = userRepository.AuthenticateUser(email, password);
+			if (userString == null)
+			{
+				return null;
+			}
+			return new User(int.Parse(userString["id"]), userString["name"], userString["email"], userString["password"]);
 		}
 
 	}

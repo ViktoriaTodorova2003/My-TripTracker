@@ -23,6 +23,11 @@ namespace MyTripTrackerLibrary.Model
 			this.Password = password;
 		}
 
+		public User( )
+		{
+
+		}
+
 		public string GetSearchBarInfo()
 		{
 			return $"{Id}, {Name}, {Email}";

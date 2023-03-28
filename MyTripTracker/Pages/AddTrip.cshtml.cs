@@ -4,13 +4,13 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MyTripTrackerLibrary.Model;
 using MyTripTrackerLibrary.Service;
+using Microsoft.AspNetCore.Authorization;
 
 namespace MyTripTracker.Pages
 {
+    [Authorize]
     public class AddTripModel : PageModel
     {
-       // IStorageManager databaseManager = new DatabaseManager();
-		//TripManager tripManager = new TripManager(databaseManager);
 
         [BindProperty]
         public Trip Trip { get; set; }
@@ -30,12 +30,11 @@ namespace MyTripTracker.Pages
 		{
             if (ModelState.IsValid)
             {
-            //    tripManager.AddTrip(this.Destination, this.Hotel, this.Landmarks, this.Rating);
-/*                System.Console.WriteLine(this.Trip.Destination);
+                System.Console.WriteLine(this.Trip.Destination);
                 System.Console.WriteLine(this.Trip.Hotel);
-			    System.Console.WriteLine(this.Trip.Landmarks);
-			    System.Console.WriteLine(this.Trip.Rating);*/
-			}
+                System.Console.WriteLine(this.Trip.Landmarks);
+                System.Console.WriteLine(this.Trip.Rating);
+            }
 		}
 	}
 }

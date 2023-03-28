@@ -8,9 +8,9 @@
 
 <form method="post" class="log-in-form">
 	<label for="email">Email:</label>
-	<input type="email" name="email">
+	<input asp-for="User.Email" type="email" name="email">
 	<label for="password">Password:</label>
-	<input type="password" name="password">
+	<input asp-for="User.Password" type="password" name="password">
 	<input id="button" type="submit" value="Log in">
 </form>		
 <br>

@@ -3,7 +3,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace MyTripTrackerLibrary.Model
 {
-    /*MyTripTracker.Pages*/
     public class Trip
     {
         public Trip()
