@@ -74,14 +74,13 @@ namespace DatabaseLibrary.Storage
 			return allUsersString;
 		}
 
-		public Dictionary<string, string>? AuthenticateUser(string email, string password) 
+		public Dictionary<string, string>? GetUserByEmail(string email) 
 		{
 			Dictionary<string, string> user;
 			var conn = DBconnection.GetConnection();
-			string sql = "SELECT Id, Name, Email, Password FROM [User] WHERE Email = @email AND Password = @password;";
+			string sql = "SELECT Id, Name, Email, Password FROM [User] WHERE Email = @email";
 			SqlCommand cmd = new SqlCommand(sql, conn);
 			cmd.Parameters.AddWithValue("@email", email);
-			cmd.Parameters.AddWithValue("@password", password);
 			conn.Open();
 			SqlDataReader dr = cmd.ExecuteReader();
 			user = new Dictionary<string, string>();

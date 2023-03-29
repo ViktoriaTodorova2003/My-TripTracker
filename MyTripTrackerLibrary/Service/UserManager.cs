@@ -8,6 +8,7 @@ using System.Data.SqlClient;
 using DatabaseLibrary.Interfaces;
 using DatabaseLibrary.Storage;
 using System.Security.Cryptography.X509Certificates;
+//using BCrypt.Net;
 
 namespace MyTripTrackerLibrary.Service
 {
@@ -42,7 +43,7 @@ namespace MyTripTrackerLibrary.Service
 		{
 			User user = new User(null, name, email, password);
 			UserRepository userRepository = databaseManager.GetUserRepository();
-			userRepository.CreateUser(name, email, password);
+			userRepository.CreateUser(name, email, BCrypt.Net.BCrypt.HashPassword(password));
 			return user;
 		}
 
@@ -74,11 +75,12 @@ namespace MyTripTrackerLibrary.Service
 		public User? AuthenticateUser(string email, string password)
 		{
 			UserRepository userRepository = databaseManager.GetUserRepository();
-			Dictionary<string, string> userString = userRepository.AuthenticateUser(email, password);
-			if (userString == null)
+			Dictionary<string, string> userString = userRepository.GetUserByEmail(email);
+			if (userString == null || !BCrypt.Net.BCrypt.Verify(password, userString["password"].ToString()))
 			{
 				return null;
 			}
+			//var test = !BCrypt.Net.BCrypt.Verify(password, userString["password"].ToString());
 			return new User(int.Parse(userString["id"]), userString["name"], userString["email"], userString["password"]);
 		}
 
