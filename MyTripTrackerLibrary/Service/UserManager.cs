@@ -8,6 +8,7 @@ using System.Data.SqlClient;
 using DatabaseLibrary.Interfaces;
 using DatabaseLibrary.Storage;
 using System.Security.Cryptography.X509Certificates;
+using System.Xml.Linq;
 //using BCrypt.Net;
 
 namespace MyTripTrackerLibrary.Service
@@ -15,12 +16,14 @@ namespace MyTripTrackerLibrary.Service
 	public class UserManager
 	{
 		IStorageManager databaseManager;
+		ServiceValidator serviceValidator;
 		List<User> users = new List<User>();
 		User selectedUser;
 
-		public UserManager(IStorageManager databaseManager) 
+		public UserManager(IStorageManager databaseManager, ServiceValidator serviceValidator) 
 		{
 			this.databaseManager = databaseManager;
+			this.serviceValidator = serviceValidator;
 		}
 
 		public void SetSelectedUser(string idAndEmail)
@@ -41,6 +44,10 @@ namespace MyTripTrackerLibrary.Service
 
 		public User AddUser(string name, string email, string password)
 		{
+			this.serviceValidator.ValidateFilledFields(name);
+			this.serviceValidator.ValidateFilledFields(email);
+			this.serviceValidator.ValidatePassword(password);
+
 			User user = new User(null, name, email, password);
 			UserRepository userRepository = databaseManager.GetUserRepository();
 			userRepository.CreateUser(name, email, BCrypt.Net.BCrypt.HashPassword(password));

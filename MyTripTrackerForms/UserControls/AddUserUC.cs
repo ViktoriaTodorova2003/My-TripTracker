@@ -14,7 +14,6 @@ namespace MyTripTrackerForms.UserControls
 	public partial class AddUserUC : UserControl
 	{
 		UserManager userManager;
-		ServiceValidator serviceValidator = new ServiceValidator();
 
 		public AddUserUC(UserManager userManager)
 		{
@@ -29,11 +28,6 @@ namespace MyTripTrackerForms.UserControls
 		{
 			try
 			{
-				this.serviceValidator.ValidateFilledFields(tbName.Text);
-				this.serviceValidator.ValidateFilledFields(tbEmail.Text);
-				this.serviceValidator.ValidateFilledFields(tbPassword.Text);
-				this.serviceValidator.ValidatePassword(tbPassword.Text);
-
 				userManager.AddUser(tbName.Text, tbEmail.Text, tbPassword.Text);
 
 				tbName.Text = string.Empty;

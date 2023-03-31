@@ -9,6 +9,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorPages();
 
 builder.Services.AddScoped<IStorageManager, DatabaseManager>();
+builder.Services.AddScoped<ServiceValidator>();
 builder.Services.AddScoped<UserManager>();
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)

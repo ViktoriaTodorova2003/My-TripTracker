@@ -16,7 +16,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MyTripTrackerForms", "MyTri
 		{9C7D526D-1D21-42E4-821A-CF7707E22C24} = {9C7D526D-1D21-42E4-821A-CF7707E22C24}
 	EndProjectSection
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DatabaseLibrary", "DatabaseLibrary\DatabaseLibrary.csproj", "{9C7D526D-1D21-42E4-821A-CF7707E22C24}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DatabaseLibrary", "DatabaseLibrary\DatabaseLibrary.csproj", "{9C7D526D-1D21-42E4-821A-CF7707E22C24}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyTripTrackerLibraryTest", "MyTripTrackerLibraryTest\MyTripTrackerLibraryTest.csproj", "{6ACFDDED-38FF-47A5-9E07-B40900799FED}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -40,6 +42,10 @@ Global
 		{9C7D526D-1D21-42E4-821A-CF7707E22C24}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9C7D526D-1D21-42E4-821A-CF7707E22C24}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9C7D526D-1D21-42E4-821A-CF7707E22C24}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6ACFDDED-38FF-47A5-9E07-B40900799FED}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6ACFDDED-38FF-47A5-9E07-B40900799FED}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6ACFDDED-38FF-47A5-9E07-B40900799FED}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6ACFDDED-38FF-47A5-9E07-B40900799FED}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

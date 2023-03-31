@@ -10,12 +10,14 @@ namespace MyTripTrackerForms
 	{
 		IStorageManager databaseManger;
 		UserManager userManager;
+		ServiceValidator serviceValidator;
 
 		public AdminMain()
 		{
 			InitializeComponent();
 			this.databaseManger = new DatabaseManager();
-			this.userManager = new UserManager(this.databaseManger);
+			this.serviceValidator = new ServiceValidator();
+			this.userManager = new UserManager(this.databaseManger, this.serviceValidator);
 
 			btnAddUser.FlatStyle = FlatStyle.Flat;
 			btnAddUser.FlatAppearance.BorderSize = 0;

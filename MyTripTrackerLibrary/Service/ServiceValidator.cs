@@ -20,6 +20,7 @@ namespace MyTripTrackerLibrary.Service
 
 		public bool ValidatePassword(string source)
 		{
+			this.ValidateFilledFields(source);
 			if (source.Count() <= 4)
 			{
 				throw new InvalidDataException("Password must contain at least 5 symbols");
