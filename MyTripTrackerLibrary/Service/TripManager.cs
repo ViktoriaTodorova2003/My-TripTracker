@@ -23,19 +23,33 @@ namespace MyTripTrackerLibrary.Service
 		{
 			Trip trip = new Trip(null, destination, hotel, landmarks, rating);
 			TripRepository tripRepository = databaseManager.GetTripRepository();
-			tripRepository.CreateTrip(destination, hotel, landmarks, rating);
+			Dictionary<string, string> data = new Dictionary<string, string> {
+				{"userId", "100" },
+				{"type", "test" },
+				{"destination", destination },
+				{"hotel", hotel },
+				{"landmarks", landmarks},
+				{"rating", rating.ToString()}
+			};
+			tripRepository.Create(data);
 			return trip;
 		}
 		public List<Trip> GetTrips()
 		{
 			trips.Clear();
 			TripRepository tripRepository = databaseManager.GetTripRepository();
-			foreach (Dictionary<string, string> tripString in tripRepository.GetTrips())
+			foreach (Dictionary<string, string> tripString in tripRepository.GetAll())
 			{
-				Trip trip = new Trip(int.Parse(tripString["id"]), tripString["destination"], tripString["hotel"], tripString["landmarks"], int.Parse(tripString["id"]));
+				Trip trip = new Trip(int.Parse(tripString["Id"]), tripString["Destination"], tripString["Hotel"], tripString["Landmarks"], int.Parse(tripString["Rating"]));
 				trips.Add(trip);
 			}
 			return trips;
+		}
+
+		public void DeleteTrip(int id)
+		{
+			TripRepository tripRepository = databaseManager.GetTripRepository();
+			tripRepository.Delete(id);
 		}
 	}
 }

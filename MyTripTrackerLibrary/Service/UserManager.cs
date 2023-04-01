@@ -50,7 +50,11 @@ namespace MyTripTrackerLibrary.Service
 
 			User user = new User(null, name, email, password);
 			UserRepository userRepository = databaseManager.GetUserRepository();
-			userRepository.CreateUser(name, email, BCrypt.Net.BCrypt.HashPassword(password));
+			Dictionary<string, string> data = new Dictionary<string, string>{
+				{"name", name },
+				{"email", email},
+				{"password", BCrypt.Net.BCrypt.HashPassword(password) }};
+			userRepository.Create(data);
 			return user;
 		}
 
@@ -58,22 +62,27 @@ namespace MyTripTrackerLibrary.Service
 		{
 			SetSelectedUser(idAndEmail);
 			UserRepository userRepository = databaseManager.GetUserRepository();
-			userRepository.RemoveUser(selectedUser.Id);
+			userRepository.Delete(selectedUser.Id);
 		}
 
 		public void EditUser(string newName, string newPassword)
 		{
 			UserRepository userRepository = databaseManager.GetUserRepository();
-			userRepository.UpdateUser(selectedUser.Id, newName, newPassword);
+			Dictionary<string, string> data = new Dictionary<string, string>{
+				{"userId", selectedUser.Id.ToString()},
+				{"name", newName },
+				{"password", newPassword }};
+			userRepository.Update(data);
+			//selectedUser.Id, newName, newPassword
 		}
 
 		public List<User> GetUsers()
 		{
 			users.Clear();
 			UserRepository userRepository = databaseManager.GetUserRepository();
-			foreach (Dictionary<string, string> userString in userRepository.GetUsers())
+			foreach (Dictionary<string, string> userString in userRepository.GetAll())
 			{
-				User user = new User(int.Parse(userString["id"]), userString["name"], userString["email"], userString["password"]);
+				User user = new User(int.Parse(userString["Id"]), userString["Name"], userString["Email"], userString["Password"]);
 				users.Add(user);
 			}
 			return users;
@@ -87,7 +96,6 @@ namespace MyTripTrackerLibrary.Service
 			{
 				return null;
 			}
-			//var test = !BCrypt.Net.BCrypt.Verify(password, userString["password"].ToString());
 			return new User(int.Parse(userString["id"]), userString["name"], userString["email"], userString["password"]);
 		}
 

@@ -11,6 +11,11 @@ namespace MyTripTracker.Pages
     [Authorize]
     public class AddTripModel : PageModel
     {
+        TripManager tripManager;
+        public AddTripModel(TripManager tripManager)
+        {
+            this.tripManager = tripManager;
+        }
 
         [BindProperty]
         public Trip Trip { get; set; }
@@ -30,6 +35,7 @@ namespace MyTripTracker.Pages
 		{
             if (ModelState.IsValid)
             {
+                tripManager.AddTrip(this.Trip.Destination, this.Trip.Hotel, this.Trip.Landmarks, this.Trip.Rating);
                 System.Console.WriteLine(this.Trip.Destination);
                 System.Console.WriteLine(this.Trip.Hotel);
                 System.Console.WriteLine(this.Trip.Landmarks);

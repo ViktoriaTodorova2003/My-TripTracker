@@ -4,8 +4,9 @@
 
 }
 
-@*blah blah
+</br>
  @foreach(var trip in Model.trips)
  {
-	 <p>@trip.Destination</p>
- }*@
+	<p>@trip.Destination <a href="/DeleteTrip?id=@trip.Id">Delete</a> <a href="/EditTrip?id=@trip.Id">Edit</a></p>
+
+ }

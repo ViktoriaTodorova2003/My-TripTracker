@@ -30,7 +30,8 @@ namespace MyTripTrackerForms
 		{
 			lbUserInfo.Text = $"({userManager.GetSelectedUser().Id}) {userManager.GetSelectedUser().Email}";
 			tbName.Text = userManager.GetSelectedUser().Name;
-			tbPassword.Text = userManager.GetSelectedUser().Password;
+			tbPassword.Text = string.Empty;
+			/*tbPassword.Text = userManager.GetSelectedUser().Password;*/
 		}
 
 		private void btnUpdate_Click(object sender, EventArgs e)

@@ -1,0 +1,12 @@
+﻿@page
+@model MyTripTracker.Pages.DeleteTripModel
+@{
+}
+
+@if (Model.error == null)
+{
+	<p>This trip was deleted successfully!</p>
+} else
+{
+	<p>@Model.error</p>
+}

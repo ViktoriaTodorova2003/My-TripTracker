@@ -3,19 +3,25 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using DatabaseLibrary.Storage;
 using MyTripTrackerLibrary.Model;
 using Microsoft.AspNetCore.Authorization;
+using MyTripTrackerLibrary.Service;
 
 namespace MyTripTracker.Pages
 {
     [Authorize]
     public class ReviewTripsModel : PageModel
     {
-        DatabaseManager databaseManager = new DatabaseManager();
+        TripManager tripManager;
         public List<Trip> trips;
+
+        public ReviewTripsModel(TripManager tripManager)
+        {
+            this.tripManager = tripManager;
+        }
 
         public void OnGet()
         {
-/*            var TR = databaseManager.GetTripRepository();
-            this.trips = TR.GetAllTrips();*/
+            this.trips = this.tripManager.GetTrips();
+
         }
     }
 }

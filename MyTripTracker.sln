@@ -18,7 +18,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MyTripTrackerForms", "MyTri
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DatabaseLibrary", "DatabaseLibrary\DatabaseLibrary.csproj", "{9C7D526D-1D21-42E4-821A-CF7707E22C24}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyTripTrackerLibraryTest", "MyTripTrackerLibraryTest\MyTripTrackerLibraryTest.csproj", "{6ACFDDED-38FF-47A5-9E07-B40900799FED}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MyTripTrackerLibraryTest", "MyTripTrackerLibraryTest\MyTripTrackerLibraryTest.csproj", "{6ACFDDED-38FF-47A5-9E07-B40900799FED}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
