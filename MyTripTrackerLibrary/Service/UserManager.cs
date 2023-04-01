@@ -91,12 +91,12 @@ namespace MyTripTrackerLibrary.Service
 		public User? AuthenticateUser(string email, string password)
 		{
 			UserRepository userRepository = databaseManager.GetUserRepository();
-			Dictionary<string, string> userString = userRepository.GetUserByEmail(email);
-			if (userString == null || !BCrypt.Net.BCrypt.Verify(password, userString["password"].ToString()))
+			Dictionary<string, string> userString = userRepository.Get(email);
+			if (userString == null || !BCrypt.Net.BCrypt.Verify(password, userString["Password"].ToString()))
 			{
 				return null;
 			}
-			return new User(int.Parse(userString["id"]), userString["name"], userString["email"], userString["password"]);
+			return new User(int.Parse(userString["Id"]), userString["Name"], userString["Email"], userString["Password"]);
 		}
 
 	}

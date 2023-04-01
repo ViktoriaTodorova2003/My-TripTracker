@@ -47,9 +47,11 @@ namespace DatabaseLibrary.Storage
 			return this.processList(columns, "User");
 		}
 
-		public Dictionary<string, string>? GetUserByEmail(string email) 
+		public Dictionary<string, string>? Get(string email) 
 		{
-			Dictionary<string, string> user;
+			List<string> columns = new List<string> { "Id", "Name", "Email", "Password" };
+			return this.processGet("Email", email, columns, "User");
+/*			Dictionary<string, string> user;
 			var conn = DBconnection.GetConnection();
 			string sql = "SELECT Id, Name, Email, Password FROM [User] WHERE Email = @email";
 			SqlCommand cmd = new SqlCommand(sql, conn);
@@ -66,7 +68,7 @@ namespace DatabaseLibrary.Storage
 				conn.Close();
 				return user;
 			}
-			return null;
+			return null;*/
 		}
 	}
 }
