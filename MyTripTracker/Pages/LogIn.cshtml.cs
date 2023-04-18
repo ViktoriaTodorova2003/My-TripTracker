@@ -37,7 +37,7 @@ namespace MyTripTracker.Pages
 
             } else
             {
-                Console.WriteLine("Insuccesful log in");
+                Console.WriteLine("Unsuccesful log in");
             }
         }
     }

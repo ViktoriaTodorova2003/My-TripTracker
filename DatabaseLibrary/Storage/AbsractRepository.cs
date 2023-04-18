@@ -7,8 +7,13 @@ using System.Threading.Tasks;
 
 namespace DatabaseLibrary.Storage
 {
-	public class AbsractRepository
+	public abstract class AbsractRepository
 	{
+		public abstract int? Create(IDictionary<string, string> data);
+		public abstract void Delete(int? id);
+		public abstract void Update(IDictionary<string, string> data);
+		public abstract List<Dictionary<string, string>> GetAll();
+
 		protected int? processCreate(string sql, IDictionary<string, string> data)
 		{
 			var conn = DBconnection.GetConnection();

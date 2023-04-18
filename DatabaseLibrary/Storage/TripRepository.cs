@@ -11,21 +11,38 @@ namespace DatabaseLibrary.Storage
 	public class TripRepository : AbsractRepository
 	{
 
-		public int? Create(IDictionary<string, string> data)
+		public override int? Create(IDictionary<string, string> data)
 		{
 			string sql = "INSERT INTO [Trip] (UserId, Destination, Type, Hotel, Landmarks, Rating) VALUES (@userId, @destination, @type, @hotel, @landmarks, @rating)";
 			return this.processCreate(sql, data);
 		}
 
-		public List<Dictionary<string, string>> GetAll()
+		public override List<Dictionary<string, string>> GetAll()
 		{
 			List<string> columns = new List<string> {"Id", "Destination", "Hotel", "Landmarks", "Rating"};
 			return this.processList(columns, "Trip");
 		}
 
-		public void Delete(int id)
+		public override void Delete(int? id)
 		{
 			this.processDelete(id, "Trip");
+		}
+
+		public override void Update(IDictionary<string, string> data)
+		{
+
+/*			string sql = "";
+			data["password"].ToString();
+			if (data["password"].ToString() == "")
+			{
+				sql = "UPDATE [User] SET Name = @name WHERE Id = @userId;";
+			}
+			else
+			{
+				data["password"] = BCrypt.Net.BCrypt.HashPassword(data["password"].ToString());
+				sql = "UPDATE [User] SET Name = @name, Password = @password WHERE Id = @userId;";
+			}
+			this.processCreate(sql, data);*/
 		}
 	}
 }

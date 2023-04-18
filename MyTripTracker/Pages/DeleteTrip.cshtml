@@ -5,8 +5,9 @@
 
 @if (Model.error == null)
 {
-	<p>This trip was deleted successfully!</p>
+	<p class="deleted">This trip was deleted successfully!</p>
+	<p id="go-back">Click <a href="/ReviewTrips">here</a> to go back to your trips.</p>
 } else
 {
-	<p>@Model.error</p>
+	<p class="deleted">@Model.error</p>
 }

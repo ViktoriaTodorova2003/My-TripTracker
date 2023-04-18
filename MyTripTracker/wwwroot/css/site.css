@@ -47,6 +47,14 @@ img#logo {
     justify-items: left;
 }
 
+#login-button {
+    position: absolute;
+    right: 7%;
+    border: 1px solid #63cfc6;
+    background: #63cfc6;
+    border-radius: 4px;
+}
+
 @media (min-width: 768px) {
     html {
         font-size: 16px;

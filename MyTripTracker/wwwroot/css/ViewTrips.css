@@ -1,0 +1,18 @@
+﻿
+
+p {
+    /*color: darkred;*/
+}
+
+.trip-display {
+    /*dsiplay: grid;*/
+    display: grid;
+    grid-template-columns: repeat(auto-fit, /*10vmax*/ );
+    grid-gap: 50px;
+    border: 1px solid gray;
+    background: #e6e6e6;
+    height: 8vh;
+    text-align: center;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}

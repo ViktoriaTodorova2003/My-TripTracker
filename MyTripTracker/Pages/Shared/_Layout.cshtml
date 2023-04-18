@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="~/MyTripTracker.styles.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/AddTrip.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/LogIn.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/ViewTrips.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Deleted.css" asp-append-version="true" />
 </head>
 <body>
     <header>
@@ -19,7 +21,7 @@
                 <a asp-area="" asp-page="/PrivacyPolicy">Privacy</a>
                 <a asp-area="" asp-page="/AddTrip">Add Trip</a>
                 <a asp-area="" asp-page="/ReviewTrips">View Trips</a>
-                <a asp-area="" asp-page="/LogIn">Log In</a>
+                <a id="login-button" asp-area="" asp-page="/LogIn">Log In</a>
         </nav>
     </header>
     <div class="container">

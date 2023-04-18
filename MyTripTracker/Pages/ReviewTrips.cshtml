@@ -7,6 +7,8 @@
 </br>
  @foreach(var trip in Model.trips)
  {
+	<div class="trip-display">
 	<p>@trip.Destination <a href="/DeleteTrip?id=@trip.Id">Delete</a> <a href="/EditTrip?id=@trip.Id">Edit</a></p>
+	</div>
 
  }
