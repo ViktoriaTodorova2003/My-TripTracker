@@ -12,6 +12,7 @@ namespace MyTripTracker.Pages
     public class AddTripModel : PageModel
     {
         TripManager tripManager;
+        int? userId = null;
         public AddTripModel(TripManager tripManager)
         {
             this.tripManager = tripManager;

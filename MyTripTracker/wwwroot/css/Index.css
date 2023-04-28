@@ -1,0 +1,48 @@
+﻿body {
+    background-image: url('/css/photos/hotairbaloon.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+#navbar-special {
+    height: 30%;
+    background-color: white;
+    column-gap: 1.5em;
+    align-items: center; /* new */
+    justify-items: center;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 3% max-content max-content max-content max-content max-content auto;
+}
+
+#navbar-special a:link, #navbar-special a:visited {
+    text-decoration: none;
+    font-weight: bold;
+    color: #34aba2;
+    padding: 5px;
+}
+
+#login-button {
+    position: absolute;
+    right: 3%;
+    /*border: 1px solid #63cfc6;*/
+    background: #40d8db;
+    border-radius: 4px;
+}
+#sideyacht {
+    z-index: 30;
+    display: grid;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+.welcome-message
+{
+    display: grid;
+    grid-template: 1fr;
+    width: 35em;
+    margin-top: 7%;
+    border: 1px solid red;
+}
