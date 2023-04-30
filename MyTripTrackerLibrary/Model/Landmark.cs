@@ -6,7 +6,10 @@ using System.Threading.Tasks;
 
 namespace MyTripTrackerLibrary.Model
 {
-    internal class Landmark
+    public class Landmark
     {
+        int? id;
+        string name;
+        float gpsLocation;
     }
 }

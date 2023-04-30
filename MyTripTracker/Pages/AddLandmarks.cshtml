@@ -1,0 +1,26 @@
+﻿@page
+@model MyTripTracker.Pages.AddLandmarksModel
+@{
+}
+
+<h1>Here you can add the landmarks of your trip</h1>
+
+@*<form method="post" class="add-landmark-form">
+	<label>Name of landmark:</label>
+	<input type="text" name="Landmark">
+	<input type="submit" value="Add next landmark">
+	<input type="submit" value="Finish trip">
+</form>*@
+
+<form method="post" class="add-landmark-form">
+	<label>Name of landmark:</label>
+	<input type="text" name="Landmark">
+	<input type="submit" value="Add next landmark" formaction="/CreatedTrip">
+	<input type="submit" value="Finish trip" formaction="/CreatedTrip">
+</form>
+
+<div class="progress-line">
+	<div class="line"></div>
+	<div class="line"></div>
+	<div class="line"></div>
+</div>

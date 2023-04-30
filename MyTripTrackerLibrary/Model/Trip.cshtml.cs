@@ -17,13 +17,21 @@ namespace MyTripTrackerLibrary.Model
             Rating = rating;
         }
 
-		public int? Id { get; set; }
+/*        public Trip(int? id, string destination, string hotel, int rating)
+        {
+            this.Id = id;
+            Destination = destination;
+            Hotel = hotel;
+            Rating = rating;
+        }*/
+
+        public int? Id { get; set; }
 		[Required]
         public string Destination { get; set; }
         [Required]
         public string Hotel { get; set; }
         [Required]
-        public string Landmarks { get; set; }
+        public string Landmarks { get; set; } = "aa";
         [Required]
         public int Rating { get; set; }
 

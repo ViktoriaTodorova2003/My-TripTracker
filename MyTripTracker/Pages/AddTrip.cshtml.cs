@@ -22,7 +22,8 @@ namespace MyTripTracker.Pages
         public Trip Trip { get; set; }
         public string Destination { get; set; }
         public string Hotel { get; set; }
-        public string Landmarks { get; set; }
+
+        public string Landmarks { get; set; } = "empty";
         public int Rating { get; set; }
 
         
@@ -32,16 +33,19 @@ namespace MyTripTracker.Pages
 
         }
 
-		public void OnPost()
+		public IActionResult OnPost()
 		{
-            if (ModelState.IsValid)
+            if (ModelState.IsValid || true)
             {
                 tripManager.AddTrip(this.Trip.Destination, this.Trip.Hotel, this.Trip.Landmarks, this.Trip.Rating);
                 System.Console.WriteLine(this.Trip.Destination);
                 System.Console.WriteLine(this.Trip.Hotel);
                 System.Console.WriteLine(this.Trip.Landmarks);
                 System.Console.WriteLine(this.Trip.Rating);
-            }
+
+				return new RedirectToPageResult("/AddLandmarks");
+			}
+            return Page();
 		}
 	}
 }
