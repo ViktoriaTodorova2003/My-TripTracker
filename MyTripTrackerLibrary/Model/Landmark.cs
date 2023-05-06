@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,8 +9,23 @@ namespace MyTripTrackerLibrary.Model
 {
     public class Landmark
     {
-        int? id;
-        string name;
-        float gpsLocation;
+
+        public Landmark()
+        {
+
+        }
+
+        public Landmark(int? id, string name, int tripId)
+        {
+            this.Id = id;
+            this.Name = name;
+            this.TripId = TripId;
+        }
+
+        public int? Id { get; set; }
+        [Required]
+        public string Name { get; set; }
+        /*[Required]*/
+        public int TripId { get; set; }
     }
 }

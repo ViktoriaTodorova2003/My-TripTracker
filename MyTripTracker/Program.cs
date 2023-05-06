@@ -12,6 +12,7 @@ builder.Services.AddScoped<IStorageManager, DatabaseManager>();
 builder.Services.AddScoped<ServiceValidator>();
 builder.Services.AddScoped<UserManager>();
 builder.Services.AddScoped<TripManager>();
+builder.Services.AddScoped<LandmarkManager>();
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie( options =>

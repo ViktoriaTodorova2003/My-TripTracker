@@ -1,5 +1,5 @@
 ﻿body {
-    background-image: url('/css/photos/hotairbaloon.jpg');
+    //background-image: url('/css/photos/hotairbaloon.jpg');
     background-repeat: no-repeat;
     background-size: cover;
 }
@@ -29,8 +29,8 @@
     background: #40d8db;
     border-radius: 4px;
 }
-#sideyacht {
-    z-index: 30;
+#landing-pic {
+    z-index: -30;
     display: grid;
     height: 100%;
     position: absolute;
@@ -38,11 +38,33 @@
     right: 0;
 }
 
-.welcome-message
-{
+#landing-title {
+    font-family: 'Times New Roman', serif;
+    font-weight: 800;
+    color: #006340;
+    font-size: 52px;
+}
+
+.welcome-message {
+    /*filter: blur(5px);*/
+
+    backdrop-filter: blur(25px);
     display: grid;
     grid-template: 1fr;
-    width: 35em;
-    margin-top: 7%;
-    border: 1px solid red;
+    width: 31em;
+    margin-top: 9%;
+}
+#the-dots {
+    position: absolute;
+    z-index: -30;
+    top: 15%;
+    left: 10%;
+    width: 7%;
+}
+
+#the-lines {
+    position: absolute;
+    z-index: -21;
+    left: 20%;
+    width: 15%;
 }
