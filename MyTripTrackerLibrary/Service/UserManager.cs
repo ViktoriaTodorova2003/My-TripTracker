@@ -47,6 +47,7 @@ namespace MyTripTrackerLibrary.Service
 			this.serviceValidator.ValidateFilledFields(name);
 			this.serviceValidator.ValidateFilledFields(email);
 			this.serviceValidator.ValidatePassword(password);
+			this.serviceValidator.ValidateEmail(email);
 
 			User user = new User(null, name, email, password);
 			UserRepository userRepository = databaseManager.GetUserRepository();

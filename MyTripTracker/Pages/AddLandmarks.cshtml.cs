@@ -22,19 +22,20 @@ namespace MyTripTracker.Pages
 
         public void OnGet()
         {
-			/*      PageContext.HttpContext.Request.Query["tripId"];*/
 			var tripId = Request.Query["id"];
 		}
 
-        public void OnPost()
+        public IActionResult OnPost()
         {
             if (ModelState.IsValid || true)
             {
                 System.Console.WriteLine(this.Landmark.Name);
                 System.Console.WriteLine(this.Landmark.TripId);
                 landmarkManager.AddLandmark(this.Landmark.Name, this.Landmark.TripId);
-                
-            }
-        }
+
+				return new RedirectToPageResult("/CreatedTrip");
+			}
+			return Page();
+		}
     }
 }

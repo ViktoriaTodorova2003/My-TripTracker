@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.ComponentModel.DataAnnotations;
+using System.Text.RegularExpressions;
 
 namespace MyTripTrackerLibrary.Service
 {
@@ -24,6 +25,17 @@ namespace MyTripTrackerLibrary.Service
 			if (source.Count() <= 4)
 			{
 				throw new InvalidDataException("Password must contain at least 5 symbols");
+			}
+			return true;
+		}
+
+		public bool ValidateEmail(string source)
+		{
+			this.ValidateFilledFields(source);
+			string emailRegex = @"^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$";
+			if (!Regex.IsMatch(source, emailRegex))
+			{
+				throw new InvalidDataException("Invalid email address!");
 			}
 			return true;
 		}

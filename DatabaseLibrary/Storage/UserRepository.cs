@@ -14,7 +14,7 @@ namespace DatabaseLibrary.Storage
 	{
 		public override int? Create(IDictionary<string, string> data)
 		{
-			string sql = "INSERT INTO [User] (Name, Email, Password) VALUES (@name, @email, @password)";
+			string sql = "INSERT INTO [User] (Name, Email, Password) OUTPUT INSERTED.ID VALUES (@name, @email, @password)";
 			return this.processCreate(sql, data);
 		}
 
