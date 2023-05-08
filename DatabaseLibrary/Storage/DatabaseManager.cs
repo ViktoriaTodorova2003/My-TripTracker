@@ -13,6 +13,7 @@ namespace DatabaseLibrary.Storage
 		const string DatabaseConnection = "server=mssqlstud.fhict.local;database=dbi500564_i500564vt;uid=dbi500564_i500564vt;password=Jck8skU3Xw;";
 		UserRepository userRepository;
 		TripRepository tripRepository;
+		LandmarkRepository landmarkRepository;
 
 		public UserRepository GetUserRepository()
 		{
@@ -30,6 +31,15 @@ namespace DatabaseLibrary.Storage
 				this.tripRepository = new TripRepository();
 			}
 			return this.tripRepository;
+		}
+
+		public LandmarkRepository GetLandmarkRepository()
+		{
+			if (this.landmarkRepository == null)
+			{
+				this.landmarkRepository = new LandmarkRepository();
+			}
+			return this.landmarkRepository;
 		}
 
 	}

@@ -13,7 +13,7 @@ namespace DatabaseLibrary.Storage
 
 		public override int? Create(IDictionary<string, string> data)
 		{
-			string sql = "INSERT INTO [Trip] (UserId, Destination, Type, Hotel, Landmarks, Rating) OUTPUT INSERTED.ID VALUES (@userId, @destination, @type, @hotel, @landmarks, @rating)";
+			string sql = "INSERT INTO [Trip] (UserId, Destination, Type, Hotel, Rating) OUTPUT INSERTED.ID VALUES (@userId, @destination, @type, @hotel, @rating)";
 			return this.processCreate(sql, data);
 		}
 
@@ -25,9 +25,10 @@ namespace DatabaseLibrary.Storage
 
 		public override List<Dictionary<string, string>> GetAll()
 		{
-			List<string> columns = new List<string> {"Id", "Destination", "Hotel", "Landmarks", "Rating"};
+			List<string> columns = new List<string> { "Id", "Destination", "Hotel", "Rating" };
 			return this.processList(columns, "Trip");
 		}
+
 
 		public override void Delete(int? id)
 		{

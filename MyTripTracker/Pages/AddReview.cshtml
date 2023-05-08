@@ -1,0 +1,16 @@
+﻿@page
+@model MyTripTracker.Pages.AddReviewModel
+@{
+}
+
+
+<h1>Here you can review your trip</h1>
+
+<form method="post" class="add-landmark-form">
+	<label>Desription:</label>
+	<input type="text">
+	<label>Rating:</label>
+	<input type="text">
+	@*<input asp-for="Trip.Rating" class="input-here" min="0" max="5" />*@
+	<input type="submit" value="Submit Review">
+</form>

@@ -12,23 +12,25 @@ namespace MyTripTrackerLibrary.Service
 	public class TripManager
 	{
 		IStorageManager databaseManager;
+		LandmarkManager landmarkManager;
 		List<Trip> trips = new List<Trip>();
 
-		public TripManager(IStorageManager databaseManager)
+		public TripManager(IStorageManager databaseManager, LandmarkManager landmarkManager)
 		{
 			this.databaseManager = databaseManager;
+			this.landmarkManager = landmarkManager;
 		}
 
-		public Trip AddTrip(string destination, string hotel, string landmarks, int rating)
+		public Trip AddTrip(string destination, string hotel, int rating)
 		{
-			Trip trip = new Trip(null, destination, hotel, landmarks, rating);
+			Trip trip = new Trip(null, destination, hotel, rating);
 			TripRepository tripRepository = databaseManager.GetTripRepository();
 			Dictionary<string, string> data = new Dictionary<string, string> {
 				{"userId", "100" },
 				{"type", "test" },
 				{"destination", destination },
 				{"hotel", hotel },
-				{"landmarks", landmarks},
+/*				{"landmarks", landmarks},*/
 				{"rating", rating.ToString()}
 			};
 			int? tripId = tripRepository.Create(data);
@@ -41,7 +43,8 @@ namespace MyTripTrackerLibrary.Service
 			TripRepository tripRepository = databaseManager.GetTripRepository();
 			foreach (Dictionary<string, string> tripString in tripRepository.GetAll())
 			{
-				Trip trip = new Trip(int.Parse(tripString["Id"]), tripString["Destination"], tripString["Hotel"], tripString["Landmarks"], int.Parse(tripString["Rating"]));
+				Trip trip = new Trip(int.Parse(tripString["Id"]), tripString["Destination"], tripString["Hotel"], int.Parse(tripString["Rating"]));
+				trip.Landmarks = landmarkManager.GetTripLandmarks(trip.Id);
 				trips.Add(trip);
 			}
 			return trips;

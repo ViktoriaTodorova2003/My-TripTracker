@@ -29,5 +29,20 @@ namespace MyTripTrackerLibrary.Service
             tripRepository.CreateLandmark(data);
             return landmark;
         }
+
+        public List<Landmark> GetTripLandmarks(int? tripId)
+        {
+            List<Landmark> tripLandmarks= new List<Landmark>();
+            LandmarkRepository landmarkRepository = databaseManager.GetLandmarkRepository();
+			Console.WriteLine(tripId);
+			foreach (Dictionary<string, string> landmark in landmarkRepository.GetBy(tripId))
+            {
+                Landmark newLandmark = new Landmark(int.Parse(landmark["Id"]), landmark["Name"], int.Parse(landmark["TripId"]));
+                tripLandmarks.Add(newLandmark);
+				
+				Console.WriteLine(newLandmark.Name);
+            }
+            return tripLandmarks;
+        }
     }
 }

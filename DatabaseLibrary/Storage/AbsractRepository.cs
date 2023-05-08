@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 
 namespace DatabaseLibrary.Storage
 {
@@ -54,6 +56,31 @@ namespace DatabaseLibrary.Storage
 			conn.Close();
 			return entireInfo;
 		}
+
+		/*protected List<Dictionary<string, string>> processGetByTripId(List<string> columns, string tableName, Dictionary<string, string> where)
+		{
+			Dictionary<string, string> info;
+			var conn = DBconnection.GetConnection();
+			string sql = "";
+			SqlCommand cmd = new SqlCommand(sql, conn);
+			conn.Open();
+			SqlDataReader dr = cmd.ExecuteReader();
+			List<Dictionary<string, string>> entireInfo = new List<Dictionary<string, string>>();
+			while (dr.Read())
+			{
+				int i = 0;
+				info = new Dictionary<string, string>();
+				foreach (string column in columns)
+				{
+					info[column] = dr[i].ToString();
+					i++;
+				}
+
+				entireInfo.Add(info);
+			}
+			conn.Close();
+			return entireInfo;
+		}*/
 
 		protected void processDelete(int? id, string tableName)
 		{
@@ -107,7 +134,7 @@ namespace DatabaseLibrary.Storage
 			return null;
 		}
 
-		private string CreateSelectQuery(List<string> columns, string tableName)
+		protected string CreateSelectQuery(List<string> columns, string tableName)
 		{
 			string sql = "SELECT ";
 			foreach (string column in columns)
@@ -130,5 +157,24 @@ namespace DatabaseLibrary.Storage
 			sql += $" WHERE {name} = @{name};";
 			return sql;
 		}
+
+		/*private string CreateWhereQuery(List<string> columns, string tableName, Dictionary<string, string>  where)
+		{
+			string sql = "SELECT ";
+			foreach (string column in columns)
+			{
+				sql += column + ", ";
+			}
+
+			char[] charsToTrim = { ',', ' ' };
+			sql = sql.Trim(charsToTrim);
+			sql += $" FROM [{tableName}];";
+			sql += $" WHERE";
+			foreach(KeyValuePair<string, string> entry in where)
+			{
+				$"{} = {}";
+			}
+			return sql;
+		}*/
 	}
 }

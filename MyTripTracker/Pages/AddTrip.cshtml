@@ -11,10 +11,6 @@
 	<h1>Here you can fill in the details of your trip</h1>
 	<form class="form" method="post">
 		<table class="table-add-trip">
-@*			<tr>
-				<td>Type of trip:</td>
-			<td class="right-cell"></td>
-			</tr>*@
 			<tr>
 				<td>Destination:</td>
 				<td class="right-cell">
@@ -30,13 +26,6 @@
 				<td class="right-cell">
 					<input asp-for="Trip.Hotel" class="input-here" />
 			</tr>
-@*			<tr>
-				<td>Landmarks:</td>
-				<span style="color:red" asp-validation-for="Trip.Landmarks"></span>
-				<td class="right-cell">
-					<input asp-for="Trip.Landmarks" class="input-here" />
-				</td>
-			</tr>*@
 			<tr>
 				<td>Rating (0-5):</td>
 				<span style="color:red" asp-validation-for="Trip.Rating"></span>

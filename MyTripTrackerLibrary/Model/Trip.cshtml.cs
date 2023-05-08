@@ -8,22 +8,14 @@ namespace MyTripTrackerLibrary.Model
         public Trip()
         { }
 
-        public Trip(int? id, string destination, string hotel, string landmarks, int rating)
+        public Trip(int? id, string destination, string hotel, int rating)
         {
 			this.Id = id;
 			Destination = destination;
             Hotel = hotel;
-            Landmarks = landmarks;
             Rating = rating;
         }
 
-/*        public Trip(int? id, string destination, string hotel, int rating)
-        {
-            this.Id = id;
-            Destination = destination;
-            Hotel = hotel;
-            Rating = rating;
-        }*/
 
         public int? Id { get; set; }
 		[Required]
@@ -31,7 +23,7 @@ namespace MyTripTrackerLibrary.Model
         [Required]
         public string Hotel { get; set; }
         [Required]
-        public string Landmarks { get; set; } = "aa";
+        public List<Landmark> Landmarks { get; set; }
         [Required]
         public int Rating { get; set; }
 
