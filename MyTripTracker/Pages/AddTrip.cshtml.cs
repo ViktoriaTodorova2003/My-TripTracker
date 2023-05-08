@@ -37,13 +37,13 @@ namespace MyTripTracker.Pages
 		{
             if (ModelState.IsValid || true)
             {
-                tripManager.AddTrip(this.Trip.Destination, this.Trip.Hotel, this.Trip.Landmarks, this.Trip.Rating);
+                Trip newTrip = tripManager.AddTrip(this.Trip.Destination, this.Trip.Hotel, this.Trip.Landmarks, this.Trip.Rating);
                 System.Console.WriteLine(this.Trip.Destination);
                 System.Console.WriteLine(this.Trip.Hotel);
                 System.Console.WriteLine(this.Trip.Landmarks);
                 System.Console.WriteLine(this.Trip.Rating);
 
-				return new RedirectToPageResult("/AddLandmarks");
+				return new RedirectToPageResult("/AddLandmarks", new { id = newTrip.Id.ToString() });
 			}
             return Page();
 		}

@@ -31,7 +31,8 @@ namespace MyTripTrackerLibrary.Service
 				{"landmarks", landmarks},
 				{"rating", rating.ToString()}
 			};
-			tripRepository.Create(data);
+			int? tripId = tripRepository.Create(data);
+			trip.Id = tripId;
 			return trip;
 		}
 		public List<Trip> GetTrips()

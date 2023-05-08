@@ -24,10 +24,10 @@ namespace DatabaseLibrary.Storage
 				cmd.Parameters.AddWithValue("@" + item.Key, item.Value);
 			}
 			conn.Open();
-			cmd.ExecuteNonQuery();
+			/*int id= cmd.ExecuteNonQuery();*/
+			Int32 id = (Int32)cmd.ExecuteScalar();
 			conn.Close();
-			// TODO return id
-			return null;
+			return id;
 		}
 
 		protected List<Dictionary<string, string>> processList(List<string> columns, string tableName)

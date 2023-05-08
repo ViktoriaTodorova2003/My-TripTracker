@@ -13,13 +13,13 @@ namespace DatabaseLibrary.Storage
 
 		public override int? Create(IDictionary<string, string> data)
 		{
-			string sql = "INSERT INTO [Trip] (UserId, Destination, Type, Hotel, Landmarks, Rating) VALUES (@userId, @destination, @type, @hotel, @landmarks, @rating)";
+			string sql = "INSERT INTO [Trip] (UserId, Destination, Type, Hotel, Landmarks, Rating) OUTPUT INSERTED.ID VALUES (@userId, @destination, @type, @hotel, @landmarks, @rating)";
 			return this.processCreate(sql, data);
 		}
 
 		public int? CreateLandmark(IDictionary<string, string> data)
 		{
-            string sql = "INSERT INTO [Landmark] (Name, TripId) VALUES (@name, @tripId)";
+            string sql = "INSERT INTO [Landmark] (Name, TripId) OUTPUT INSERTED.ID VALUES (@name, @tripId)";
             return this.processCreate(sql, data);
         }
 

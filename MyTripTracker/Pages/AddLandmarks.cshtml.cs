@@ -19,13 +19,12 @@ namespace MyTripTracker.Pages
 
         [BindProperty]
         public Landmark Landmark { get; set; }
-        public string Name { get; set; }
-        public int TripId { get; set; } = 10000;
 
         public void OnGet()
         {
-            
-        }
+			/*      PageContext.HttpContext.Request.Query["tripId"];*/
+			var tripId = Request.Query["id"];
+		}
 
         public void OnPost()
         {
