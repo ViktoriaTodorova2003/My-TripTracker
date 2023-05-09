@@ -15,6 +15,7 @@ namespace MyTripTrackerLibrary.Service
 {
 	public class UserManager
 	{
+		public event EventHandler UserListUpdated;
 		IStorageManager databaseManager;
 		ServiceValidator serviceValidator;
 		List<User> users = new List<User>();
@@ -56,6 +57,8 @@ namespace MyTripTrackerLibrary.Service
 				{"email", email},
 				{"password", BCrypt.Net.BCrypt.HashPassword(password) }};
 			userRepository.Create(data);
+			UserListUpdated?.Invoke(this, EventArgs.Empty);
+
 			return user;
 		}
 
@@ -64,6 +67,7 @@ namespace MyTripTrackerLibrary.Service
 			SetSelectedUser(idAndEmail);
 			UserRepository userRepository = databaseManager.GetUserRepository();
 			userRepository.Delete(selectedUser.Id);
+			UserListUpdated?.Invoke(this, EventArgs.Empty);
 		}
 
 		public void EditUser(string newName, string newPassword)

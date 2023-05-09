@@ -19,9 +19,20 @@ namespace MyTripTrackerForms
 		{
 			InitializeComponent();
 			this.userManager = userManager;
+			this.userManager.UserListUpdated += new EventHandler(ReloadUsers);
+
 		}
 
 		private void UsersList_Load(object sender, EventArgs e)
+		{
+			lbUsersList.Items.Clear();
+			foreach (User u in userManager.GetUsers())
+			{
+				lbUsersList.Items.Add($"({u.Id}) {u.Email}");
+			}
+		}
+
+		private void ReloadUsers(object senser, EventArgs e)
 		{
 			lbUsersList.Items.Clear();
 			foreach (User u in userManager.GetUsers())
