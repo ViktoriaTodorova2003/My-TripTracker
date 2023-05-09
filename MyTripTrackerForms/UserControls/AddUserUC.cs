@@ -22,6 +22,9 @@ namespace MyTripTrackerForms.UserControls
 
 			btnCreateUser.FlatStyle = FlatStyle.Flat;
 			btnCreateUser.FlatAppearance.BorderSize = 0;
+
+			btnSeeUsers.FlatStyle = FlatStyle.Flat;
+			btnSeeUsers.FlatAppearance.BorderSize = 0;
 		}
 
 		private void btnCreateUser_Click(object sender, EventArgs e)
@@ -38,6 +41,12 @@ namespace MyTripTrackerForms.UserControls
 			{
 				MessageBox.Show(ex.Message);
 			}
+		}
+
+		private void btnSeeUsers_Click(object sender, EventArgs e)
+		{
+			var UsersList = new UsersList(this.userManager);
+			UsersList.Show();
 		}
 	}
 }

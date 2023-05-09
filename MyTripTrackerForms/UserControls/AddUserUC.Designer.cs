@@ -35,6 +35,7 @@
 			this.tbPassword = new System.Windows.Forms.TextBox();
 			this.tbEmail = new System.Windows.Forms.TextBox();
 			this.btnCreateUser = new System.Windows.Forms.Button();
+			this.btnSeeUsers = new System.Windows.Forms.Button();
 			this.SuspendLayout();
 			// 
 			// label1
@@ -100,11 +101,24 @@
 			this.btnCreateUser.UseVisualStyleBackColor = false;
 			this.btnCreateUser.Click += new System.EventHandler(this.btnCreateUser_Click);
 			// 
+			// btnSeeUsers
+			// 
+			this.btnSeeUsers.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+			this.btnSeeUsers.ForeColor = System.Drawing.Color.Silver;
+			this.btnSeeUsers.Location = new System.Drawing.Point(533, 3);
+			this.btnSeeUsers.Name = "btnSeeUsers";
+			this.btnSeeUsers.Size = new System.Drawing.Size(94, 29);
+			this.btnSeeUsers.TabIndex = 8;
+			this.btnSeeUsers.Text = "See Users";
+			this.btnSeeUsers.UseVisualStyleBackColor = false;
+			this.btnSeeUsers.Click += new System.EventHandler(this.btnSeeUsers_Click);
+			// 
 			// AddUserUC
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+			this.Controls.Add(this.btnSeeUsers);
 			this.Controls.Add(this.btnCreateUser);
 			this.Controls.Add(this.tbEmail);
 			this.Controls.Add(this.tbPassword);
@@ -128,5 +142,6 @@
 		private TextBox tbPassword;
 		private TextBox tbEmail;
 		private Button btnCreateUser;
+		private Button btnSeeUsers;
 	}
 }
