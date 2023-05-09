@@ -22,7 +22,7 @@ namespace MyTripTracker.Pages
         public void OnGet()
         {
         }
-        public void OnPost()
+        public IActionResult OnPost()
         {
             User loggedinUser  = this.userManager.AuthenticateUser(this.User.Email, this.User.Password);
             if (loggedinUser != null)
@@ -35,11 +35,13 @@ namespace MyTripTracker.Pages
 
 				var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
                 HttpContext.SignInAsync(new ClaimsPrincipal(claimsIdentity));
+                return new RedirectToPageResult("/ReviewTrips");
 
             } else
             {
                 Console.WriteLine("Unsuccesful log in");
-            }
+				return new RedirectToPageResult("/LogIn");
+			}
         }
     }
 }

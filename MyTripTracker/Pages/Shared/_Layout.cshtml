@@ -25,8 +25,20 @@
                 <a asp-area="" asp-page="/PrivacyPolicy">Privacy</a>
                 <a asp-area="" asp-page="/AddTrip">Add Trip</a>
                 <a asp-area="" asp-page="/ReviewTrips">View Trips</a>
-                <a id="login-button" asp-area="" asp-page="/LogIn">Log In</a>
-                <a asp-area="" asp-page="/LogOut">Log Out</a>
+                @*<a id="login-button" asp-area="" asp-page="/LogIn">Log In</a>
+                <a asp-area="" asp-page="/LogOut">Log Out</a>*@
+            @{
+                if (User != null && User.Identity != null && @User.Identity.Name != null)
+                {
+                    <span> Hallo @User.Identity.Name </span>
+                    <a id="login-button" asp-area="" asp-page="/LogOut">Log Out</a>
+
+                }
+                else
+                {
+                    <a id="login-button" asp-area="" asp-page="/LogIn">Log In</a>
+                }
+            }
         </nav>
     </header>
     <div class="container">

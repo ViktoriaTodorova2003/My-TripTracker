@@ -31,7 +31,7 @@ namespace MyTripTracker.Pages
             if (ModelState.IsValid || true)
             {
                 /*Trip newTrip = tripManager.AddTrip(this.Trip.Destination, this.Trip.Hotel, this.Trip.Rating);*/
-                Trip newTrip = tripManager.AddTrip(User.FindFirst("id").Value, this.Trip.Destination, this.Trip.Hotel, this.Trip.Rating);
+                Trip newTrip = tripManager.AddTrip(User.FindFirst("id").Value, this.Trip.Destination, this.Trip.Hotel,  this.Trip.Rating);
 
 				System.Console.WriteLine(this.Trip.Destination);
                 System.Console.WriteLine(this.Trip.Hotel);
