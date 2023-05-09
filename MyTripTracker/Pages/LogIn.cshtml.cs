@@ -31,8 +31,9 @@ namespace MyTripTracker.Pages
 
                 List<Claim> claims = new List<Claim>();
                 claims.Add(new Claim(ClaimTypes.Name, loggedinUser.Email));
+				claims.Add(new Claim("id", loggedinUser.Id.ToString()));
 
-                var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+				var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
                 HttpContext.SignInAsync(new ClaimsPrincipal(claimsIdentity));
 
             } else

@@ -21,12 +21,12 @@ namespace MyTripTrackerLibrary.Service
 			this.landmarkManager = landmarkManager;
 		}
 
-		public Trip AddTrip(string destination, string hotel, int rating)
+		public Trip AddTrip(string userId, string destination, string hotel, int rating)
 		{
 			Trip trip = new Trip(null, destination, hotel, rating);
 			TripRepository tripRepository = databaseManager.GetTripRepository();
 			Dictionary<string, string> data = new Dictionary<string, string> {
-				{"userId", "100" },
+				{"userId", userId },
 				{"type", "test" },
 				{"destination", destination },
 				{"hotel", hotel },
