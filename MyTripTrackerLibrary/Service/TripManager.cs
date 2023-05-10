@@ -3,6 +3,7 @@ using DatabaseLibrary.Storage;
 using MyTripTrackerLibrary.Model;
 using System;
 using System.Collections.Generic;
+using System.Dynamic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -13,12 +14,14 @@ namespace MyTripTrackerLibrary.Service
 	{
 		IStorageManager databaseManager;
 		LandmarkManager landmarkManager;
+		TripProcessor tripProcessor;
 		List<Trip> trips = new List<Trip>();
 
-		public TripManager(IStorageManager databaseManager, LandmarkManager landmarkManager)
+		public TripManager(IStorageManager databaseManager, LandmarkManager landmarkManager, TripProcessor tripProcessor)
 		{
 			this.databaseManager = databaseManager;
 			this.landmarkManager = landmarkManager;
+			this.tripProcessor = tripProcessor;
 		}
 
 		public Trip AddTrip(string? userId, string destination, string hotel, int rating)
@@ -55,5 +58,39 @@ namespace MyTripTrackerLibrary.Service
 			TripRepository tripRepository = databaseManager.GetTripRepository();
 			tripRepository.Delete(id);
 		}
-	}
+
+/*		public Trip GetTopRatedTrip()
+		{
+			List<Trip> allTrips = new List<Trip>();
+			allTrips = this.GetTrips();
+
+            Trip highestRatedTrip = allTrips[0];
+            for (int i = 1; i < allTrips.Count; i++)
+            {
+                if (highestRatedTrip.Rating < allTrips[i].Rating)
+                {
+                    highestRatedTrip = allTrips[i];
+                }
+            }
+            return highestRatedTrip;
+        }*/
+
+		public Trip GetTopRatedTrip()
+		{
+            List<Trip> allTrips = new List<Trip>();
+            allTrips = this.GetTrips();
+
+			return tripProcessor.GetHighestRatedTrip(allTrips);
+
+        }
+
+		public Trip GetLowestRatedTrip()
+		{
+            List<Trip> allTrips = new List<Trip>();
+            allTrips = this.GetTrips();
+
+            return tripProcessor.GetLowestRatedTrip(allTrips);
+
+        }
+    }
 }
