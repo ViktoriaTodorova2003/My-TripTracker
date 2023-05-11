@@ -21,7 +21,7 @@ body {
     justify-items: center;
     height: 100%;
     display: grid;
-    grid-template-columns: 3% max-content max-content max-content max-content max-content auto;
+    grid-template-columns: 3% max-content max-content max-content max-content max-content max-content auto;
 }
 
 

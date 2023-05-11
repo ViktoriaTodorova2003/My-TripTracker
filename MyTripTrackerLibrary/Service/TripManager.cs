@@ -59,7 +59,7 @@ namespace MyTripTrackerLibrary.Service
 			tripRepository.Delete(id);
 		}
 
-/*		public Trip GetTopRatedTrip()
+/*		public Trip GetTopRatedTrips()
 		{
 			List<Trip> allTrips = new List<Trip>();
 			allTrips = this.GetTrips();
@@ -75,12 +75,12 @@ namespace MyTripTrackerLibrary.Service
             return highestRatedTrip;
         }*/
 
-		public Trip GetTopRatedTrip()
+		public List<Trip> GetTopRatedTrips()
 		{
             List<Trip> allTrips = new List<Trip>();
             allTrips = this.GetTrips();
 
-			return tripProcessor.GetHighestRatedTrip(allTrips);
+			return tripProcessor.GetHighestRatedTrips(allTrips);
 
         }
 

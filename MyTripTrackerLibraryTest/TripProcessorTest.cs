@@ -27,9 +27,9 @@ namespace MyTripTrackerLibraryTest
             List<Trip> first = new List<Trip> { trips[5], trips[1], trips[2], trips[0], trips[3], trips[4] };
             List<Trip> last = new List<Trip> { trips[0], trips[1], trips[2], trips[4], trips[3], trips[5] };
 
-            Assert.AreEqual(trips[5], tripProcessor.GetHighestRatedTrip(middle));
-            Assert.AreEqual(trips[5], tripProcessor.GetHighestRatedTrip(first));
-            Assert.AreEqual(trips[5], tripProcessor.GetHighestRatedTrip(last));
+            Assert.AreEqual(trips[5], tripProcessor.GetHighestRatedTrips(middle));
+            Assert.AreEqual(trips[5], tripProcessor.GetHighestRatedTrips(first));
+            Assert.AreEqual(trips[5], tripProcessor.GetHighestRatedTrips(last));
         }
 
         [TestMethod]

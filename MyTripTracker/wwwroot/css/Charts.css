@@ -1,0 +1,15 @@
+﻿body {
+}
+
+.highest-rated-trips {
+    display: grid;
+    grid-template-columns: repeat(auto-fit);
+    column-gap: 100px;
+    border: 1px solid red;
+}
+
+.highest-rating {
+    font-weight: bold;
+    font-size: 18px;
+    color: darkgray;
+}

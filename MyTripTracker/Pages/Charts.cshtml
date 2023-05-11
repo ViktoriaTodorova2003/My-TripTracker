@@ -1,0 +1,17 @@
+﻿@page
+@model MyTripTracker.Pages.ChartsModel
+@{
+}
+
+<h2>Here are you're favourite trips</h2>
+
+@foreach(var trip in Model.highestRatedTrips)
+{
+	<div class="highest-rated-trips">
+	<p class="highest-rating">Rating: @trip.Rating</p>
+	<p>@trip.Destination</p>	
+	<p>Hotel: @trip.Hotel</p>
+@*// Add landmarks*@
+	</div>
+
+ }

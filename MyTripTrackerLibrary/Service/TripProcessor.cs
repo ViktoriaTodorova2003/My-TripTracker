@@ -9,8 +9,31 @@ namespace MyTripTrackerLibrary.Service
 {
     public class TripProcessor
     {
-        public Trip GetHighestRatedTrip(List<Trip> trips)
+		public List<Trip> GetHighestRatedTrips(List<Trip> trips)
+		{
+			List<Trip> highestRatedTrips = new List<Trip>();
+			Trip pickedTrip = trips[0];
+			foreach (Trip t in trips)
+			{
+				if (pickedTrip.Rating < t.Rating)
+				{
+					pickedTrip = t;
+				}
+			}
+			foreach (Trip t in trips)
+            {
+				if (t.Rating == pickedTrip.Rating)
+				{
+					highestRatedTrips.Add(t);
+				}
+			}
+            return highestRatedTrips;
+		}
+
+
+		/*public List<Trip> GetHighestRatedTrips(List<Trip> trips)
         {
+            List<Trip> highestRatedTrips= new List<Trip>();
             Trip trip = trips[0];
             for (int i = 1; i < trips.Count; i++)
             {
@@ -21,9 +44,9 @@ namespace MyTripTrackerLibrary.Service
             }
 
             return trip;
-        }
+        }*/
 
-        public Trip GetLowestRatedTrip(List<Trip> trips)
+		public Trip GetLowestRatedTrip(List<Trip> trips)
         {
             Trip trip = trips[0];
             for (int i = 1; i < trips.Count; i++)
