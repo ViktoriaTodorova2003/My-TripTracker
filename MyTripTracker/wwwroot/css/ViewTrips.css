@@ -1,13 +1,37 @@
 ﻿
-
-p {
-    /*color: darkred;*/
+#title {
+    margin-top: 20px;
+    margin-bottom: 30px;
 }
 
-.trip-display {
-    /*dsiplay: grid;*/
+.all-trips {
     display: grid;
-    grid-template-columns: repeat(auto-fit, /*10vmax*/ );
+    grid-template-columns: repeat(auto-fill/*, minmax(200px, 1fr)*/);
+    gap: 20px;
+}
+
+.individual {
+    background-color: #f2f2f2;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+#destination-title {
+    font-weight: bold;
+    font-size: 18px;
+    color: #9e9e9e;
+}
+
+#delete-trip-button {
+    float: right;
+    color: #9e9e9e;
+    text-decoration: none;
+}
+
+
+/*.trip-display {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,*/ /*10vmax*/ /*);
     grid-gap: 50px;
     border: 1px solid gray;
     background: #e6e6e6;
@@ -15,4 +39,4 @@ p {
     text-align: center;
     border-radius: 10px;
     margin-bottom: 10px;
-}
+}*/

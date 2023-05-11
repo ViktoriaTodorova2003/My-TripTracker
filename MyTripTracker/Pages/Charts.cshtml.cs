@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MyTripTrackerLibrary.Model;
@@ -5,7 +6,8 @@ using MyTripTrackerLibrary.Service;
 
 namespace MyTripTracker.Pages
 {
-    public class ChartsModel : PageModel
+	[Authorize]
+	public class ChartsModel : PageModel
     {
         TripManager tripManager;
         public List<Trip> highestRatedTrips = new List<Trip>();

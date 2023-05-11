@@ -10,7 +10,7 @@ namespace MyTripTracker.Pages
         public IActionResult OnGet()
         {
             HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-			return new RedirectToPageResult("/LogIns");
+			return new RedirectToPageResult("/LogIn");
 		}
     }
 }

@@ -4,11 +4,25 @@
 
 }
 
-</br>
- @foreach(var trip in Model.trips)
+<h2 id="title"> Here are all your amazing trips: </h2>
+
+<div class="all-trips">
+	@foreach (var trip in Model.trips)
+	{
+		<div class="individual">
+			<p id="destination-title">@trip.Destination</p>
+			<p>Hotel: @trip.Hotel</p>
+			<p>Rating: @trip.Rating/5 <a id="delete-trip-button" href="/DeleteTrip?id=@trip.Id">Delete trip</a></p>
+			
+		</div>
+
+	}
+</div>
+
+ @*@foreach(var trip in Model.trips)
  {
 	<div class="trip-display">
 	<p>@trip.Destination <a href="/DeleteTrip?id=@trip.Id">Delete</a> <a href="/EditTrip?id=@trip.Id">Edit</a></p>
 	</div>
 
- }
+ }*@
