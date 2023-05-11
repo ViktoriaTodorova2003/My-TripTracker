@@ -1,5 +1,4 @@
-﻿//using MyTripTrackerLibrary.Model;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Linq;
@@ -16,17 +15,12 @@ namespace DatabaseLibrary.Storage
 			string sql = "INSERT INTO [Trip] (UserId, Destination, Type, Hotel, Rating) OUTPUT INSERTED.ID VALUES (@userId, @destination, @type, @hotel, @rating)";
 			return this.processCreate(sql, data);
 		}
-		public int? CreateBussines(IDictionary<string, string> data)
-		{
-			string sql = "INSERT INTO [Trip] (UserId, Destination, Type, Hotel, Rating, Conference) OUTPUT INSERTED.ID VALUES (@userId, @destination, @type, @hotel, @rating, @Conference)";
-			return this.processCreate(sql, data);
-		}
 
 		public int? CreateLandmark(IDictionary<string, string> data)
 		{
-            string sql = "INSERT INTO [Landmark] (Name, TripId) OUTPUT INSERTED.ID VALUES (@name, @tripId)";
-            return this.processCreate(sql, data);
-        }
+			string sql = "INSERT INTO [Landmark] (Name, TripId) OUTPUT INSERTED.ID VALUES (@name, @tripId)";
+			return this.processCreate(sql, data);
+		}
 
 		public override List<Dictionary<string, string>> GetAll()
 		{
@@ -40,31 +34,30 @@ namespace DatabaseLibrary.Storage
 			this.processDelete(id, "Trip");
 		}
 
-
-
-
-
-
-
-
-
-
+		public void UpdateConferenceId(int? tripId, int? confId)
+		{
+			string sql = "UPDATE [Trip] SET ConferenceId = @ConferenceId WHERE Id = @Id;";
+			Dictionary<string, string> data = new Dictionary<string, string>();
+			data["ConferenceId"] = confId.ToString();
+			data["Id"] = tripId.ToString();
+			this.processUpdate(sql, data);
+		}
 
 		public override void Update(IDictionary<string, string> data)
 		{
 
-/*			string sql = "";
-			data["password"].ToString();
-			if (data["password"].ToString() == "")
-			{
-				sql = "UPDATE [User] SET Name = @name WHERE Id = @userId;";
-			}
-			else
-			{
-				data["password"] = BCrypt.Net.BCrypt.HashPassword(data["password"].ToString());
-				sql = "UPDATE [User] SET Name = @name, Password = @password WHERE Id = @userId;";
-			}
-			this.processCreate(sql, data);*/
+			/*			string sql = "";
+						data["password"].ToString();
+						if (data["password"].ToString() == "")
+						{
+							sql = "UPDATE [User] SET Name = @name WHERE Id = @userId;";
+						}
+						else
+						{
+							data["password"] = BCrypt.Net.BCrypt.HashPassword(data["password"].ToString());
+							sql = "UPDATE [User] SET Name = @name, Password = @password WHERE Id = @userId;";
+						}
+						this.processCreate(sql, data);*/
 		}
 	}
 }

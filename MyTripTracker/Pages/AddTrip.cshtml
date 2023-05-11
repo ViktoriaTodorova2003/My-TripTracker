@@ -8,18 +8,18 @@
 
 
 
-	<h2 id="title">Here you can fill in the details of your trip</h2>
-	<form class="form" method="post">
-		<table class="table-add-trip">
-			<tr>
-				<td>Destination:</td>
-				<td class="right-cell">
-					<input asp-for="Trip.Destination" class="input-here"/>
-					<br/>
-					<span style="color:red" asp-validation-for="Trip.Destination"></span>
+<h1>Here you can fill in the details of your trip</h1>
+<form class="form" method="post">
+	<table class="table-add-trip">
+		<tr>
+			<td>Destination:</td>
+			<td class="right-cell">
+				<input asp-for="Trip.Destination" class="input-here" />
+				<br />
+				<span style="color:red" asp-validation-for="Trip.Destination"></span>
 
-				</td>
-			</tr>
+			</td>
+		</tr>
 		<tr>
 			<td>Type:</td>
 
@@ -37,40 +37,36 @@
 
 			<td>Conf name:</td>
 			<td class="right-cell">
-				<input asp-for="Conference" class="input-here" />
+				<input asp-for="Conference.Name" class="input-here" />
 				<br />
-				<span style="color:red" asp-validation-for="Trip.Destination"></span>
 			</td>
 
 		</tr>
 
-
-			<tr>
-				<td>Hotel:</td>
-				<span style="color:red" asp-validation-for="Trip.Hotel"></span>
-				<td class="right-cell">
-					<input asp-for="Trip.Hotel" class="input-here" />
-			</tr>
-			<tr>
-				<td>Rating (0-5):</td>
-				<span style="color:red" asp-validation-for="Trip.Rating"></span>
-				<td class="right-cell">
-					<input asp-for="Trip.Rating" class="input-here" min="0" max="5" />
-				</td>
-			</tr>
-		</table>
-		<input type="submit" value="Submit">
-	</form>
-	<img id="yacht" src="~/photos/yacht.png" />
+		<tr>
+			<td>Hotel:</td>
+			<span style="color:red" asp-validation-for="Trip.Hotel"></span>
+			<td class="right-cell">
+				<input asp-for="Trip.Hotel" class="input-here" />
+		</tr>
+		<tr>
+			<td>Rating (0-5):</td>
+			<span style="color:red" asp-validation-for="Trip.Rating"></span>
+			<td class="right-cell">
+				<input asp-for="Trip.Rating" class="input-here" min="0" max="5" />
+			</td>
+		</tr>
+	</table>
+	<input type="submit" value="Submit">
+</form>
+<img id="yacht" src="~/photos/yacht.png" />
 
 <script src="~/lib/jquery/dist/jquery.js"></script>
 <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
 <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
-
 <script>
 
-	function TripType(value)
-	{
+	function TripType(value) {
 		conf = document.getElementById("conference");
 		if (value == 'private_trip') {
 			conf.style.display = 'none';
@@ -78,7 +74,7 @@
 			conf.style.display = 'table-row'
 		}
 
-		return true; 
+		return true;
 	}
 
 </script>

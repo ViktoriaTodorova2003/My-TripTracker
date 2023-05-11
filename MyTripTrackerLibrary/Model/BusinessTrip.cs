@@ -6,11 +6,11 @@ using System.Threading.Tasks;
 
 namespace MyTripTrackerLibrary.Model
 {
-    public class BusinessTrip : Trip
-    {
-		private string Conference { get; set; }
+	public class BusinessTrip : Trip
+	{
+		public Conference Conference { get; set; }
 
-		public BusinessTrip(int? id, string destination, string hotel, int rating, string conference)
+		public BusinessTrip(int? id, string destination, string hotel, int rating, Conference conference)
 		{
 			this.Id = id;
 			Destination = destination;

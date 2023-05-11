@@ -12,6 +12,12 @@ namespace MyTripTrackerLibrary.Service
 {
 	public class TripManager
 	{
+		public delegate int PostProcessing(Conference conference);
+
+		public PostProcessing StartPostProcessing { get; set; }
+
+		public Conference Conference { get; set; }
+
 		IStorageManager databaseManager;
 		LandmarkManager landmarkManager;
 		TripProcessor tripProcessor;
@@ -24,37 +30,23 @@ namespace MyTripTrackerLibrary.Service
 			this.tripProcessor = tripProcessor;
 		}
 
-		public Trip AddTrip(string? userId, string destination, string hotel, int rating)
+		public Trip AddTrip(string? userId, Trip trip)
 		{
-			Trip trip = new Trip(null, destination, hotel, rating);
 			TripRepository tripRepository = databaseManager.GetTripRepository();
 			Dictionary<string, string> data = new Dictionary<string, string> {
 				{"userId", userId },
-				{"type", "test" },
-				{"destination", destination },
-				{"hotel", hotel },
-/*				{"landmarks", landmarks},*/
-				{"rating", rating.ToString()}
+				{"type", "personal_trip" },
+				{"destination", trip.Destination },
+				{"hotel", trip.Hotel },
+				{"rating", trip.Rating.ToString()}
 			};
 			int? tripId = tripRepository.Create(data);
 			trip.Id = tripId;
-			return trip;
-		}
-
-		public BusinessTrip AddBussinesTrip(string? userId, string destination, string hotel, int rating, string conference)
-		{
-			BusinessTrip trip = new BusinessTrip(null, destination, hotel, rating, conference);
-			TripRepository tripRepository = databaseManager.GetTripRepository();
-			Dictionary<string, string> data = new Dictionary<string, string> {
-				{"userId", userId },
-				{"type", "bussines_trip" },
-				{"destination", destination },
-				{"hotel", hotel },
-				{"rating", rating.ToString()},
-				{"conference", conference }
-			};
-			int? tripId = tripRepository.CreateBussines(data);
-			trip.Id = tripId;
+			if (this.StartPostProcessing != null)
+			{
+				int? confId = this.StartPostProcessing?.Invoke(this.Conference);
+				tripRepository.UpdateConferenceId(tripId, confId);
+			}
 			return trip;
 		}
 
@@ -77,38 +69,38 @@ namespace MyTripTrackerLibrary.Service
 			tripRepository.Delete(id);
 		}
 
-/*		public Trip GetTopRatedTrips()
+		/*		public Trip GetTopRatedTrip()
+				{
+					List<Trip> allTrips = new List<Trip>();
+					allTrips = this.GetTrips();
+
+					Trip highestRatedTrip = allTrips[0];
+					for (int i = 1; i < allTrips.Count; i++)
+					{
+						if (highestRatedTrip.Rating < allTrips[i].Rating)
+						{
+							highestRatedTrip = allTrips[i];
+						}
+					}
+					return highestRatedTrip;
+				}*/
+
+		public List<Trip> GetTopRatedTrips()
 		{
 			List<Trip> allTrips = new List<Trip>();
 			allTrips = this.GetTrips();
 
-            Trip highestRatedTrip = allTrips[0];
-            for (int i = 1; i < allTrips.Count; i++)
-            {
-                if (highestRatedTrip.Rating < allTrips[i].Rating)
-                {
-                    highestRatedTrip = allTrips[i];
-                }
-            }
-            return highestRatedTrip;
-        }*/
-
-		public List<Trip> GetTopRatedTrips()
-		{
-            List<Trip> allTrips = new List<Trip>();
-            allTrips = this.GetTrips();
-
 			return tripProcessor.GetHighestRatedTrips(allTrips);
 
-        }
+		}
 
 		public Trip GetLowestRatedTrip()
 		{
-            List<Trip> allTrips = new List<Trip>();
-            allTrips = this.GetTrips();
+			List<Trip> allTrips = new List<Trip>();
+			allTrips = this.GetTrips();
 
-            return tripProcessor.GetLowestRatedTrip(allTrips);
+			return tripProcessor.GetLowestRatedTrip(allTrips);
 
-        }
-    }
+		}
+	}
 }

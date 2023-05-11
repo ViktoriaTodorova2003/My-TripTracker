@@ -32,6 +32,22 @@ namespace DatabaseLibrary.Storage
 			return id;
 		}
 
+		protected void processUpdate(string sql, IDictionary<string, string> data)
+		{
+			var conn = DBconnection.GetConnection();
+			SqlCommand cmd = new SqlCommand(sql, conn);
+
+			foreach (var item in data)
+			{
+				cmd.Parameters.AddWithValue("@" + item.Key, item.Value);
+			}
+			conn.Open();
+			cmd.ExecuteNonQuery();
+
+			conn.Close();
+
+		}
+
 		protected List<Dictionary<string, string>> processList(List<string> columns, string tableName)
 		{
 			Dictionary<string, string> info;
@@ -45,7 +61,7 @@ namespace DatabaseLibrary.Storage
 			{
 				int i = 0;
 				info = new Dictionary<string, string>();
-				foreach(string column in columns)
+				foreach (string column in columns)
 				{
 					info[column] = dr[i].ToString();
 					i++;
@@ -157,24 +173,5 @@ namespace DatabaseLibrary.Storage
 			sql += $" WHERE {name} = @{name};";
 			return sql;
 		}
-
-		/*private string CreateWhereQuery(List<string> columns, string tableName, Dictionary<string, string>  where)
-		{
-			string sql = "SELECT ";
-			foreach (string column in columns)
-			{
-				sql += column + ", ";
-			}
-
-			char[] charsToTrim = { ',', ' ' };
-			sql = sql.Trim(charsToTrim);
-			sql += $" FROM [{tableName}];";
-			sql += $" WHERE";
-			foreach(KeyValuePair<string, string> entry in where)
-			{
-				$"{} = {}";
-			}
-			return sql;
-		}*/
 	}
 }
