@@ -9,7 +9,8 @@
 	<label>Name of landmark:</label>
 	<input asp-for="Landmark.TripId" type="hidden" value="@Request.Query["id"]">
 	<input asp-for="Landmark.Name">
-	<input type="submit" value="Add landmark">
+	<input type ="button" value="Skip">
+	<input id="submit-landmark" type="submit" value="Add landmark">
 </form>
 
 <div class="progress-line">

@@ -16,6 +16,11 @@ namespace DatabaseLibrary.Storage
 			string sql = "INSERT INTO [Trip] (UserId, Destination, Type, Hotel, Rating) OUTPUT INSERTED.ID VALUES (@userId, @destination, @type, @hotel, @rating)";
 			return this.processCreate(sql, data);
 		}
+		public int? CreateBussines(IDictionary<string, string> data)
+		{
+			string sql = "INSERT INTO [Trip] (UserId, Destination, Type, Hotel, Rating, Conference) OUTPUT INSERTED.ID VALUES (@userId, @destination, @type, @hotel, @rating, @Conference)";
+			return this.processCreate(sql, data);
+		}
 
 		public int? CreateLandmark(IDictionary<string, string> data)
 		{
@@ -34,6 +39,16 @@ namespace DatabaseLibrary.Storage
 		{
 			this.processDelete(id, "Trip");
 		}
+
+
+
+
+
+
+
+
+
+
 
 		public override void Update(IDictionary<string, string> data)
 		{

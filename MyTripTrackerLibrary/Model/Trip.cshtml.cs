@@ -26,8 +26,9 @@ namespace MyTripTrackerLibrary.Model
         public List<Landmark> Landmarks { get; set; }
         [Required]
         public int Rating { get; set; }
+		public string Type { get; set; }
 
-        public string GetInfo()
+		public string GetInfo()
         {
             return Destination + " " + Hotel;
         }

@@ -20,6 +20,31 @@
 
 				</td>
 			</tr>
+		<tr>
+			<td>Type:</td>
+
+			<td class="right-cell">
+				<select asp-for="Trip.Type" class="input-here" onchange="TripType(this.value)">
+					<option value="private_trip"> Private Trip </option>
+					<option value="bussines_trip"> Bussines Trip </option>
+				</select>
+				<br />
+				<span style="color:red" asp-validation-for="Trip.Type"></span>
+			</td>
+		</tr>
+
+		<tr style="display:none" id="conference">
+
+			<td>Conf name:</td>
+			<td class="right-cell">
+				<input asp-for="Conference" class="input-here" />
+				<br />
+				<span style="color:red" asp-validation-for="Trip.Destination"></span>
+			</td>
+
+		</tr>
+
+
 			<tr>
 				<td>Hotel:</td>
 				<span style="color:red" asp-validation-for="Trip.Hotel"></span>
@@ -41,3 +66,19 @@
 <script src="~/lib/jquery/dist/jquery.js"></script>
 <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
 <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+<script>
+
+	function TripType(value)
+	{
+		conf = document.getElementById("conference");
+		if (value == 'private_trip') {
+			conf.style.display = 'none';
+		} else {
+			conf.style.display = 'table-row'
+		}
+
+		return true; 
+	}
+
+</script>

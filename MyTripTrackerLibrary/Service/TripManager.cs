@@ -40,6 +40,24 @@ namespace MyTripTrackerLibrary.Service
 			trip.Id = tripId;
 			return trip;
 		}
+
+		public BusinessTrip AddBussinesTrip(string? userId, string destination, string hotel, int rating, string conference)
+		{
+			BusinessTrip trip = new BusinessTrip(null, destination, hotel, rating, conference);
+			TripRepository tripRepository = databaseManager.GetTripRepository();
+			Dictionary<string, string> data = new Dictionary<string, string> {
+				{"userId", userId },
+				{"type", "bussines_trip" },
+				{"destination", destination },
+				{"hotel", hotel },
+				{"rating", rating.ToString()},
+				{"conference", conference }
+			};
+			int? tripId = tripRepository.CreateBussines(data);
+			trip.Id = tripId;
+			return trip;
+		}
+
 		public List<Trip> GetTrips()
 		{
 			trips.Clear();
