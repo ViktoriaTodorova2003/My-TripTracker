@@ -31,20 +31,39 @@ namespace MyTripTrackerLibrary.Service
 		}
 
 
-		/*public List<Trip> GetHighestRatedTrips(List<Trip> trips)
-        {
-            List<Trip> highestRatedTrips= new List<Trip>();
-            Trip trip = trips[0];
-            for (int i = 1; i < trips.Count; i++)
+		public List<Trip> GetThreeRecentHighestRatedTrips(List<Trip> highestRatedTrips)
+		{
+			bool change = true;
+			Trip exchange;
+
+            for (int t = 0; t < highestRatedTrips.Count - 1; t++)
             {
-                if (trip.Rating < trips[i].Rating)
+                if (Int64.Parse(highestRatedTrips[t].Timestamp) < Int64.Parse(highestRatedTrips[t + 1].Timestamp))
                 {
-                    trip = trips[i];
-                }
+					change = true;
+					exchange = highestRatedTrips[t];
+					highestRatedTrips[t] = highestRatedTrips[t + 1];
+					highestRatedTrips[t + 1] = exchange;
+				}
             }
 
-            return trip;
-        }*/
+			if (highestRatedTrips.Count <= 3)
+			{
+				return highestRatedTrips;
+			}
+            else
+            {
+                List<Trip> topThreeRecentTrips = new List<Trip>();
+                for (int a = 0; a < 3; a++)
+                {
+                    topThreeRecentTrips.Add(highestRatedTrips[a]);
+                }
+                return topThreeRecentTrips;
+            }
+
+
+
+		}
 
 		public Trip GetLowestRatedTrip(List<Trip> trips)
         {

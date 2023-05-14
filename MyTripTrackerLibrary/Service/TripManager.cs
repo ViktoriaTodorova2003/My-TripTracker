@@ -38,29 +38,14 @@ namespace MyTripTrackerLibrary.Service
 				{"type", "personal_trip" },
 				{"destination", trip.Destination },
 				{"hotel", trip.Hotel },
-				{"rating", trip.Rating.ToString()}
+				{"rating", trip.Rating.ToString()},
+				{"timestamp", trip.Timestamp }
 			};
 
 			trip.Id = tripRepository.Create(data);
 			this.StartPostProcessing?.Invoke(this.Conference, trip.Id);
 
 			return trip;
-			/*TripRepository tripRepository = databaseManager.GetTripRepository();
-			Dictionary<string, string> data = new Dictionary<string, string> {
-				{"userId", userId },
-				{"type", "personal_trip" },
-				{"destination", trip.Destination },
-				{"hotel", trip.Hotel },
-				{"rating", trip.Rating.ToString()}
-			};
-			int? tripId = tripRepository.Create(data);
-			trip.Id = tripId;
-			if (this.StartPostProcessing != null)
-			{
-				int? confId = this.StartPostProcessing?.Invoke(this.Conference);
-				tripRepository.UpdateConferenceId(tripId, confId);
-			}
-			return trip;*/
 		}
 
 		public List<Trip> GetTrips()
@@ -69,7 +54,7 @@ namespace MyTripTrackerLibrary.Service
 			TripRepository tripRepository = databaseManager.GetTripRepository();
 			foreach (Dictionary<string, string> tripString in tripRepository.GetAll())
 			{
-				Trip trip = new Trip(int.Parse(tripString["Id"]), tripString["Destination"], tripString["Hotel"], int.Parse(tripString["Rating"]));
+				Trip trip = new Trip(int.Parse(tripString["Id"]), tripString["Destination"], tripString["Hotel"], int.Parse(tripString["Rating"]), tripString["Timestamp"]);
 				trip.Landmarks = landmarkManager.GetTripLandmarks(trip.Id);
 				trips.Add(trip);
 			}
@@ -82,28 +67,12 @@ namespace MyTripTrackerLibrary.Service
 			tripRepository.Delete(id);
 		}
 
-		/*		public Trip GetTopRatedTrip()
-				{
-					List<Trip> allTrips = new List<Trip>();
-					allTrips = this.GetTrips();
-
-					Trip highestRatedTrip = allTrips[0];
-					for (int i = 1; i < allTrips.Count; i++)
-					{
-						if (highestRatedTrip.Rating < allTrips[i].Rating)
-						{
-							highestRatedTrip = allTrips[i];
-						}
-					}
-					return highestRatedTrip;
-				}*/
-
 		public List<Trip> GetTopRatedTrips()
 		{
 			List<Trip> allTrips = new List<Trip>();
 			allTrips = this.GetTrips();
 
-			return tripProcessor.GetHighestRatedTrips(allTrips);
+			return tripProcessor.GetThreeRecentHighestRatedTrips(allTrips);
 
 		}
 

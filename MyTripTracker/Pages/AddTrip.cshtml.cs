@@ -49,6 +49,7 @@ namespace MyTripTracker.Pages
 				System.Console.WriteLine(this.Trip.Destination);
 				System.Console.WriteLine(this.Trip.Hotel);
 				System.Console.WriteLine(this.Trip.Rating);
+				System.Console.WriteLine("timestamp: " + this.Trip.Timestamp);
 
 				return new RedirectToPageResult("/AddLandmarks", new { id = trip.Id.ToString() });
 			}
