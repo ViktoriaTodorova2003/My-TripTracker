@@ -21,7 +21,7 @@ namespace MyTripTrackerLibrary.Model
             this.Name = name;
             this.TripId = tripId;
         }
-
+            
         public int? Id { get; set; }
         [Required]
         public string Name { get; set; }

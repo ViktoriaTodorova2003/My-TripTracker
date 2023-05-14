@@ -1,4 +1,5 @@
 ﻿using MyTripTrackerLibrary.Model;
+using MyTripTrackerLibrary.Service;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,11 +10,20 @@ namespace MyTripTrackerLibrary.EventHandlers
 {
 	public class AddConferenceHandler
 	{
-		public int AddConference(Conference conference)
+		private ConferenceManager conferenceManager;
+		private TripManager tripMnager;
+		public AddConferenceHandler(ConferenceManager conferenceManager, TripManager tripManager)
 		{
-			//create conference and return id
-			Console.WriteLine(conference.Name);
-			return 1;
+			this.conferenceManager = conferenceManager;
+			this.tripMnager = tripManager;
+		}
+
+		public int? AddConference(Conference conference, int? tripId)
+		{
+			int? conferneceId = this.conferenceManager.AddConference(conference);
+			this.tripMnager.UpdateTripConference(tripId, conferneceId);
+			return conferneceId;
 		}
 	}
 }
+

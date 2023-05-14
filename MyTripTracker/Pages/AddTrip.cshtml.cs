@@ -13,10 +13,13 @@ namespace MyTripTracker.Pages
 	public class AddTripModel : PageModel
 	{
 		TripManager tripManager;
+		ConferenceManager conferenceManager;
+
 		int? userId = null;
-		public AddTripModel(TripManager tripManager)
+		public AddTripModel(TripManager tripManager, ConferenceManager conferenceManager)
 		{
 			this.tripManager = tripManager;
+			this.conferenceManager = conferenceManager;
 		}
 
 		[BindProperty]
@@ -38,7 +41,7 @@ namespace MyTripTracker.Pages
 				if (this.Trip.Type == "bussines_trip")
 				{
 					tripManager.Conference = this.Conference;
-					AddConferenceHandler bussinesTripHandler = new AddConferenceHandler();
+					AddConferenceHandler bussinesTripHandler = new AddConferenceHandler(this.conferenceManager, this.tripManager);
 					tripManager.StartPostProcessing += bussinesTripHandler.AddConference;
 				}
 

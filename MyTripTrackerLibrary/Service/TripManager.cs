@@ -12,7 +12,7 @@ namespace MyTripTrackerLibrary.Service
 {
 	public class TripManager
 	{
-		public delegate int PostProcessing(Conference conference);
+		public delegate int? PostProcessing(Conference conference, int? tripId);
 
 		public PostProcessing StartPostProcessing { get; set; }
 
@@ -40,6 +40,19 @@ namespace MyTripTrackerLibrary.Service
 				{"hotel", trip.Hotel },
 				{"rating", trip.Rating.ToString()}
 			};
+
+			trip.Id = tripRepository.Create(data);
+			this.StartPostProcessing?.Invoke(this.Conference, trip.Id);
+
+			return trip;
+			/*TripRepository tripRepository = databaseManager.GetTripRepository();
+			Dictionary<string, string> data = new Dictionary<string, string> {
+				{"userId", userId },
+				{"type", "personal_trip" },
+				{"destination", trip.Destination },
+				{"hotel", trip.Hotel },
+				{"rating", trip.Rating.ToString()}
+			};
 			int? tripId = tripRepository.Create(data);
 			trip.Id = tripId;
 			if (this.StartPostProcessing != null)
@@ -47,7 +60,7 @@ namespace MyTripTrackerLibrary.Service
 				int? confId = this.StartPostProcessing?.Invoke(this.Conference);
 				tripRepository.UpdateConferenceId(tripId, confId);
 			}
-			return trip;
+			return trip;*/
 		}
 
 		public List<Trip> GetTrips()
@@ -101,6 +114,11 @@ namespace MyTripTrackerLibrary.Service
 
 			return tripProcessor.GetLowestRatedTrip(allTrips);
 
+		}
+		public void UpdateTripConference(int? tripId, int? confId)
+		{
+			TripRepository tripRepository = databaseManager.GetTripRepository();
+			tripRepository.UpdateConferenceId(tripId, confId);
 		}
 	}
 }
