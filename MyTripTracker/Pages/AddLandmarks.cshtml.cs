@@ -18,6 +18,7 @@ namespace MyTripTracker.Pages
         }
 
         [BindProperty]
+        public Trip trip { get; }
         public Landmark Landmark { get; set; }
 
         public void OnGet()
@@ -33,7 +34,7 @@ namespace MyTripTracker.Pages
                 System.Console.WriteLine(this.Landmark.TripId);
                 landmarkManager.AddLandmark(this.Landmark.Name, this.Landmark.TripId);
 
-				return new RedirectToPageResult("/CreatedTrip");
+				return new RedirectToPageResult("/LandmarkAdded", new { id = trip.Id.ToString() });
 			}
 			return Page();
 		}

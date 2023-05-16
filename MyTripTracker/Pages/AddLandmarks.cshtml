@@ -5,11 +5,14 @@
 
 <h1>Here you can add the landmarks of your trip</h1>
 
+
+
 <form method="post" class="add-landmark-form">
 	<label>Name of landmark:</label>
 	<input asp-for="Landmark.TripId" type="hidden" value="@Request.Query["id"]">
 	<input asp-for="Landmark.Name">
-	<input type ="button" value="Skip">
+	@*<input type="button" onclick="alert('Hello World!')" value="Skip">*@
+	<a class="skip-button" href="/CreatedTrip">Skip</a>
 	<input id="submit-landmark" type="submit" value="Add landmark">
 </form>
 

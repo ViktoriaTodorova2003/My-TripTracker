@@ -1,4 +1,32 @@
 ﻿body {
 }
 
+.la-title {
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
 
+.two-buttons {
+    display: grid;
+    width: 34rem;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 10px;
+}
+
+.is-button {
+    display: inline-block;
+    padding: 8px 12px;
+    background-color: #efefef;
+    //border: 1px solid #ddd;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #333;
+    border: 1px solid #7c7c7c;
+    font-weight: 400;
+    text-align: center;
+}
+
+    .is-button:hover {
+        background-color: #e0e0e0;
+        color: black;
+    }
