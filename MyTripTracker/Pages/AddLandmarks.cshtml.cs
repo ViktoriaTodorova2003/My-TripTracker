@@ -18,23 +18,25 @@ namespace MyTripTracker.Pages
         }
 
         [BindProperty]
-        public Trip trip { get; }
-        public Landmark Landmark { get; set; }
+        public int tripId { get; set; }
+		[BindProperty]
+		public Landmark Landmark { get; set; }
 
         public void OnGet()
         {
-			var tripId = Request.Query["id"];
+			this.tripId = int.Parse(Request.Query["id"]);
 		}
 
         public IActionResult OnPost()
         {
             if (ModelState.IsValid || true)
             {
-                System.Console.WriteLine(this.Landmark.Name);
+				this.Landmark.TripId = this.tripId;
+				System.Console.WriteLine(this.Landmark.Name);
                 System.Console.WriteLine(this.Landmark.TripId);
                 landmarkManager.AddLandmark(this.Landmark.Name, this.Landmark.TripId);
 
-				return new RedirectToPageResult("/LandmarkAdded", new { id = trip.Id.ToString() });
+				return new RedirectToPageResult("/LandmarkAdded", new { id = this.tripId });
 			}
 			return Page();
 		}

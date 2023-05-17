@@ -6,16 +6,11 @@ namespace MyTripTracker.Pages
 {
     public class LandmarkAddedModel : PageModel
     {
-        [BindProperty]
-        public Landmark Landmark { get; set; }
-        public Trip trip { get; }
-        public void OnGet()
-        {
-        }
+		public int? tripId { get; set; }
 
-        public IActionResult OnPost()
-        {
-			return new RedirectToPageResult("/AddLandmark", new { id = trip.Id.ToString() });
+		public void OnGet()
+		{
+			this.tripId = int.Parse(Request.Query["id"]);
 		}
     }
 }

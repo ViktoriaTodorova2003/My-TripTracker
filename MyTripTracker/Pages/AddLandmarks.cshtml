@@ -9,7 +9,7 @@
 
 <form method="post" class="add-landmark-form">
 	<label>Name of landmark:</label>
-	<input asp-for="Landmark.TripId" type="hidden" value="@Request.Query["id"]">
+	<input asp-for="tripId" type="hidden" value="@Request.Query["id"]">
 	<input asp-for="Landmark.Name">
 	@*<input type="button" onclick="alert('Hello World!')" value="Skip">*@
 	<a class="skip-button" href="/CreatedTrip">Skip</a>
