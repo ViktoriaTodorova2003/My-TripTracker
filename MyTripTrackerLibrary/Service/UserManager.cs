@@ -72,6 +72,10 @@ namespace MyTripTrackerLibrary.Service
 
 		public void EditUser(string newName, string newPassword)
 		{
+			this.serviceValidator.ValidateFilledFields(newName);
+			this.serviceValidator.ValidateFilledFields(newPassword);
+			this.serviceValidator.ValidatePassword(newPassword);
+
 			UserRepository userRepository = databaseManager.GetUserRepository();
 			Dictionary<string, string> data = new Dictionary<string, string>{
 				{"userId", selectedUser.Id.ToString()},

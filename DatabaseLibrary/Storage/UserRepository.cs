@@ -30,14 +30,14 @@ namespace DatabaseLibrary.Storage
 			data["password"].ToString();
 			if (data["password"].ToString() == "")
 			{
-				sql = "UPDATE [User] SET Name = @name WHERE Id = @userId;";
+				sql = "UPDATE [User] SET Name = @name WHERE Id = @userId ;";
 			}
 			else
 			{
 				data["password"] = BCrypt.Net.BCrypt.HashPassword(data["password"].ToString());
 				sql = "UPDATE [User] SET Name = @name, Password = @password WHERE Id = @userId;";
 			}
-			this.processCreate(sql, data);
+			this.processUpdate(sql, data);
 		}
 
 		public override List<Dictionary <string, string>> GetAll()

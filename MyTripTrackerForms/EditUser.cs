@@ -36,9 +36,17 @@ namespace MyTripTrackerForms
 
 		private void btnUpdate_Click(object sender, EventArgs e)
 		{
-			userManager.EditUser(tbName.Text, tbPassword.Text);
-			uc.Refresh();
-			this.Close();
+			try
+			{
+				userManager.EditUser(tbName.Text, tbPassword.Text);
+				uc.Refresh();
+				this.Close();
+				MessageBox.Show("User details were updated succesfully!");
+			}
+			catch (InvalidDataException ex)
+			{
+				MessageBox.Show(ex.Message);
+			}
 		}
 	}
 }

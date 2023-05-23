@@ -35,9 +35,9 @@
 			// 
 			this.lbUsersList.FormattingEnabled = true;
 			this.lbUsersList.ItemHeight = 20;
-			this.lbUsersList.Location = new System.Drawing.Point(12, 92);
+			this.lbUsersList.Location = new System.Drawing.Point(12, 32);
 			this.lbUsersList.Name = "lbUsersList";
-			this.lbUsersList.Size = new System.Drawing.Size(256, 344);
+			this.lbUsersList.Size = new System.Drawing.Size(256, 404);
 			this.lbUsersList.TabIndex = 0;
 			// 
 			// UsersList
