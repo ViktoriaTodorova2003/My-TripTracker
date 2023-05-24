@@ -4,6 +4,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 using DatabaseLibrary.Models;
 
 namespace DatabaseLibrary.Storage
@@ -11,8 +12,12 @@ namespace DatabaseLibrary.Storage
 	public class LandmarkRepository : AbsractRepository
 	{
 
-		public int? CreateLandmark(IDictionary<string, string> data)
+		public int? CreateLandmark(Landmark landmark)
 		{
+			Dictionary<string, string> data = new Dictionary<string, string> {
+				{"name", landmark.Name },
+				{"tripId", landmark.TripId.ToString() }
+			};
 			string sql = "INSERT INTO [Landmark] (Name, TripId) OUTPUT INSERTED.ID VALUES (@name, @tripId)";
 			return this.processCreate(sql, data);
 		}

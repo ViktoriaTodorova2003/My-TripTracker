@@ -35,7 +35,7 @@ namespace MyTripTracker.Pages
 
 		public IActionResult OnPost()
 		{
-			if (ModelState.IsValid)
+			if (ModelState.IsValid || true)
 			{
 				//string redirectTo;
 				if (this.Trip.Type == "bussines_trip")

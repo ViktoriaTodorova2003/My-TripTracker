@@ -25,12 +25,8 @@ namespace MyTripTrackerLibrary.Service
         public Landmark AddLandmark(string name, int tripId)
         {
             Landmark landmark = new Landmark(0, name, tripId);
-            LandmarkRepository landmarkRepository = databaseManager.GetLandmarkRepository();
-            Dictionary<string, string> data = new Dictionary<string, string> {
-                {"name", name },
-                {"tripId", tripId.ToString() }
-            };
-            landmarkRepository.CreateLandmark(data);
+            LandmarkRepository landmarkRepository = databaseManager.GetLandmarkRepository();           
+            landmarkRepository.CreateLandmark(landmark);
             return landmark;
         }
 
@@ -40,13 +36,6 @@ namespace MyTripTrackerLibrary.Service
             LandmarkRepository landmarkRepository = databaseManager.GetLandmarkRepository();
 			Console.WriteLine(tripId);
             tripLandmarks = landmarkRepository.GetBy(tripId);
-			/*foreach (Dictionary<string, string> landmark in landmarkRepository.GetBy(tripId))
-            {
-                Landmark newLandmark = new Landmark(int.Parse(landmark["Id"]), landmark["Name"], int.Parse(landmark["TripId"]));
-                tripLandmarks.Add(newLandmark);
-				
-				Console.WriteLine(newLandmark.Name);
-            }*/
             return tripLandmarks;
         }
     }
