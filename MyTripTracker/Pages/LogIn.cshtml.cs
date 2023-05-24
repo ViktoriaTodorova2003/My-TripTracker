@@ -5,6 +5,7 @@ using MyTripTrackerLibrary.Service;
 using Microsoft.AspNetCore.Authentication;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using DatabaseLibrary.Models;
 
 namespace MyTripTracker.Pages
 {

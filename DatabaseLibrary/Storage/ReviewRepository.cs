@@ -15,7 +15,7 @@ namespace DatabaseLibrary.Storage
 			return this.processCreate(sql, data);
 		}
 
-		public override int? Create(IDictionary<string, string> data)
+		public int? Create(IDictionary<string, string> data)
 		{
 			throw new NotImplementedException();
 		}

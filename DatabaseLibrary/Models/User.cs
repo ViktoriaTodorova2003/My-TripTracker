@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace MyTripTrackerLibrary.Model
+namespace DatabaseLibrary.Models
 {
 	public class User
 	{
@@ -33,13 +33,8 @@ namespace MyTripTrackerLibrary.Model
 		public string Password 
 		{
 			get { return password; }
-			set { password = value.Length > 50 ? value[..50] : value; }
+			set { password = value.Length > 100 ? value[..100] : value; }
 		}
-
-		/*public int? Id { get; set; } 
-		public string Name { get; set; }
-		public string Email { get; set; }
-		public string Password { get; set; }*/
 
 		public User(int? id, string name, string email, string password) 
 		{

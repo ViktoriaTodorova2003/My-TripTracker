@@ -4,7 +4,9 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 using DatabaseLibrary.Interfaces;
+using DatabaseLibrary.Models;
 //using MyTripTrackerLibrary.Model;
 
 
@@ -12,8 +14,12 @@ namespace DatabaseLibrary.Storage
 {
 	public class UserRepository : AbsractRepository
 	{
-		public override int? Create(IDictionary<string, string> data)
+		public int? Create(User user)
 		{
+			Dictionary<string, string> data = new Dictionary<string, string>{
+				{"name", user.Name },
+				{"email", user.Email},
+				{"password", BCrypt.Net.BCrypt.HashPassword(user.Password) }};
 			string sql = "INSERT INTO [User] (Name, Email, Password) OUTPUT INSERTED.ID VALUES (@name, @email, @password)";
 			return this.processCreate(sql, data);
 		}
@@ -46,10 +52,13 @@ namespace DatabaseLibrary.Storage
 			return this.processList(columns, "User");
 		}
 
-		public Dictionary<string, string>? Get(string email) 
+		public User? Get(string email) 
 		{
 			List<string> columns = new List<string> { "Id", "Name", "Email", "Password" };
-			return this.processGet("Email", email, columns, "User");
+			Dictionary<string, string> userDict = this.processGet("Email", email, columns, "User");
+			return new User(int.Parse(userDict["Id"]), userDict["Name"], userDict["Email"], userDict["Password"]);
+
 		}
+
 	}
 }

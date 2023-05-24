@@ -47,7 +47,7 @@ namespace DatabaseLibrary.Storage
 			return landmarksById;
 		}
 
-		public override int? Create(IDictionary<string, string> data)
+		public int? Create(IDictionary<string, string> data)
 		{
 			throw new NotImplementedException();
 		}

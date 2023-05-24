@@ -9,6 +9,7 @@ using DatabaseLibrary.Interfaces;
 using DatabaseLibrary.Storage;
 using System.Security.Cryptography.X509Certificates;
 using System.Xml.Linq;
+using DatabaseLibrary.Models;
 //using BCrypt.Net;
 
 namespace MyTripTrackerLibrary.Service
@@ -51,12 +52,8 @@ namespace MyTripTrackerLibrary.Service
 			this.serviceValidator.ValidateEmail(email);
 
 			User user = new User(null, name, email, password);
-			UserRepository userRepository = databaseManager.GetUserRepository();
-			Dictionary<string, string> data = new Dictionary<string, string>{
-				{"name", name },
-				{"email", email},
-				{"password", BCrypt.Net.BCrypt.HashPassword(password) }};
-			userRepository.Create(data);
+			UserRepository userRepository = databaseManager.GetUserRepository();		
+			userRepository.Create(user);
 			UserListUpdated?.Invoke(this, EventArgs.Empty);
 
 			return user;
@@ -100,12 +97,13 @@ namespace MyTripTrackerLibrary.Service
 		public User? AuthenticateUser(string email, string password)
 		{
 			UserRepository userRepository = databaseManager.GetUserRepository();
-			Dictionary<string, string> userString = userRepository.Get(email);
-			if (userString == null || !BCrypt.Net.BCrypt.Verify(password, userString["Password"].ToString()))
+			User user = userRepository.Get(email);
+			Console.WriteLine(user.Password);
+			if (user == null || !BCrypt.Net.BCrypt.Verify(password, user.Password))
 			{
 				return null;
 			}
-			return new User(int.Parse(userString["Id"]), userString["Name"], userString["Email"], userString["Password"]);
+			return user;
 		}
 
 	}

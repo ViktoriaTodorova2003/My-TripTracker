@@ -11,7 +11,7 @@ namespace DatabaseLibrary.Storage
 {
 	public abstract class AbsractRepository
 	{
-		public abstract int? Create(IDictionary<string, string> data);
+		//public abstract int? Create(IDictionary<string, string> data);
 		public abstract void Delete(int? id);
 		public abstract void Update(IDictionary<string, string> data);
 		public abstract List<Dictionary<string, string>> GetAll();

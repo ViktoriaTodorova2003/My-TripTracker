@@ -11,7 +11,7 @@ namespace DatabaseLibrary.Storage
 	public class ConferenseRepository : AbsractRepository
 	{
 
-		public override int? Create(IDictionary<string, string> data)
+		public int? Create(IDictionary<string, string> data)
 		{
 			string sql = "INSERT INTO [Conference] (Name) OUTPUT INSERTED.ID VALUES (@Name)";
 			return this.processCreate(sql, data);

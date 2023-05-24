@@ -10,7 +10,7 @@ namespace DatabaseLibrary.Storage
 	public class TripRepository : AbsractRepository
 	{
 
-		public override int? Create(IDictionary<string, string> data)
+		public int? Create(IDictionary<string, string> data)
 		{
 			string sql = "INSERT INTO [Trip] (UserId, Destination, Type, Hotel, Rating, Timestamp) OUTPUT INSERTED.ID VALUES (@userId, @destination, @type, @hotel, @rating, @timestamp)";
 			return this.processCreate(sql, data);
