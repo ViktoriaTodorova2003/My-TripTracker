@@ -5,6 +5,11 @@ namespace MyTripTrackerLibrary.Model
 {
     public class Trip
     {
+        private int? id;
+        private string destination;
+        private string hotel;
+        private int rating;
+
         public Trip()
         { }
 
@@ -17,8 +22,40 @@ namespace MyTripTrackerLibrary.Model
             Timestamp = timestamp;
         }
 
+		public int? Id 
+        { 
+            get { return id; }
+            set { id = value; } 
+        }
 
-        public int? Id { get; set; }
+		[Required]
+		public string Destination 
+        {
+            get { return destination; }
+            set { destination = value.Length > 50 ? value[..50] : value; } 
+        }
+
+		[Required]
+		public string Hotel 
+        {
+            get { return hotel; }
+            set { hotel = value.Length > 50 ? value[..50] : value; }
+        }
+
+		[Required]
+		public int Rating 
+        {
+            get { return rating; }
+            set { rating = value; }
+            // check value
+        }
+
+		[Required]
+		public List<Landmark> Landmarks { get; set; }
+		public string Type { get; set; }
+		public string Timestamp = GetTimestamp(DateTime.Now);
+
+		/*public int? Id { get; set; }
 		[Required]
         public string Destination { get; set; }
         [Required]
@@ -28,7 +65,9 @@ namespace MyTripTrackerLibrary.Model
         [Required]
         public int Rating { get; set; }
 		public string Type { get; set; }
-        public string Timestamp = GetTimestamp(DateTime.Now);
+        public string Timestamp = GetTimestamp(DateTime.Now);*/
+
+
 
 		public static String GetTimestamp(DateTime value)
 		{

@@ -45,15 +45,19 @@
 
 		<tr>
 			<td>Hotel:</td>
-			<span style="color:red" asp-validation-for="Trip.Hotel"></span>
+			
 			<td class="right-cell">
 				<input asp-for="Trip.Hotel" class="input-here" />
+				<br/>
+				<span style="color:red" asp-validation-for="Trip.Hotel"></span>
 		</tr>
 		<tr>
 			<td>Rating (0-5):</td>
-			<span style="color:red" asp-validation-for="Trip.Rating"></span>
+			
 			<td class="right-cell">
 				<input asp-for="Trip.Rating" class="input-here" min="0" max="5" />
+				<br />
+				<span style="color:red" asp-validation-for="Trip.Rating"></span>
 			</td>
 		</tr>
 	</table>
