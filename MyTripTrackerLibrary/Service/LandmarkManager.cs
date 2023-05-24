@@ -13,6 +13,9 @@ namespace MyTripTrackerLibrary.Service
     {
         IStorageManager databaseManager;
 
+        public LandmarkManager()
+        { }
+
         public LandmarkManager(IStorageManager databaseManager)
         {
             this.databaseManager = databaseManager;

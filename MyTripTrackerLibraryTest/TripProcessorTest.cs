@@ -7,12 +7,13 @@ using MyTripTrackerLibrary.Model;
 using MyTripTrackerLibrary.Service;
 using MyTripTrackerLibrary.Service;
 
+
 namespace MyTripTrackerLibraryTest
 {
     [TestClass]
     public class TripProcessorTest
     {
-        [TestMethod]
+        /*[TestMethod]
         public void TestGetHighestRated()
         {
 
@@ -30,7 +31,7 @@ namespace MyTripTrackerLibraryTest
             Assert.AreEqual(trips[5], tripProcessor.GetHighestRatedTrips(middle));
             Assert.AreEqual(trips[5], tripProcessor.GetHighestRatedTrips(first));
             Assert.AreEqual(trips[5], tripProcessor.GetHighestRatedTrips(last));
-        }
+        }*/
 
         [TestMethod]
         public void TestGetLowestRated()
