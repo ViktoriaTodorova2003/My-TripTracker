@@ -4,19 +4,26 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using DatabaseLibrary.Models;
 
 namespace DatabaseLibrary.Storage
 {
 	public class LandmarkRepository : AbsractRepository
 	{
 
-		public List<Dictionary<string, string>> GetBy(int? tripId)
+		public int? CreateLandmark(IDictionary<string, string> data)
+		{
+			string sql = "INSERT INTO [Landmark] (Name, TripId) OUTPUT INSERTED.ID VALUES (@name, @tripId)";
+			return this.processCreate(sql, data);
+		}
+
+		public List<Landmark> GetBy(int? tripId)
 		{
 			List<string> columns = new List<string> { "Id", "Name", "TripId" };
 			return this.processGetByTripId(columns, "Landmark", tripId );
 		}
 
-		protected List<Dictionary<string, string>> processGetByTripId(List<string> columns, string tableName, int? where)
+		protected List<Landmark> processGetByTripId(List<string> columns, string tableName, int? where)
 		{
 			Dictionary<string, string> info;
 			var conn = DBconnection.GetConnection();
@@ -27,21 +34,17 @@ namespace DatabaseLibrary.Storage
 			SqlCommand cmd = new SqlCommand(sql, conn);
 			conn.Open();
 			SqlDataReader dr = cmd.ExecuteReader();
-			List<Dictionary<string, string>> entireInfo = new List<Dictionary<string, string>>();
+			List<Landmark> landmarksById = new List<Landmark>();
 			while (dr.Read())
 			{
 				int i = 0;
-				info = new Dictionary<string, string>();
-				foreach (string column in columns)
-				{
-					info[column] = dr[i].ToString();
-					i++;
-				}
-
-				entireInfo.Add(info);
+				Landmark landmark = new Landmark();
+				landmark.Id = (int)dr[0];
+				landmark.Name = (string)dr[1];
+				landmark.TripId= (int)dr[2];
 			}
 			conn.Close();
-			return entireInfo;
+			return landmarksById;
 		}
 
 		public override int? Create(IDictionary<string, string> data)

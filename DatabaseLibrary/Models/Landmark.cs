@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace MyTripTrackerLibrary.Model
+namespace DatabaseLibrary.Models
 {
     public class Landmark
     {
@@ -15,17 +15,16 @@ namespace MyTripTrackerLibrary.Model
 
         }
 
-        public Landmark(int? id, string name, int tripId)
+        public Landmark(int id, string name, int tripId)
         {
             this.Id = id;
             this.Name = name;
             this.TripId = tripId;
         }
             
-        public int? Id { get; set; }
+        public int Id { get; set; }
         [Required]
         public string Name { get; set; }
-        /*[Required]*/
         public int TripId { get; set; }
     }
 }

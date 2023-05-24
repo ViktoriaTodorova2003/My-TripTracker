@@ -1,5 +1,6 @@
 ﻿using System.Reflection.Metadata;
 using System.ComponentModel.DataAnnotations;
+using DatabaseLibrary.Models;
 
 namespace MyTripTrackerLibrary.Model
 {
@@ -55,17 +56,6 @@ namespace MyTripTrackerLibrary.Model
 		public string Type { get; set; }
 		public string Timestamp = GetTimestamp(DateTime.Now);
 
-		/*public int? Id { get; set; }
-		[Required]
-        public string Destination { get; set; }
-        [Required]
-        public string Hotel { get; set; }
-        [Required]
-        public List<Landmark> Landmarks { get; set; }
-        [Required]
-        public int Rating { get; set; }
-		public string Type { get; set; }
-        public string Timestamp = GetTimestamp(DateTime.Now);*/
 
 
 

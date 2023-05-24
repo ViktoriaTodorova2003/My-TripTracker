@@ -16,11 +16,7 @@ namespace DatabaseLibrary.Storage
 			return this.processCreate(sql, data);
 		}
 
-		public int? CreateLandmark(IDictionary<string, string> data)
-		{
-			string sql = "INSERT INTO [Landmark] (Name, TripId) OUTPUT INSERTED.ID VALUES (@name, @tripId)";
-			return this.processCreate(sql, data);
-		}
+		
 
 		public override List<Dictionary<string, string>> GetAll()
 		{
