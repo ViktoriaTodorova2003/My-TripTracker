@@ -53,7 +53,26 @@ namespace MyTripTrackerLibraryTest
 			Assert.AreEqual(trip, result);
 		}
 
-	
+		[TestMethod]
+		public void DeleteTrip_ShouldDeleteTripFromDatabase()
+		{
+			// Arrange
+			int tripId = 1;
 
+			var tripRepositoryMock = new Mock<TripRepository>();
+			var databaseManagerMock = new Mock<IStorageManager>();
+			databaseManagerMock.Setup(dm => dm.GetTripRepository()).Returns(tripRepositoryMock.Object);
+
+			var landmarkManagerMock = new Mock<LandmarkManager>();
+			var tripProcessorMock = new Mock<TripProcessor>();
+
+			var tripManager = new TripManager(databaseManagerMock.Object, landmarkManagerMock.Object, tripProcessorMock.Object);
+
+			// Act
+			tripManager.DeleteTrip(tripId);
+
+			// Assert
+			tripRepositoryMock.Verify(tr => tr.Delete(tripId), Times.Once);
+		}
 	}
 }
