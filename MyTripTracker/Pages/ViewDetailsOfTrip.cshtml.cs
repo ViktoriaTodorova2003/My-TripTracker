@@ -19,7 +19,7 @@ namespace MyTripTracker.Pages
 
 		public void OnGet()
         {
-            this.landmarks = landmarkManager.GetTripLandmarks(29);
+            this.landmarks = landmarkManager.GetTripLandmarks(2);
         }
     }
 }
