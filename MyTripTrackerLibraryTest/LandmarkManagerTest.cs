@@ -39,12 +39,13 @@ namespace MyTripTrackerLibraryTest
 			IStorageManager storageManagerMock = new DatabaseManagerMock();
 			LandmarkManager landmarkManager = new LandmarkManager(storageManagerMock);
             string landmarkName = "EiffelTower";
-            int tripId = 100;
+            int tripId = 200;
 
 			Landmark testLandmark = landmarkManager.AddLandmark(landmarkName, tripId);
 
-            Assert.AreEqual(testLandmark.Name, "EiffelTower");
-            Assert.AreEqual(testLandmark.TripId, 100);
+            Assert.AreEqual(100, testLandmark.Id);
+            Assert.AreEqual("EiffelTower", testLandmark.Name );
+            Assert.AreEqual(200, testLandmark.TripId);
 
 		}
 	}

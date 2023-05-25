@@ -18,7 +18,7 @@ namespace DatabaseLibrary.Storage
 
 		
 
-		public override List<Dictionary<string, string>> GetAll()
+		public List<Dictionary<string, string>> GetAll()
 		{
 			List<string> columns = new List<string> { "Id", "Destination", "Hotel", "Rating", "Timestamp" };
 			return this.processList(columns, "Trip");

@@ -50,10 +50,16 @@ namespace DatabaseLibrary.Storage
 			this.processUpdate(sql, data);
 		}
 
-		public override List<Dictionary <string, string>> GetAll()
+		public List<User> GetAll()
 		{
+			List<User> users= new List<User>();
 			List<string> columns = new List<string> { "Id", "Name", "Email", "Password" };
-			return this.processList(columns, "User");
+			foreach (Dictionary<string, string> userString in this.processList(columns, "User"))
+			{
+				User user = new User(int.Parse(userString["Id"]), userString["Name"], userString["Email"], userString["Password"]);
+				users.Add(user);
+			}
+			return users;
 		}
 
 		public User? Get(string email) 

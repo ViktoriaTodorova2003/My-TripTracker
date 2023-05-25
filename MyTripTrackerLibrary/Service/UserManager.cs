@@ -84,10 +84,9 @@ namespace MyTripTrackerLibrary.Service
 		{
 			users.Clear();
 			UserRepository userRepository = databaseManager.GetUserRepository();
-			foreach (Dictionary<string, string> userString in userRepository.GetAll())
-			{
-				User user = new User(int.Parse(userString["Id"]), userString["Name"], userString["Email"], userString["Password"]);
-				users.Add(user);
+			foreach (User u in userRepository.GetAll())
+			{			
+				users.Add(u);
 			}
 			return users;
 		}

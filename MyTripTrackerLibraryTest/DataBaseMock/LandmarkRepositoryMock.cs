@@ -12,7 +12,7 @@ namespace MyTripTrackerLibraryTest.DataBaseMock.Storage
 	{
 		public int? CreateLandmark(Landmark landmark)
 		{
-			throw new NotImplementedException();
+			return 100;
 		}
 
 		public List<Landmark> GetBy(int? id)

@@ -26,7 +26,8 @@ namespace MyTripTrackerLibrary.Service
         {
             Landmark landmark = new Landmark(0, name, tripId);
 			ILandmarkRepository landmarkRepository = databaseManager.GetLandmarkRepository();          
-            landmarkRepository.CreateLandmark(landmark);
+            int? id = landmarkRepository.CreateLandmark(landmark);
+            landmark.Id = (int)id;
             return landmark;
         }
 

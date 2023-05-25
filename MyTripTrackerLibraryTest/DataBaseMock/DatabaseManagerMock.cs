@@ -30,7 +30,7 @@ namespace MyTripTrackerLibraryTest.DataBaseMock.Storage
 			throw new NotImplementedException();
 		}
 
-		ILandmarkRepository IStorageManager.GetLandmarkRepository()
+		public ILandmarkRepository GetLandmarkRepository()
 		{
 			return new LandmarkRepositoryMock();
 		}
