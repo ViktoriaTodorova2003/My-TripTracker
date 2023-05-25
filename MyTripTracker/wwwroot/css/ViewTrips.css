@@ -6,17 +6,20 @@
 
 .all-trips {
     display: grid;
+    text-decoration: none;
     grid-template-columns: repeat(auto-fill/*, minmax(200px, 1fr)*/);
     gap: 20px;
 }
 
 .individual {
+    text-decoration: none;
     background-color: #f2f2f2;
     padding: 10px;
     border-radius: 5px;
 }
 
 #destination-title {
+    text-decoration: none;
     font-weight: bold;
     font-size: 18px;
     color: #9e9e9e;
@@ -28,6 +31,17 @@
     text-decoration: none;
 }
 
+.details-link {
+    text-decoration: none;
+}
+
+#blacktext-hotel{
+    color: black;
+}
+
+#blacktext-rating {
+    color: black;
+}
 
 /*.trip-display {
     display: grid;

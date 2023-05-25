@@ -1,0 +1,13 @@
+﻿@page
+@model MyTripTracker.Pages.ViewDetailsOfTripModel
+@{
+}
+
+<div class="all-landmarks">
+	@foreach (var trip in Model.landmarks)
+	{
+		<div class="individual-landmark">
+			<p id="blacktext-rating" >@landmark.Name <a id="delete-trip-button" href="/DeleteTrip?id=@trip.Id">Delete trip</a></p>			
+		</div>
+	}
+</div>

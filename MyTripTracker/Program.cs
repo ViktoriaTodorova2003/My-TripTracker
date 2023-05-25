@@ -15,6 +15,7 @@ builder.Services.AddScoped<TripManager>();
 builder.Services.AddScoped<LandmarkManager>();
 builder.Services.AddScoped<TripProcessor>();
 builder.Services.AddScoped<ConferenceManager>();
+builder.Services.AddScoped<NoteManager>();
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie( options =>

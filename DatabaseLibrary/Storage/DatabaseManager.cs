@@ -15,6 +15,7 @@ namespace DatabaseLibrary.Storage
 		TripRepository tripRepository;
 		LandmarkRepository landmarkRepository;
 		ConferenseRepository conferenseRepository;
+		NoteRepository noteRepository;
 
 		public UserRepository GetUserRepository()
 		{
@@ -49,6 +50,14 @@ namespace DatabaseLibrary.Storage
 				this.conferenseRepository = new ConferenseRepository();
 			}
 			return this.conferenseRepository;
+		}
+		public NoteRepository GetNoteRepository()
+		{
+			if (this.noteRepository == null)
+			{
+				this.noteRepository = new NoteRepository();
+			}
+			return this.noteRepository;
 		}
 
 	}

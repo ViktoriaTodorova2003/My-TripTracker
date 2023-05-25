@@ -35,7 +35,7 @@ namespace MyTripTracker.Pages
 				this.Landmark.TripId = this.tripId;
 				System.Console.WriteLine(this.Landmark.Name);
                 System.Console.WriteLine(this.Landmark.TripId);
-                landmarkManager.AddLandmark(this.Landmark.Name, this.Landmark.TripId);
+                Landmark landmark = landmarkManager.AddLandmark(this.Landmark.Name, this.Landmark.TripId);
 
 				return new RedirectToPageResult("/LandmarkAdded", new { id = this.tripId });
 			}

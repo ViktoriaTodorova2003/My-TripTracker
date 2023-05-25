@@ -13,5 +13,6 @@ namespace DatabaseLibrary.Interfaces
 		public TripRepository GetTripRepository();
 		public LandmarkRepository GetLandmarkRepository();
 		public ConferenseRepository GetConferenceRepository();
+		public NoteRepository GetNoteRepository();
 	}
 }
