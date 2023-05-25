@@ -13,7 +13,7 @@ namespace DatabaseLibrary.Storage
 	{
 		//public abstract int? Create(IDictionary<string, string> data);
 		public abstract void Delete(int? id);
-		public abstract void Update(IDictionary<string, string> data);
+		//public abstract void Update(IDictionary<string, string> data);
 		public abstract List<Dictionary<string, string>> GetAll();
 
 		protected int? processCreate(string sql, IDictionary<string, string> data)

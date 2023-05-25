@@ -27,9 +27,9 @@ namespace DatabaseLibrary.Storage
 			throw new NotImplementedException();
 		}
 
-		public override void Update(IDictionary<string, string> data)
+		/*public override void Update(IDictionary<string, string> data)
 		{
 			throw new NotImplementedException();
-		}
+		}*/
 	}
 }

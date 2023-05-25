@@ -74,11 +74,9 @@ namespace MyTripTrackerLibrary.Service
 			this.serviceValidator.ValidatePassword(newPassword);
 
 			UserRepository userRepository = databaseManager.GetUserRepository();
-			Dictionary<string, string> data = new Dictionary<string, string>{
-				{"userId", selectedUser.Id.ToString()},
-				{"name", newName },
-				{"password", newPassword }};
-			userRepository.Update(data);
+			User updatedUser = new User(selectedUser.Id, newName, selectedUser.Email, newPassword.ToString());
+			
+			userRepository.Update(updatedUser);
 			//selectedUser.Id, newName, newPassword
 		}
 

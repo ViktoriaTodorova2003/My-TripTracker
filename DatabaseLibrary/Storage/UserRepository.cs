@@ -29,8 +29,12 @@ namespace DatabaseLibrary.Storage
 			this.processDelete(id, "User");
 		}
 
-		public override void Update(IDictionary<string, string> data)
+		public void Update(User user)
 		{
+			Dictionary<string, string> data = new Dictionary<string, string>{
+				{"userId", user.Id.ToString()},
+				{"name", user.Name },
+				{"password", user.Password }};
 
 			string sql = "";
 			data["password"].ToString();

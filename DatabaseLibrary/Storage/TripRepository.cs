@@ -39,7 +39,7 @@ namespace DatabaseLibrary.Storage
 			this.processUpdate(sql, data);
 		}
 
-		public override void Update(IDictionary<string, string> data)
+		public void Update(IDictionary<string, string> data)
 		{
 
 			/*			string sql = "";
