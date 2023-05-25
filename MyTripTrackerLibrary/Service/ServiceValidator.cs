@@ -5,10 +5,11 @@ using System.Text;
 using System.Threading.Tasks;
 using System.ComponentModel.DataAnnotations;
 using System.Text.RegularExpressions;
+using DatabaseLibrary.Interfaces;
 
 namespace MyTripTrackerLibrary.Service
 {
-	public class ServiceValidator
+	public class ServiceValidator : IServiceValidator
 	{
 		public bool ValidateFilledFields(string source)
 		{

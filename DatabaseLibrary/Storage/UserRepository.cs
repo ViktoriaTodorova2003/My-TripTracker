@@ -12,7 +12,7 @@ using DatabaseLibrary.Models;
 
 namespace DatabaseLibrary.Storage
 {
-	public class UserRepository : AbsractRepository
+	public class UserRepository : AbsractRepository, IUserRepository
 	{
 		public int? Create(User user)
 		{

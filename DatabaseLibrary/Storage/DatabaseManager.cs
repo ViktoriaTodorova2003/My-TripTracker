@@ -17,7 +17,7 @@ namespace DatabaseLibrary.Storage
 		ConferenseRepository conferenseRepository;
 		NoteRepository noteRepository;
 
-		public UserRepository GetUserRepository()
+		public IUserRepository GetUserRepository()
 		{
 			if (this.userRepository == null)
 			{

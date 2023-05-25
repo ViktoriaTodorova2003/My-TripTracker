@@ -20,11 +20,6 @@ namespace MyTripTrackerLibraryTest.DataBaseMock.Storage
 			throw new NotImplementedException();
 		}
 
-		public UserRepository GetUserRepository()
-		{
-			throw new NotImplementedException();
-		}
-
 		public NoteRepository GetNoteRepository()
 		{
 			throw new NotImplementedException();
@@ -35,6 +30,9 @@ namespace MyTripTrackerLibraryTest.DataBaseMock.Storage
 			return new LandmarkRepositoryMock();
 		}
 
-
+		public IUserRepository GetUserRepository()
+		{
+			return new UserRepositoryMock();
+		}
 	}
 }
