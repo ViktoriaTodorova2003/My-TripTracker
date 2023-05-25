@@ -52,7 +52,7 @@ namespace MyTripTrackerLibrary.Model
         }
 
 		//[Required]
-		public List<Landmark> Landmarks { get; set; }
+		public List<Landmark>? Landmarks { get; set; }
 		public string Type { get; set; }
 		public string Timestamp = GetTimestamp(DateTime.Now);
 

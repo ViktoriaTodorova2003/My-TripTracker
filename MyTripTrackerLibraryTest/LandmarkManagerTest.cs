@@ -32,5 +32,20 @@ namespace MyTripTrackerLibraryTest
             }
 
         }
-    }
+
+		[TestMethod]
+		public void AddLandmark()
+		{
+			IStorageManager storageManagerMock = new DatabaseManagerMock();
+			LandmarkManager landmarkManager = new LandmarkManager(storageManagerMock);
+            string landmarkName = "EiffelTower";
+            int tripId = 100;
+
+			Landmark testLandmark = landmarkManager.AddLandmark(landmarkName, tripId);
+
+            Assert.AreEqual(testLandmark.Name, "EiffelTower");
+            Assert.AreEqual(testLandmark.TripId, 100);
+
+		}
+	}
 }

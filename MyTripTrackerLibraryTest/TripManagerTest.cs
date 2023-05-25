@@ -37,7 +37,7 @@ namespace MyTripTrackerLibraryTest
 				Timestamp = "202305221035249869"
 			};
 
-			var tripRepository = new TripRepository(); // Create an instance of the actual TripRepository
+			var tripRepository = new TripRepository();
 
 			var databaseManagerMock = new Mock<IStorageManager>();
 			databaseManagerMock.Setup(dm => dm.GetTripRepository()).Returns(tripRepository);
