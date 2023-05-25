@@ -47,6 +47,7 @@ namespace DatabaseLibrary.Storage
 				landmark.Id = (int)dr[0];
 				landmark.Name = (string)dr[1];
 				landmark.TripId= (int)dr[2];
+				landmarksById.Add(landmark);
 			}
 			conn.Close();
 			return landmarksById;

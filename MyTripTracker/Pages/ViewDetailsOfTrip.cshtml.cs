@@ -10,6 +10,7 @@ namespace MyTripTracker.Pages
     public class ViewDetailsOfTripModel : PageModel
     {
 		LandmarkManager landmarkManager;
+		public int tripId { get; set; }
 		public List<Landmark> landmarks;
 
         public ViewDetailsOfTripModel(LandmarkManager landmarkManager)
@@ -19,7 +20,9 @@ namespace MyTripTracker.Pages
 
 		public void OnGet()
         {
-            this.landmarks = landmarkManager.GetTripLandmarks(2);
-        }
+			var id = Request.Query["id"];
+			this.tripId = int.Parse(id);
+			this.landmarks = landmarkManager.GetTripLandmarks(int.Parse(id));
+		}
     }
 }

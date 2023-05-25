@@ -10,7 +10,7 @@
 <div class="all-trips">
 	@foreach (var trip in Model.trips)
 	{
-		<a class="details-link" href="/ViewDetailsOfTrip"> 
+		<a class="details-link" href="/ViewDetailsOfTrip?id=@trip.Id">
 		<div class="individual">
 			<p id="destination-title">@trip.Destination</p>
 			<p id="blacktext-hotel" >Hotel: @trip.Hotel</p>
