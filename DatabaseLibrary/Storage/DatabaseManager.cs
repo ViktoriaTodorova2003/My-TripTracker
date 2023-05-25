@@ -35,7 +35,7 @@ namespace DatabaseLibrary.Storage
 			return this.tripRepository;
 		}
 
-		public LandmarkRepository GetLandmarkRepository()
+		public ILandmarkRepository GetLandmarkRepository()
 		{
 			if (this.landmarkRepository == null)
 			{
@@ -43,6 +43,7 @@ namespace DatabaseLibrary.Storage
 			}
 			return this.landmarkRepository;
 		}
+
 		public ConferenseRepository GetConferenceRepository()
 		{
 			if (this.conferenseRepository == null)

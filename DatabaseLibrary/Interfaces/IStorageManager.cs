@@ -11,7 +11,7 @@ namespace DatabaseLibrary.Interfaces
 	{
 		public UserRepository GetUserRepository();
 		public TripRepository GetTripRepository();
-		public LandmarkRepository GetLandmarkRepository();
+		public ILandmarkRepository GetLandmarkRepository();
 		public ConferenseRepository GetConferenceRepository();
 		public NoteRepository GetNoteRepository();
 	}

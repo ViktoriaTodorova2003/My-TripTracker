@@ -4,12 +4,12 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Xml.Linq;
+using DatabaseLibrary.Interfaces;
 using DatabaseLibrary.Models;
 
 namespace DatabaseLibrary.Storage
 {
-	public class LandmarkRepository : AbsractRepository
+	public class LandmarkRepository : AbsractRepository, ILandmarkRepository
 	{
 
 		public int? CreateLandmark(Landmark landmark)
@@ -52,7 +52,7 @@ namespace DatabaseLibrary.Storage
 			return landmarksById;
 		}
 
-		public int? Create(IDictionary<string, string> data)
+		public int? CreateLandmark(IDictionary<string, string> data)
 		{
 			throw new NotImplementedException();
 		}
