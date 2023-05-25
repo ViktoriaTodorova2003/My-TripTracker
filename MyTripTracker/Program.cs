@@ -9,7 +9,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorPages();
 
 builder.Services.AddScoped<IStorageManager, DatabaseManager>();
-builder.Services.AddScoped<ServiceValidator>();
+builder.Services.AddScoped<IServiceValidator, ServiceValidator>();
 builder.Services.AddScoped<UserManager>();
 builder.Services.AddScoped<TripManager>();
 builder.Services.AddScoped<LandmarkManager>();
