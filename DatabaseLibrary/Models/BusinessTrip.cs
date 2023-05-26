@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using DatabaseLibrary.Models;
 
-namespace MyTripTrackerLibrary.Model
+namespace DatabaseLibrary.Models
 {
 	public class BusinessTrip : Trip
 	{

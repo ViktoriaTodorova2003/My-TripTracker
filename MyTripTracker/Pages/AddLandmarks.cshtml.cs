@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Authorization;
 using MyTripTrackerLibrary.Service;
-using MyTripTrackerLibrary.Model;
+//using MyTripTrackerLibrary.Model;
 using DatabaseLibrary.Models;
 
 namespace MyTripTracker.Pages
