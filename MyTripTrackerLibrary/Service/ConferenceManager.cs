@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using DatabaseLibrary.Models;
 
 namespace MyTripTrackerLibrary.Service
 {
@@ -21,11 +22,8 @@ namespace MyTripTrackerLibrary.Service
 		public int? AddConference(Conference conference)
 		{
 			ConferenseRepository repository = this.databaseManager.GetConferenceRepository();
-			Dictionary<string, string> data = new Dictionary<string, string>
-			{
-				{ "name", conference.Name }
-			};
-			return repository.Create(data);
+			
+			return repository.Create(conference);
 		}
 
 

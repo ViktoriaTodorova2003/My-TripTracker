@@ -1,4 +1,5 @@
 ﻿//using MyTripTrackerLibrary.Model;
+using DatabaseLibrary.Models;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -11,9 +12,13 @@ namespace DatabaseLibrary.Storage
 	public class ConferenseRepository : AbsractRepository
 	{
 
-		public int? Create(IDictionary<string, string> data)
+		public int? Create(Conference conference)
 		{
 			string sql = "INSERT INTO [Conference] (Name) OUTPUT INSERTED.ID VALUES (@Name)";
+			Dictionary<string, string> data = new Dictionary<string, string>
+			{
+				{ "name", conference.Name }
+			};
 			return this.processCreate(sql, data);
 		}
 

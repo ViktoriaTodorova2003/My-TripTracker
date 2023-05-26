@@ -7,6 +7,7 @@ using System.Dynamic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using DatabaseLibrary.Models;
 
 namespace MyTripTrackerLibrary.Service
 {

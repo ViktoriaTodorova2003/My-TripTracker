@@ -6,6 +6,7 @@ using MyTripTrackerLibrary.Model;
 using MyTripTrackerLibrary.Service;
 using Microsoft.AspNetCore.Authorization;
 using MyTripTrackerLibrary.EventHandlers;
+using DatabaseLibrary.Models;
 
 namespace MyTripTracker.Pages
 {

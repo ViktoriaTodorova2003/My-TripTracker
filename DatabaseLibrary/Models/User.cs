@@ -44,21 +44,21 @@ namespace DatabaseLibrary.Models
 			this.Password = password;
 		}
 
-		public User( )
+		public User()
 		{
 
 		}
 
-		public string GetSearchBarInfo()
+		/*public string GetSearchBarInfo()
 		{
 			return $"{Id}, {Name}, {Email}";
-		}
-
-
-
-/*		public void AddUser(string name, string email, string password )
-		{
-			User user = new User(name, email, password);
 		}*/
+
+
+
+		/*		public void AddUser(string name, string email, string password )
+				{
+					User user = new User(name, email, password);
+				}*/
 	}
 }

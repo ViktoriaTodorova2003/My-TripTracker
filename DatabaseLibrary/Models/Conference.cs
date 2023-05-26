@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace MyTripTrackerLibrary.Model
+namespace DatabaseLibrary.Models
 {
 
 	public class Conference
