@@ -26,15 +26,5 @@ namespace DatabaseLibrary.Storage
 		{
 			throw new NotImplementedException();
 		}
-
-		/*public override List<Dictionary<string, string>> GetAll()
-		{
-			throw new NotImplementedException();
-		}*/
-
-		/*public override void Update(IDictionary<string, string> data)
-		{
-			throw new NotImplementedException();
-		}*/
 	}
 }

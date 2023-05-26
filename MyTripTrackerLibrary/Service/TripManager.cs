@@ -34,18 +34,8 @@ namespace MyTripTrackerLibrary.Service
 		public Trip AddTrip(string? userId, Trip trip)
 		{
 			TripRepository tripRepository = databaseManager.GetTripRepository();
-			Dictionary<string, string> data = new Dictionary<string, string> {
-				{"userId", userId },
-				{"type", "personal_trip" },
-				{"destination", trip.Destination },
-				{"hotel", trip.Hotel },
-				{"rating", trip.Rating.ToString()},
-				{"timestamp", trip.Timestamp }
-			};
-
-			trip.Id = tripRepository.Create(data);
+			trip.Id = tripRepository.Create(userId, trip);
 			this.StartPostProcessing?.Invoke(this.Conference, trip.Id);
-
 			return trip;
 		}
 
@@ -53,9 +43,8 @@ namespace MyTripTrackerLibrary.Service
 		{
 			trips.Clear();
 			TripRepository tripRepository = databaseManager.GetTripRepository();
-			foreach (Dictionary<string, string> tripString in tripRepository.GetAll())
+			foreach (Trip trip in tripRepository.GetAll())
 			{
-				Trip trip = new Trip(int.Parse(tripString["Id"]), tripString["Destination"], tripString["Hotel"], int.Parse(tripString["Rating"]), tripString["Timestamp"]);
 				trip.Landmarks = landmarkManager.GetTripLandmarks(trip.Id);
 				trips.Add(trip);
 			}

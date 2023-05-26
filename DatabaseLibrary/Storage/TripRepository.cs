@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DatabaseLibrary.Models;
+using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Linq;
@@ -10,18 +11,32 @@ namespace DatabaseLibrary.Storage
 	public class TripRepository : AbsractRepository
 	{
 
-		public int? Create(IDictionary<string, string> data)
+		public int? Create(string? userId, Trip trip)
 		{
 			string sql = "INSERT INTO [Trip] (UserId, Destination, Type, Hotel, Rating, Timestamp) OUTPUT INSERTED.ID VALUES (@userId, @destination, @type, @hotel, @rating, @timestamp)";
+			Dictionary<string, string> data = new Dictionary<string, string> {
+				{"userId", userId },
+				{"type", "personal_trip" },
+				{"destination", trip.Destination },
+				{"hotel", trip.Hotel },
+				{"rating", trip.Rating.ToString()},
+				{"timestamp", trip.Timestamp }
+			};
 			return this.processCreate(sql, data);
 		}
 
 		
 
-		public List<Dictionary<string, string>> GetAll()
+		public List<Trip> GetAll()
 		{
 			List<string> columns = new List<string> { "Id", "Destination", "Hotel", "Rating", "Timestamp" };
-			return this.processList(columns, "Trip");
+			List<Trip> tripsNoLandmarks = new List<Trip>();
+			foreach (Dictionary<string, string> tripString in this.processList(columns, "Trip"))
+			{
+				Trip trip = new Trip(int.Parse(tripString["Id"]), tripString["Destination"], tripString["Hotel"], int.Parse(tripString["Rating"]), tripString["Timestamp"]);
+				tripsNoLandmarks.Add(trip);
+			}
+			return tripsNoLandmarks; ;
 		}
 
 

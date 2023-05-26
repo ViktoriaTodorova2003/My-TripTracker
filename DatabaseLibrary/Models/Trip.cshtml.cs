@@ -2,7 +2,7 @@
 using System.ComponentModel.DataAnnotations;
 using DatabaseLibrary.Models;
 
-namespace MyTripTrackerLibrary.Model
+namespace DatabaseLibrary.Models
 {
     public class Trip
     {

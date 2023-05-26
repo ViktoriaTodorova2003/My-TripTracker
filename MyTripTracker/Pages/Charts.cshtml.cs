@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MyTripTrackerLibrary.Model;
 using MyTripTrackerLibrary.Service;
+using DatabaseLibrary.Models;
 
 namespace MyTripTracker.Pages
 {

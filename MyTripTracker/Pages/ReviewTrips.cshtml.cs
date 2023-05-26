@@ -4,6 +4,7 @@ using DatabaseLibrary.Storage;
 using MyTripTrackerLibrary.Model;
 using Microsoft.AspNetCore.Authorization;
 using MyTripTrackerLibrary.Service;
+using DatabaseLibrary.Models;
 
 namespace MyTripTracker.Pages
 {
