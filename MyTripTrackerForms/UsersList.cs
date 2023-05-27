@@ -8,7 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using MyTripTrackerLibrary.Model;
+//using MyTripTrackerLibrary.Model;
 using DatabaseLibrary.Models;
 
 namespace MyTripTrackerForms

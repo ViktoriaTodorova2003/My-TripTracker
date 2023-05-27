@@ -7,6 +7,7 @@ using MyTripTrackerLibrary.Service;
 using Microsoft.AspNetCore.Authorization;
 using MyTripTrackerLibrary.EventHandlers;
 using DatabaseLibrary.Models;
+using MyTripTrackerLibrary.Exceptions;
 
 namespace MyTripTracker.Pages
 {
@@ -14,20 +15,29 @@ namespace MyTripTracker.Pages
 	public class AddTripModel : PageModel
 	{
 		TripManager tripManager;
-		ConferenceManager conferenceManager;
+		//ConferenceManager conferenceManager;
 
 		int? userId = null;
-		public AddTripModel(TripManager tripManager, ConferenceManager conferenceManager)
+
+		public AddTripModel(TripManager tripManager /*ConferenceManager conferenceManager*/)
 		{
 			this.tripManager = tripManager;
-			this.conferenceManager = conferenceManager;
+			//this.conferenceManager = conferenceManager;
 		}
 
 		[BindProperty]
 		public Trip Trip { get; set; }
 
 		[BindProperty]
-		public Conference Conference { get; set; }
+		public string? ConferenceName { get; set; }
+
+		[BindProperty]
+		public string? ConferenceTopic { get; set; }
+
+		[BindProperty]
+		public string? ConferenceVenuew { get; set; }
+
+		public string? ErrorMessage { get; set; }
 
 		public void OnGet()
 		{
@@ -36,9 +46,55 @@ namespace MyTripTracker.Pages
 
 		public IActionResult OnPost()
 		{
-			if (ModelState.IsValid )
+
+			Trip trip;
+			BusinessTrip businessTrip;
+			this.ErrorMessage = null;
+
+			if (ModelState.IsValid)
 			{
-				//string redirectTo;
+				try
+				{
+					if (this.Trip.Type == "bussines_trip")
+					{
+						AddBusinessTripHandler bussinesTripHandler = new AddBusinessTripHandler();
+						tripManager.PostProcessor += bussinesTripHandler.HandleAddBussinesTrip;
+						businessTrip = new BusinessTrip(this.Trip, this.ConferenceName, this.ConferenceTopic, ConferenceVenuew);
+						// Todo: Fix THis
+						businessTrip.Type = this.Trip.Type;
+						trip = tripManager.AddTrip(User.FindFirst("id").Value, businessTrip);
+						return new RedirectToPageResult("/AddLandmarks", new { id = trip.Id.ToString() });
+					}
+					else if (this.Trip.Type == "private_trip")
+					{
+						AddPrivateTripHandler privateTripHandler = new AddPrivateTripHandler();
+						tripManager.PostProcessor += privateTripHandler.HandleAddPrivateTrip;
+						trip = tripManager.AddTrip(User.FindFirst("id").Value, this.Trip);
+						return new RedirectToPageResult("/AddLandmarks", new { id = trip.Id.ToString() });
+					}
+					else
+					{
+						// Error Message
+						this.ErrorMessage = "Incorrect Trip Type";
+						// Stay to current page
+					}
+				}
+				catch (ObjectCreationFailedException creationFailed)
+				{
+					this.ErrorMessage = creationFailed.Message;
+				}
+				/*catch (Exception exception)
+				{
+					// Error Message ? Hide system message from client? 
+					this.ErrorMessage = "Something Went Wrong?";
+					// Stay to current page
+
+				}*/
+			}
+			return Page();
+
+		  /*if (ModelState.IsValid )
+			{
 				if (this.Trip.Type == "bussines_trip")
 				{
 					tripManager.Conference = this.Conference;
@@ -54,7 +110,7 @@ namespace MyTripTracker.Pages
 
 				return new RedirectToPageResult("/AddLandmarks", new { id = trip.Id.ToString() });
 			}
-			return Page();
+			return Page();*/
 		}
 	}
 }

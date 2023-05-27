@@ -49,10 +49,10 @@ namespace DatabaseLibrary.Models
 
 		}
 
-		/*public string GetSearchBarInfo()
+		public string GetSearchBarInfo()
 		{
 			return $"{Id}, {Name}, {Email}";
-		}*/
+		}
 
 
 

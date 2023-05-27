@@ -9,15 +9,24 @@ namespace DatabaseLibrary.Models
 {
 	public class BusinessTrip : Trip
 	{
-		public Conference Conference { get; set; }
+		public string ConferenceName { get; set; }
+		public string ConferenceTopic { get; set; }
+		public string ConferenceVenue { get; set; }
 
-		public BusinessTrip(int? id, string destination, string hotel, int rating, Conference conference)
+		public BusinessTrip(int? id, string destination, string hotel, int rating, string timestamp, string conferenceName, string ConferenceTopic, string ConferenceVenue) :
+		   base(id, destination, hotel, rating, timestamp)
 		{
-			this.Id = id;
-			Destination = destination;
-			Hotel = hotel;
-			Rating = rating;
-			Conference = conference;
+			this.ConferenceName = conferenceName;
+			this.ConferenceTopic = ConferenceTopic;
+			this.ConferenceVenue = ConferenceVenue;
+		}
+
+		public BusinessTrip(Trip trip, string conferenceName, string ConferenceTopic, string ConferenceVenue) :
+			base(trip.Id, trip.Destination, trip.Hotel, trip.Rating, trip.Timestamp)
+		{
+			this.ConferenceName = conferenceName;
+			this.ConferenceTopic = ConferenceTopic;
+			this.ConferenceVenue = ConferenceVenue;
 		}
 
 	}

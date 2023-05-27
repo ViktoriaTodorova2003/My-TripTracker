@@ -8,16 +8,18 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using DatabaseLibrary.Models;
+using MyTripTrackerLibrary.Exceptions;
+using DatabaseLibrary.Exceptions;
 
 namespace MyTripTrackerLibrary.Service
 {
 	public class TripManager
 	{
-		public delegate int? PostProcessing(Conference conference, int? tripId);
+		public delegate int? PostProcessing(TripRepository tripRepository, int? tripId, int? childId);
 
-		public PostProcessing StartPostProcessing { get; set; }
+		public PostProcessing PostProcessor { get; set; }
 
-		public Conference Conference { get; set; }
+		private int? childId = null;
 
 		IStorageManager databaseManager;
 		LandmarkManager landmarkManager;
@@ -33,10 +35,34 @@ namespace MyTripTrackerLibrary.Service
 
 		public Trip AddTrip(string? userId, Trip trip)
 		{
+			try
+			{
+				TripRepository tripRepository = databaseManager.GetTripRepository();
+				trip.Id = tripRepository.Create(userId, trip);
+				this.PostProcessor?.Invoke(tripRepository, trip.Id, this.childId);
+				return trip;
+			}
+			catch (ItemCreationException exception)
+			{
+				throw new ObjectCreationFailedException("Trip Creation Failed.");
+			}
+		}
+
+		// Bussines Trip
+		public BusinessTrip AddTrip(string? userId, BusinessTrip trip)
+		{
 			TripRepository tripRepository = databaseManager.GetTripRepository();
-			trip.Id = tripRepository.Create(userId, trip);
-			this.StartPostProcessing?.Invoke(this.Conference, trip.Id);
+			this.childId = tripRepository.Create(userId, trip);
+			Trip tripBase = this.AddTrip(userId, (Trip)trip);
+			trip.Id = tripBase.Id;
 			return trip;
+		}
+
+		// Private Trip
+		// TODO: Please Implement this
+		public Trip AddTrip(string? userId, PersonalTrip trip)
+		{
+			return new Trip();
 		}
 
 		public List<Trip> GetTrips()
@@ -73,11 +99,6 @@ namespace MyTripTrackerLibrary.Service
 
 			return tripProcessor.GetLowestRatedTrip(allTrips);
 
-		}
-		public void UpdateTripConference(int? tripId, int? confId)
-		{
-			TripRepository tripRepository = databaseManager.GetTripRepository();
-			tripRepository.UpdateConferenceId(tripId, confId);
 		}
 	}
 }

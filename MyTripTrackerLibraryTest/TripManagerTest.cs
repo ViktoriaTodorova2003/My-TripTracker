@@ -13,7 +13,7 @@ using System.Collections.Generic;
 
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using MyTripTrackerLibrary.Model;
+//using MyTripTrackerLibrary.Model;
 using MyTripTrackerLibrary.Service;
 using System.Collections.Generic;
 using DatabaseLibrary.Models;

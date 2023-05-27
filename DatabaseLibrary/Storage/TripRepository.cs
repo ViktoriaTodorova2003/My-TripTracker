@@ -13,7 +13,20 @@ namespace DatabaseLibrary.Storage
 
 		public int? Create(string? userId, Trip trip)
 		{
-			string sql = "INSERT INTO [Trip] (UserId, Destination, Type, Hotel, Rating, Timestamp) OUTPUT INSERTED.ID VALUES (@userId, @destination, @type, @hotel, @rating, @timestamp)";
+			string sql = "INSERT INTO [Trip] (UserId, Destination, Type, Hotel, Rating, Timestamp)" +
+						"OUTPUT INSERTED.ID " +
+						"VALUES (@userId, @destination, @type, @hotel, @rating, @timestamp)";
+
+			Dictionary<string, string> data = new Dictionary<string, string> {
+				{"userId", userId },
+				{"type", trip.Type },
+				{"destination", trip.Destination },
+				{"hotel", trip.Hotel },
+				{"rating", trip.Rating.ToString()},
+				{"timestamp", trip.Timestamp }
+			};
+			return this.processCreate(sql, data);
+			/*string sql = "INSERT INTO [Trip] (UserId, Destination, Type, Hotel, Rating, Timestamp) OUTPUT INSERTED.ID VALUES (@userId, @destination, @type, @hotel, @rating, @timestamp)";
 			Dictionary<string, string> data = new Dictionary<string, string> {
 				{"userId", userId },
 				{"type", "personal_trip" },
@@ -22,10 +35,44 @@ namespace DatabaseLibrary.Storage
 				{"rating", trip.Rating.ToString()},
 				{"timestamp", trip.Timestamp }
 			};
+			return this.processCreate(sql, data);*/
+		}
+
+		// Extend To Bussines Trip
+		// TODO: Please Finish This
+		public int? Create(string? userId, BusinessTrip trip)
+		{
+			Console.WriteLine("Bussiness Trip: Create");
+			Console.WriteLine("createBussinesTrip");
+
+			string sql = "INSERT INTO [BusinessTrip] (ConferenceName) " +
+						 "OUTPUT INSERTED.ID " +
+						 "VALUES (@conferenceName)";
+
+			// TODO: Implement this
+			/* string sql = "INSERT INTO [BusinessTrip] (ConferenceName, ConferenceVenue, ConferenceTopic) " +
+                         "OUTPUT INSERTED.ID " +
+                         "VALUES (@conferenceName, @conferenceVenue, @conferenceTopic)"; */
+
+			// TODO: Fix this
+			Dictionary<string, string> data = new Dictionary<string, string> {
+				{"conferenceName", trip.ConferenceName },
+            //    {"conferenceVenue", trip.ConferenceVenue },
+            //    {"conferenceTopic", trip.ConferenceTopic },
+            };
 			return this.processCreate(sql, data);
 		}
 
-		
+		// Extend To Bussines Trip
+		// TODO: Please Implement This
+		/*public int? Create(string? userId, PersonalTrip trip)
+		{
+			return 1;
+		}*/
+
+
+		// Refactoring End
+
 
 		public List<Trip> GetAll()
 		{
@@ -45,14 +92,15 @@ namespace DatabaseLibrary.Storage
 			this.processDelete(id, "Trip");
 		}
 
-		public void UpdateConferenceId(int? tripId, int? confId)
+		public void UpdateBusinessTripId(int? tripId, int? businessTripId)
 		{
-			string sql = "UPDATE [Trip] SET ConferenceId = @ConferenceId WHERE Id = @Id;";
+			string sql = "UPDATE [Trip] SET BusinessTripId = @BusinessTripId WHERE Id = @Id;";
 			Dictionary<string, string> data = new Dictionary<string, string>();
-			data["ConferenceId"] = confId.ToString();
+			data["BusinessTripId"] = businessTripId.ToString();
 			data["Id"] = tripId.ToString();
 			this.processUpdate(sql, data);
 		}
+
 
 		public void Update(IDictionary<string, string> data)
 		{
