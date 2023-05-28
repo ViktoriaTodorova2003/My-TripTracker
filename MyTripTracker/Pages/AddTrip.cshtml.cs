@@ -35,7 +35,7 @@ namespace MyTripTracker.Pages
 		public string? ConferenceTopic { get; set; }
 
 		[BindProperty]
-		public string? ConferenceVenuew { get; set; }
+		public string? ConferenceVenue { get; set; }
 
 		public string? ErrorMessage { get; set; }
 
@@ -59,9 +59,8 @@ namespace MyTripTracker.Pages
 					{
 						AddBusinessTripHandler bussinesTripHandler = new AddBusinessTripHandler();
 						tripManager.PostProcessor += bussinesTripHandler.HandleAddBussinesTrip;
-						businessTrip = new BusinessTrip(this.Trip, this.ConferenceName, this.ConferenceTopic, ConferenceVenuew);
-						// Todo: Fix THis
-						businessTrip.Type = this.Trip.Type;
+						businessTrip = new BusinessTrip(this.Trip, this.ConferenceName, this.ConferenceTopic, this.ConferenceVenue);
+						
 						trip = tripManager.AddTrip(User.FindFirst("id").Value, businessTrip);
 						return new RedirectToPageResult("/AddLandmarks", new { id = trip.Id.ToString() });
 					}
@@ -76,20 +75,24 @@ namespace MyTripTracker.Pages
 					{
 						// Error Message
 						this.ErrorMessage = "Incorrect Trip Type";
+						Console.WriteLine("debug 0");
 						// Stay to current page
 					}
 				}
 				catch (ObjectCreationFailedException creationFailed)
 				{
 					this.ErrorMessage = creationFailed.Message;
+					Console.WriteLine("debug 1");
+					Console.WriteLine(creationFailed.Message);
 				}
-				/*catch (Exception exception)
+				catch (Exception exception)
 				{
 					// Error Message ? Hide system message from client? 
 					this.ErrorMessage = "Something Went Wrong?";
+					Console.WriteLine("debug 2");
 					// Stay to current page
 
-				}*/
+				}
 			}
 			return Page();
 

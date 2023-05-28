@@ -10,8 +10,12 @@ namespace DatabaseLibrary.Models
         private string destination;
         private string hotel;
         private int rating;
+        private int userId;
+        private int? conferenceId;
+        private int? businessTripId;
+		private int? personalTripId;
 
-        public Trip()
+		public Trip()
         { }
 
         public Trip(int? id, string destination, string hotel, int rating, string timestamp)
@@ -50,6 +54,30 @@ namespace DatabaseLibrary.Models
             set { rating = value; }
             // check value
         }
+
+		public int UserId
+		{
+			get { return userId; }
+			set { userId = value; }
+		}
+
+        public int? ConfrenceId
+		{
+            get { return conferenceId; }
+            set { conferenceId = value; }
+        }
+
+		public int? BusinessTripId
+		{
+			get { return businessTripId; }
+			set { businessTripId = value; }
+		}
+
+		public int? PersonalTripId
+		{
+			get { return personalTripId; }
+			set { personalTripId = value; }
+		}
 
 		//[Required]
 		public List<Landmark>? Landmarks { get; set; }

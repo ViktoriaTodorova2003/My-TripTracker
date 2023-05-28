@@ -24,6 +24,7 @@ namespace DatabaseLibrary.Models
 		public BusinessTrip(Trip trip, string conferenceName, string ConferenceTopic, string ConferenceVenue) :
 			base(trip.Id, trip.Destination, trip.Hotel, trip.Rating, trip.Timestamp)
 		{
+			this.Type = trip.Type;
 			this.ConferenceName = conferenceName;
 			this.ConferenceTopic = ConferenceTopic;
 			this.ConferenceVenue = ConferenceVenue;

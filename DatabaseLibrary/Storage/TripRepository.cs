@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Net.Http.Headers;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -10,6 +11,7 @@ namespace DatabaseLibrary.Storage
 {
 	public class TripRepository : AbsractRepository
 	{
+		LandmarkRepository landmarkRepository = new LandmarkRepository();
 
 		public int? Create(string? userId, Trip trip)
 		{
@@ -89,7 +91,27 @@ namespace DatabaseLibrary.Storage
 
 		public override void Delete(int? id)
 		{
+			
+			Trip thisTrip = this.GetBy(id);
+			this.DeleteLandmarksByTripId(id);
 			this.processDelete(id, "Trip");
+			if (thisTrip.Type == "bussines_trip" && thisTrip.BusinessTripId != null)
+			{
+				this.processDelete(thisTrip.BusinessTripId, "BusinessTrip");
+			}
+			//Add for personal trip
+			
+		}
+
+		public void DeleteLandmarksByTripId(int? tripId)
+		{
+			string sql = "DELETE FROM Landmark WHERE TripId = @tripId";
+			var conn = DBconnection.GetConnection();
+			SqlCommand cmd = new SqlCommand(sql, conn);
+			cmd.Parameters.AddWithValue("@tripId", tripId);
+			conn.Open();
+			int effectedRows = cmd.ExecuteNonQuery();
+			conn.Close();
 		}
 
 		public void UpdateBusinessTripId(int? tripId, int? businessTripId)
@@ -101,6 +123,43 @@ namespace DatabaseLibrary.Storage
 			this.processUpdate(sql, data);
 		}
 
+		public Trip GetBy(int? tripId)
+		{
+			List<string> columns = new List<string> { "Id", "UserId", "Destination", "Type", "Hotel", "Rating", "ConferenceId", "Timestamp", "BusinessTripId", "PersonalTripId" };
+			return this.processGetTripById(columns, "Trip", tripId);
+		}
+
+		protected Trip processGetTripById(List<string> columns, string tableName, int? where)
+		{
+			Dictionary<string, string> info;
+			var conn = DBconnection.GetConnection();
+			string sql = this.CreateSelectQuery(columns, tableName);
+			char[] charsToTrim = { ';' };
+			sql = sql.Trim(charsToTrim);
+			sql += $"WHERE Trip.Id = {where};";
+			SqlCommand cmd = new SqlCommand(sql, conn);
+			conn.Open();
+			SqlDataReader dr = cmd.ExecuteReader();
+			if (dr.Read())
+			{
+				Trip trip = new Trip();
+				trip.Id = (int)dr[0];
+				trip.UserId = (int)dr[1];
+				trip.Destination = (string)dr[2];
+				trip.Type = (string)dr[3];
+				trip.Hotel = (string)dr[4];
+				trip.Rating = (byte)dr[5];
+				trip.ConfrenceId = Convert.IsDBNull(dr[6]) ? null : (int?)dr[6];
+				// (condition) ? result if true : result if false
+				trip.Timestamp = (string)dr[7];
+				trip.BusinessTripId = Convert.IsDBNull(dr[8]) ? null : (int?)dr[8];
+				trip.PersonalTripId = Convert.IsDBNull(dr[9]) ? null : (int?)dr[9];
+				conn.Close();
+				return trip;
+			}
+			return null;
+		
+		}
 
 		public void Update(IDictionary<string, string> data)
 		{

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DatabaseLibrary.Exceptions;
+using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Globalization;
@@ -18,18 +19,28 @@ namespace DatabaseLibrary.Storage
 
 		protected int? processCreate(string sql, IDictionary<string, string> data)
 		{
-			var conn = DBconnection.GetConnection();
-			SqlCommand cmd = new SqlCommand(sql, conn);
 
-			foreach (var item in data)
-			{
-				cmd.Parameters.AddWithValue("@" + item.Key, item.Value);
+			var conn = DBconnection.GetConnection();
+
+			try { 			
+				SqlCommand cmd = new SqlCommand(sql, conn);
+
+				foreach (var item in data)
+				{
+					cmd.Parameters.AddWithValue("@" + item.Key, item.Value);
+				}
+				conn.Open();
+				/*int id= cmd.ExecuteNonQuery();*/
+				Int32 id = (Int32)cmd.ExecuteScalar();
+				conn.Close();
+				return id;
 			}
-			conn.Open();
-			/*int id= cmd.ExecuteNonQuery();*/
-			Int32 id = (Int32)cmd.ExecuteScalar();
-			conn.Close();
-			return id;
+			catch (Exception exception)
+			{
+				conn.Close();
+				// Log Error? ... and don't show the client system info
+				throw new ItemCreationException();
+			}
 		}
 
 		protected void processUpdate(string sql, IDictionary<string, string> data)

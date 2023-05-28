@@ -10,7 +10,8 @@
 
 <h1>Here you can fill in the details of your trip</h1>
 
-<div asp-validation-summary="All"></div> <!-- Validation summary placeholder -->
+<div asp-validation-summary="All"></div> 
+<p style="color:red">@Model.ErrorMessage</p>
 
 <form class="form" method="post">
 	<table class="table-add-trip">
@@ -36,11 +37,31 @@
 			</td>
 		</tr>
 
-		<tr style="display:none" id="conference">
+		<tr style="display:none" id="conference-name">
 
 			<td>Conf name:</td>
 			<td class="right-cell">
 				<input asp-for="ConferenceName" class="input-here" />
+				<br />
+			</td>
+
+		</tr>
+
+		<tr style="display:none" id="conference-topic">
+
+			<td>Conf Topic:</td>
+			<td class="right-cell">
+				<input asp-for="ConferenceTopic" class="input-here" />
+				<br />
+			</td>
+
+		</tr>
+
+		<tr style="display:none" id="conference-venue">
+
+			<td>Conf Topic:</td>
+			<td class="right-cell">
+				<input asp-for="ConferenceVenue" class="input-here" />
 				<br />
 			</td>
 
@@ -75,11 +96,17 @@
 <script>
 
 	function TripType(value) {
-		conf = document.getElementById("conference");
+		confname = document.getElementById("conference-name");
+		conftopic = document.getElementById("conference-topic");
+		confvenue = document.getElementById("conference-venue");
 		if (value == 'private_trip') {
-			conf.style.display = 'none';
+			confname.style.display = 'none';
+			conftopic.style.display = 'none';
+			confvenue.style.display = 'none';
 		} else {
-			conf.style.display = 'table-row'
+			confname.style.display = 'table-row';
+			conftopic.style.display = 'table-row';
+			confvenue.style.display = 'table-row';
 		}
 
 		return true;
