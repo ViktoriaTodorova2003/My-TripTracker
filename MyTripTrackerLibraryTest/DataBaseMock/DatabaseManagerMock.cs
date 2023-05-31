@@ -10,6 +10,8 @@ namespace MyTripTrackerLibraryTest.DataBaseMock.Storage
 {
 	public class DatabaseManagerMock : IStorageManager
 	{
+		public IUserRepository userRepositoryMock {get; set;}   
+
 		public ConferenseRepository GetConferenceRepository()
 		{
 			throw new NotImplementedException();
@@ -32,7 +34,7 @@ namespace MyTripTrackerLibraryTest.DataBaseMock.Storage
 
 		public IUserRepository GetUserRepository()
 		{
-			return new UserRepositoryMock();
+			return this.userRepositoryMock;
 		}
 	}
 }

@@ -9,19 +9,30 @@ namespace MyTripTrackerLibraryTest.DataBaseMock.Storage
 {
 	internal class ServiceValidatorMock : IServiceValidator
 	{
+		public bool resultEmail;
+		public bool resultFilledFields;
+		public bool resultPassword;
+
+		public ServiceValidatorMock(bool resultEmail, bool resultFilledFields, bool resultPassword)
+		{
+			this.resultEmail = resultEmail;
+			this.resultFilledFields = resultFilledFields;
+			this.resultPassword = resultPassword;
+		}
+
 		public bool ValidateEmail(string source)
 		{
-			return true;
+			return resultEmail;
 		}
 
 		public bool ValidateFilledFields(string source)
 		{
-			return true;
+			return resultFilledFields;
 		}
 
 		public bool ValidatePassword(string source)
 		{
-			return true;
+			return resultPassword;
 		}
 
 	}

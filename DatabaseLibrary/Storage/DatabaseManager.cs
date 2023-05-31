@@ -17,6 +17,8 @@ namespace DatabaseLibrary.Storage
 		ConferenseRepository conferenseRepository;
 		NoteRepository noteRepository;
 
+		//public IUserRepository userRepositoryMock { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+
 		public IUserRepository GetUserRepository()
 		{
 			if (this.userRepository == null)

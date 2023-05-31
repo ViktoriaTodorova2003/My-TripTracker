@@ -12,6 +12,7 @@ namespace MyTripTrackerLibrary.EventHandlers
 		// Update Tip bussines_id
 		public int? HandleAddPrivateTrip(TripRepository tripRepository, int? tripId, int? childId)
 		{
+			tripRepository.UpdatePersonalTripId(tripId, childId);
 			Console.WriteLine("Handle Add Private Trip: " + tripId + "_" + childId);
 			return 1;
 		}

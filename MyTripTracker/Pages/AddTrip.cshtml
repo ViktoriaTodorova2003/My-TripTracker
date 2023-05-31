@@ -39,7 +39,7 @@
 
 		<tr style="display:none" id="conference-name">
 
-			<td>Conf name:</td>
+			<td>Conference name:</td>
 			<td class="right-cell">
 				<input asp-for="ConferenceName" class="input-here" />
 				<br />
@@ -49,7 +49,7 @@
 
 		<tr style="display:none" id="conference-topic">
 
-			<td>Conf Topic:</td>
+			<td>Conference Topic:</td>
 			<td class="right-cell">
 				<input asp-for="ConferenceTopic" class="input-here" />
 				<br />
@@ -59,9 +59,29 @@
 
 		<tr style="display:none" id="conference-venue">
 
-			<td>Conf Topic:</td>
+			<td>Conference Venue:</td>
 			<td class="right-cell">
 				<input asp-for="ConferenceVenue" class="input-here" />
+				<br />
+			</td>
+
+		</tr>
+
+		<tr id="trip-budget">
+
+			<td>Trip Budget (in euro):</td>
+			<td class="right-cell">
+				<input asp-for="TripBudget" class="input-here" />
+				<br />
+			</td>
+
+		</tr>
+
+		<tr id="trip-people">
+
+			<td>People:</td>
+			<td class="right-cell">
+				<input asp-for="People" class="input-here" />
 				<br />
 			</td>
 
@@ -99,14 +119,20 @@
 		confname = document.getElementById("conference-name");
 		conftopic = document.getElementById("conference-topic");
 		confvenue = document.getElementById("conference-venue");
+		tripbudget = document.getElementById ("trip-budget");
+		trippeople = document.getElementById("trip-people");
 		if (value == 'private_trip') {
 			confname.style.display = 'none';
 			conftopic.style.display = 'none';
 			confvenue.style.display = 'none';
+			tripbudget.style.display = 'table-row';
+			trippeople.style.display = 'table-row';
 		} else {
 			confname.style.display = 'table-row';
 			conftopic.style.display = 'table-row';
 			confvenue.style.display = 'table-row';
+			tripbudget.style.display = 'none';
+			trippeople.style.display = 'none';
 		}
 
 		return true;

@@ -36,6 +36,10 @@ namespace MyTripTracker.Pages
 
 		[BindProperty]
 		public string? ConferenceVenue { get; set; }
+		[BindProperty]
+		public int? TripBudget { get; set; }
+		[BindProperty]
+		public string? People { get; set; }
 
 		public string? ErrorMessage { get; set; }
 
@@ -49,6 +53,7 @@ namespace MyTripTracker.Pages
 
 			Trip trip;
 			BusinessTrip businessTrip;
+			PersonalTrip personalTrip;
 			this.ErrorMessage = null;
 
 			if (ModelState.IsValid)
@@ -68,7 +73,8 @@ namespace MyTripTracker.Pages
 					{
 						AddPrivateTripHandler privateTripHandler = new AddPrivateTripHandler();
 						tripManager.PostProcessor += privateTripHandler.HandleAddPrivateTrip;
-						trip = tripManager.AddTrip(User.FindFirst("id").Value, this.Trip);
+						personalTrip = new PersonalTrip(this.Trip, this.TripBudget, this.People);
+						trip = tripManager.AddTrip(User.FindFirst("id").Value, personalTrip);
 						return new RedirectToPageResult("/AddLandmarks", new { id = trip.Id.ToString() });
 					}
 					else
@@ -85,35 +91,16 @@ namespace MyTripTracker.Pages
 					Console.WriteLine("debug 1");
 					Console.WriteLine(creationFailed.Message);
 				}
-				catch (Exception exception)
+		/*		catch (Exception exception)
 				{
 					// Error Message ? Hide system message from client? 
 					this.ErrorMessage = "Something Went Wrong?";
 					Console.WriteLine("debug 2");
 					// Stay to current page
 
-				}
+				}*/
 			}
 			return Page();
-
-		  /*if (ModelState.IsValid )
-			{
-				if (this.Trip.Type == "bussines_trip")
-				{
-					tripManager.Conference = this.Conference;
-					AddConferenceHandler bussinesTripHandler = new AddConferenceHandler(this.conferenceManager, this.tripManager);
-					tripManager.StartPostProcessing += bussinesTripHandler.AddConference;
-				}
-
-				Trip trip = tripManager.AddTrip(User.FindFirst("id").Value, this.Trip);
-				System.Console.WriteLine(this.Trip.Destination);
-				System.Console.WriteLine(this.Trip.Hotel);
-				System.Console.WriteLine(this.Trip.Rating);
-				System.Console.WriteLine("timestamp: " + this.Trip.Timestamp);
-
-				return new RedirectToPageResult("/AddLandmarks", new { id = trip.Id.ToString() });
-			}
-			return Page();*/
 		}
 	}
 }

@@ -38,7 +38,7 @@ namespace DatabaseLibrary.Storage
 			catch (Exception exception)
 			{
 				conn.Close();
-				// Log Error? ... and don't show the client system info
+				 //Log Error? ... and don't show the client system info
 				throw new ItemCreationException();
 			}
 		}

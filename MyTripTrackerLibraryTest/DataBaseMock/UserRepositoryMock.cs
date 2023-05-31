@@ -10,9 +10,17 @@ namespace MyTripTrackerLibraryTest.DataBaseMock
 {
 	public class UserRepositoryMock : IUserRepository
 	{
+		private int userId;
+		private List<User>? users;
+
+		public UserRepositoryMock(int userId, List<User>? users) {
+			this.userId = userId;
+			this.users = users;
+		}
+
 		public int? Create(User user)
 		{
-			return 55;
+			return userId;
 		}
 
 		public void Delete(int? id)
@@ -27,9 +35,10 @@ namespace MyTripTrackerLibraryTest.DataBaseMock
 
 		public List<User> GetAll()
 		{
-			return new List<User> {
+			return users.ToList();
+			/*return new List<User> {
 				new User(1, "user-1", "user1@test.com", "11111111"), new User(2, "user-2", "user2@test.com", "22222222"), new User(3, "user-3", "user3@test.com", "33333333")
-			};
+			};*/
 		}
 
 		public void Update(User user)

@@ -59,10 +59,13 @@ namespace MyTripTrackerLibrary.Service
 		}
 
 		// Private Trip
-		// TODO: Please Implement this
-		public Trip AddTrip(string? userId, PersonalTrip trip)
+		public PersonalTrip AddTrip(string? userId, PersonalTrip trip)
 		{
-			return new Trip();
+			TripRepository tripRepository = databaseManager.GetTripRepository();
+			this.childId = tripRepository.Create(userId, trip);
+			Trip tripBase = this.AddTrip(userId, (Trip)trip);
+			trip.Id = tripBase.Id;
+			return trip;
 		}
 
 		public List<Trip> GetTrips()
