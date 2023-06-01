@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 using DatabaseLibrary.Models;
 using MyTripTrackerLibrary.Exceptions;
 using DatabaseLibrary.Exceptions;
+using System.Security.Cryptography.X509Certificates;
 
 namespace MyTripTrackerLibrary.Service
 {
@@ -86,7 +87,14 @@ namespace MyTripTrackerLibrary.Service
 			tripRepository.Delete(id);
 		}
 
-		public List<Trip> GetTopRatedTrips()
+		public List<Trip> TopThreeRecentTrips()
+		{
+			List<Trip> topRatedTrips = tripProcessor.GetHighestRatedTrips(this.GetTrips());
+			List<Trip> topThreeRecentTrips = tripProcessor.GetMostRecentTrips(topRatedTrips);
+			return topThreeRecentTrips;
+		}
+
+/*		public List<Trip> GetTopRatedTrips()
 		{
 			List<Trip> allTrips = new List<Trip>();
 			allTrips = this.GetTrips();
@@ -102,6 +110,6 @@ namespace MyTripTrackerLibrary.Service
 
 			return tripProcessor.GetLowestRatedTrip(allTrips);
 
-		}
+		}*/
 	}
 }

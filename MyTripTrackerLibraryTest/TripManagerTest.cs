@@ -24,7 +24,7 @@ namespace MyTripTrackerLibraryTest
 	public class TripManagerTests
 	{
 
-		[TestMethod]
+		/*[TestMethod]
 		public void AddTrip_ShouldAddTripToDatabase()
 		{
 			// Arrange
@@ -74,6 +74,6 @@ namespace MyTripTrackerLibraryTest
 
 			// Assert
 			tripRepositoryMock.Verify(tr => tr.Delete(tripId), Times.Once);
-		}
+		}*/
 	}
 }

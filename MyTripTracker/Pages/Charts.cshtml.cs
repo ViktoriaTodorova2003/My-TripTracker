@@ -11,16 +11,18 @@ namespace MyTripTracker.Pages
 	public class ChartsModel : PageModel
     {
         TripManager tripManager;
+        TripProcessor tripProcessor;
         public List<Trip> highestRatedTrips = new List<Trip>();
 
-		public ChartsModel(TripManager tripManager)
+		public ChartsModel(TripManager tripManager, TripProcessor tripProcessor)
 		{
 			this.tripManager = tripManager;
+            this.tripProcessor = tripProcessor;
 		}
 
 		public void OnGet()
         {
-             foreach (Trip t in tripManager.GetTopRatedTrips())
+             foreach (Trip t in tripManager.TopThreeRecentTrips())
             {
                 highestRatedTrips.Add(t);
             }

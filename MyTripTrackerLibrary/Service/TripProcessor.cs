@@ -8,9 +8,52 @@ using DatabaseLibrary.Models;
 
 namespace MyTripTrackerLibrary.Service
 {
-    public class TripProcessor
-    {
+	public class TripProcessor
+	{
+
 		public List<Trip> GetHighestRatedTrips(List<Trip> trips)
+		{
+			trips.Sort(new TripRatingComparer());
+			trips.Reverse();
+		
+			List<Trip> highestRatedTrips = new List<Trip>();
+			Trip highestRating = trips[0];
+
+			foreach (Trip trip in trips)
+			{
+				if (trip.Rating == highestRating.Rating)
+				{
+					highestRatedTrips.Add(trip);
+				}
+				else
+				{
+					break;
+				}
+			}
+
+			return highestRatedTrips;
+		}
+
+		public List<Trip> GetMostRecentTrips(List<Trip> trips)
+		{
+			trips.Sort(new TripTimestampComparer());
+			trips.Reverse();
+
+			List<Trip> mostRecentTrips = new List<Trip>();
+
+			int count = Math.Min(3, trips.Count);
+			for (int i = 0; i < count; i++)
+			{
+				mostRecentTrips.Add(trips[i]);
+			}
+
+			return mostRecentTrips;
+		}
+
+
+		// The methods below are the older version
+
+		public List<Trip> GetHighestRatedTripsOld(List<Trip> trips)
 		{
 			List<Trip> highestRatedTrips = new List<Trip>();
 			Trip pickedTrip = trips[0];
@@ -22,17 +65,17 @@ namespace MyTripTrackerLibrary.Service
 				}
 			}
 			foreach (Trip t in trips)
-            {
+			{
 				if (t.Rating == pickedTrip.Rating)
 				{
 					highestRatedTrips.Add(t);
 				}
 			}
-            return highestRatedTrips;
+			return highestRatedTrips;
 		}
 
 
-		public List<Trip> GetThreeRecentHighestRatedTrips(List<Trip> highestRatedTrips)
+		/*public List<Trip> GetThreeRecentHighestRatedTrips(List<Trip> highestRatedTrips)
 		{
 			bool change = true;
 			Trip exchange;
@@ -64,23 +107,23 @@ namespace MyTripTrackerLibrary.Service
 
 
 
-		}
+		}*/
 
-		public Trip GetLowestRatedTrip(List<Trip> trips)
-        {
-            Trip trip = trips[0];
-            for (int i = 1; i < trips.Count; i++)
-            {
-                if (trip.Rating > trips[i].Rating)
-                {
-                    trip = trips[i];
-                }
-            }
+		/*	public Trip GetLowestRatedTrip(List<Trip> trips)
+			{
+				Trip trip = trips[0];
+				for (int i = 1; i < trips.Count; i++)
+				{
+					if (trip.Rating > trips[i].Rating)
+					{
+						trip = trips[i];
+					}
+				}
 
-            return trip;
-        }
+				return trip;
+			}*/
 
-        public List<Trip> OrderByRate(List<Trip> trips, string orderType = "Asc")
+		/*public List<Trip> OrderByRate(List<Trip> trips, string orderType = "Asc")
         {
             bool change = true;
             Trip exchange;
@@ -104,7 +147,7 @@ namespace MyTripTrackerLibrary.Service
             }
 
             return trips;
-        }
+        }*/
 
-    }
+	}
 }

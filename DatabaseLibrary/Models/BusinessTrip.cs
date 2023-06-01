@@ -13,7 +13,7 @@ namespace DatabaseLibrary.Models
 		public string ConferenceTopic { get; set; }
 		public string ConferenceVenue { get; set; }
 
-		public BusinessTrip(int? id, string destination, string hotel, int rating, string timestamp, string conferenceName, string ConferenceTopic, string ConferenceVenue) :
+		public BusinessTrip(int? id, string destination, string hotel, int rating, long timestamp, string conferenceName, string ConferenceTopic, string ConferenceVenue) :
 		   base(id, destination, hotel, rating, timestamp)
 		{
 			this.ConferenceName = conferenceName;

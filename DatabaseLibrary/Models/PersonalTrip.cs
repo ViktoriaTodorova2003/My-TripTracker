@@ -11,7 +11,7 @@ namespace DatabaseLibrary.Models
 		public int? TripBudget { get; set; }
 		public string People { get; set; }
 
-		public PersonalTrip(int? id, string destination, string hotel, int rating, string timestamp, int? tripBudget, string people) :
+		public PersonalTrip(int? id, string destination, string hotel, int rating, long timestamp, int? tripBudget, string people) :
 		   base(id, destination, hotel, rating, timestamp)
 		{
 			this.TripBudget = tripBudget;

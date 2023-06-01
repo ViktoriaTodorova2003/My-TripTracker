@@ -18,7 +18,7 @@ namespace DatabaseLibrary.Models
 		public Trip()
         { }
 
-        public Trip(int? id, string destination, string hotel, int rating, string timestamp)
+        public Trip(int? id, string destination, string hotel, int rating, long timestamp)
         {
 			this.Id = id;
 			Destination = destination;
@@ -82,18 +82,22 @@ namespace DatabaseLibrary.Models
 		//[Required]
 		public List<Landmark>? Landmarks { get; set; }
 		public string Type { get; set; }
-		public string Timestamp = GetTimestamp(DateTime.Now);
+		public long Timestamp = GetTimestamp(DateTime.Now);
 
 
+		public static long GetTimestamp(DateTime value)
+		{
+			long Timestamp = new DateTimeOffset(value).ToUnixTimeSeconds();
+			return Timestamp;
+		}
 
-
-		public static String GetTimestamp(DateTime value)
+		/*public static String GetTimestamp(DateTime value)
 		{
 			return value.ToString("yyyyMMddHHmmssffff");
 		}
 		//  ...later on in the code
-		String timeStamp = GetTimestamp(DateTime.Now);
-		
+		String timeStamp = GetTimestamp(DateTime.Now);*/
+
 
 		public string GetInfo()
         {

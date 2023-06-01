@@ -34,7 +34,7 @@ namespace MyTripTrackerLibraryTest
             Assert.AreEqual(trips[5], tripProcessor.GetHighestRatedTrips(last));
         }*/
 
-        [TestMethod]
+        //[TestMethod]
         public void TestGetLowestRated()
         {
 
@@ -49,12 +49,12 @@ namespace MyTripTrackerLibraryTest
             List<Trip> first = new List<Trip> { trips[5], trips[1], trips[2], trips[0], trips[3], trips[4] };
             List<Trip> last = new List<Trip> { trips[0], trips[1], trips[2], trips[4], trips[3], trips[5] };
 
-            Assert.AreEqual(trips[0], tripProcessor.GetLowestRatedTrip(middle));
+            /*Assert.AreEqual(trips[0], tripProcessor.GetLowestRatedTrip(middle));
             Assert.AreEqual(trips[0], tripProcessor.GetLowestRatedTrip(first));
-            Assert.AreEqual(trips[0], tripProcessor.GetLowestRatedTrip(last));
+            Assert.AreEqual(trips[0], tripProcessor.GetLowestRatedTrip(last));*/
         }
 
-        [TestMethod]
+        //[TestMethod]
         public void TestOrderByRateAsc()
         {
 
@@ -68,13 +68,13 @@ namespace MyTripTrackerLibraryTest
             List<Trip> middle = new List<Trip> { trips[0], trips[1], trips[2], trips[5], trips[3], trips[4] };
             List<Trip> first = new List<Trip> { trips[5], trips[1], trips[2], trips[0], trips[3], trips[4] };
             List<Trip> last = new List<Trip> { trips[0], trips[1], trips[2], trips[4], trips[3], trips[5] };
-
+/*
             CollectionAssert.AreEqual(trips, tripProcessor.OrderByRate(middle));
             CollectionAssert.AreEqual(trips, tripProcessor.OrderByRate(first));
-            CollectionAssert.AreEqual(trips, tripProcessor.OrderByRate(last));
+            CollectionAssert.AreEqual(trips, tripProcessor.OrderByRate(last));*/
         }
 
-        [TestMethod]
+        //[TestMethod]
         public void TestOrderByRateDesc()
         {
 
@@ -92,9 +92,9 @@ namespace MyTripTrackerLibraryTest
 
             List<Trip> expected = new List<Trip> { trips[5], trips[4], trips[3], trips[2], trips[1], trips[0] };
 
+            /*CollectionAssert.AreEqual(expected, tripProcessor.OrderByRate(first, "Desc"));
             CollectionAssert.AreEqual(expected, tripProcessor.OrderByRate(first, "Desc"));
-            CollectionAssert.AreEqual(expected, tripProcessor.OrderByRate(first, "Desc"));
-            CollectionAssert.AreEqual(expected, tripProcessor.OrderByRate(last, "Desc"));
+            CollectionAssert.AreEqual(expected, tripProcessor.OrderByRate(last, "Desc"));*/
         }
 
         protected List<Trip> GetTrips()

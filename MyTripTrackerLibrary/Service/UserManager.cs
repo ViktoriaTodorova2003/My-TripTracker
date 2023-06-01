@@ -82,10 +82,15 @@ namespace MyTripTrackerLibrary.Service
 			//selectedUser.Id, newName, newPassword
 		}
 
-		public List<User> GetUsers()
+		public List<User>? GetUsers()
 		{
 			users.Clear();
 			IUserRepository userRepository = databaseManager.GetUserRepository();
+			List<User> repositoryUsers = userRepository.GetAll();
+			if (repositoryUsers == null)
+			{
+				return null;
+			}
 			foreach (User u in userRepository.GetAll())
 			{			
 				users.Add(u);

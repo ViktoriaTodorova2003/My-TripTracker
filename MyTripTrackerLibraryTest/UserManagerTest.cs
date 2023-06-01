@@ -17,7 +17,7 @@ namespace MyTripTrackerLibraryTest
 
 
 		[TestMethod]
-		public void AddUser()
+		public void AddUser_MainCaseScenario()
 		{
 			List<User> expected = new List<User> {
 				new User(1, "user-1", "user1@test.com", "11111111"), new User(2, "user-2", "user2@test.com", "22222222"), new User(3, "user-3", "user3@test.com", "33333333")
@@ -43,7 +43,29 @@ namespace MyTripTrackerLibraryTest
 		}
 
 		[TestMethod]
-		public void GetUsers()
+		public void AddUser_InvalidEmail() 
+		{
+			List<User> expected = new List<User> {
+				new User(1, "user-1", "user1@test.com", "11111111"), new User(2, "user-2", "user2@test.com", "22222222"), new User(3, "user-3", "user3@test.com", "33333333")
+			};
+			int userId = 55;
+
+			IUserRepository userRepositoryMock = new UserRepositoryMock(userId, expected);
+			DatabaseManagerMock storageManagerMock = new DatabaseManagerMock();
+			storageManagerMock.userRepositoryMock = userRepositoryMock;
+			IServiceValidator serviceValidatorMock = new ServiceValidatorMock(false, true, true);
+			UserManager userManager = new UserManager(storageManagerMock, serviceValidatorMock);
+			string userName = "Sydney";
+			string userEmail = "sydney";
+			string userPassword = "1122334455";
+
+			//User testUser = userManager.AddUser(userName, userEmail, userPassword);
+
+			Assert.ThrowsException<InvalidDataException>(() => userManager.AddUser(userName, userEmail, userPassword), "Invalid email address!");
+		}
+
+		[TestMethod]
+		public void GetUsers_MainCaseScenario()
 		{
 			List<User> expected = new List<User> {
 				new User(1, "user-1", "user1@test.com", "11111111"), new User(2, "user-2", "user2@test.com", "22222222"), new User(3, "user-3", "user3@test.com", "33333333")
@@ -57,7 +79,7 @@ namespace MyTripTrackerLibraryTest
 			UserManager userManager = new UserManager(storageManagerMock, serviceValidatorMock);
 			List<User> list = userManager.GetUsers();
 
-			
+
 
 			for (int i = 0; i < expected.Count; i++)
 			{
@@ -69,5 +91,38 @@ namespace MyTripTrackerLibraryTest
 
 		}
 
+		[TestMethod]
+		public void GetUsers_UsersListIsNull()
+		{
+
+			List<User>? expected = null;
+			int userId = 5;
+
+			IUserRepository userRepositoryMock = new UserRepositoryMock(userId, expected);
+			DatabaseManagerMock storageManagerMock = new DatabaseManagerMock();
+			storageManagerMock.userRepositoryMock = userRepositoryMock;
+			IServiceValidator serviceValidatorMock = new ServiceValidatorMock(true, true, true);
+			UserManager userManager = new UserManager(storageManagerMock, serviceValidatorMock);
+			List<User>? list = userManager.GetUsers();
+
+			Assert.IsNull(list);
+
+			/*List<User>? expected = null;
+			
+			int userId = 5;
+
+			IUserRepository userRepositoryMock = new UserRepositoryMock(userId, expected);
+			DatabaseManagerMock storageManagerMock = new DatabaseManagerMock();
+			storageManagerMock.userRepositoryMock = userRepositoryMock;
+			IServiceValidator serviceValidatorMock = new ServiceValidatorMock(true, true, true);
+			UserManager userManager = new UserManager(storageManagerMock, serviceValidatorMock);
+			List<User>? list = userManager.GetUsers();*/
+
+			/*			Assert.AreEqual(expected[0].Id, list[0].Id);
+						Assert.AreEqual(expected[0].Name, list[0].Name);
+						Assert.AreEqual(expected[0].Email, list[0].Email);
+						Assert.AreEqual(expected[0].Password, list[0].Password);*/
+
+		}
 	}
 }

@@ -25,7 +25,7 @@ namespace DatabaseLibrary.Storage
 				{"destination", trip.Destination },
 				{"hotel", trip.Hotel },
 				{"rating", trip.Rating.ToString()},
-				{"timestamp", trip.Timestamp }
+				{"timestamp", trip.Timestamp.ToString() }
 			};
 			return this.processCreate(sql, data);
 		}
@@ -79,7 +79,7 @@ namespace DatabaseLibrary.Storage
 			List<Trip> tripsNoLandmarks = new List<Trip>();
 			foreach (Dictionary<string, string> tripString in this.processList(columns, "Trip"))
 			{
-				Trip trip = new Trip(int.Parse(tripString["Id"]), tripString["Destination"], tripString["Hotel"], int.Parse(tripString["Rating"]), tripString["Timestamp"]);
+				Trip trip = new Trip(int.Parse(tripString["Id"]), tripString["Destination"], tripString["Hotel"], int.Parse(tripString["Rating"]), long.Parse(tripString["Timestamp"]));
 				tripsNoLandmarks.Add(trip);
 			}
 			return tripsNoLandmarks; ;
@@ -157,7 +157,7 @@ namespace DatabaseLibrary.Storage
 				trip.Rating = (byte)dr[5];
 				trip.ConfrenceId = Convert.IsDBNull(dr[6]) ? null : (int?)dr[6];
 				// (condition) ? result if true : result if false
-				trip.Timestamp = (string)dr[7];
+				trip.Timestamp = (long)dr[7];
 				trip.BusinessTripId = Convert.IsDBNull(dr[8]) ? null : (int?)dr[8];
 				trip.PersonalTripId = Convert.IsDBNull(dr[9]) ? null : (int?)dr[9];
 				conn.Close();
