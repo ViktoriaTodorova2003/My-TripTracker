@@ -7,7 +7,7 @@ using DatabaseLibrary.Interfaces;
 
 namespace MyTripTrackerLibraryTest.DataBaseMock.Storage
 {
-	internal class ServiceValidatorMock : IServiceValidator
+	public class ServiceValidatorMock : IServiceValidator
 	{
 		public bool resultEmail;
 		public bool resultFilledFields;
@@ -22,6 +22,10 @@ namespace MyTripTrackerLibraryTest.DataBaseMock.Storage
 
 		public bool ValidateEmail(string source)
 		{
+			if (resultEmail == false)
+			{
+				throw new InvalidDataException("Invalid email address!");
+			}
 			return resultEmail;
 		}
 
