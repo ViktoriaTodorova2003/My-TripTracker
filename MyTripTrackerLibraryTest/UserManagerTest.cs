@@ -65,6 +65,28 @@ namespace MyTripTrackerLibraryTest
 		}
 
 		[TestMethod]
+		public void AddUser_InvalidPassword()
+		{
+			List<User> expected = new List<User> {
+				new User(1, "user-1", "user1@test.com", "11111111"), new User(2, "user-2", "user2@test.com", "22222222"), new User(3, "user-3", "user3@test.com", "33333333")
+			};
+			int userId = 55;
+
+			IUserRepository userRepositoryMock = new UserRepositoryMock(userId, expected);
+			DatabaseManagerMock storageManagerMock = new DatabaseManagerMock();
+			storageManagerMock.userRepositoryMock = userRepositoryMock;
+			IServiceValidator serviceValidatorMock = new ServiceValidatorMock(true, true, false);
+			UserManager userManager = new UserManager(storageManagerMock, serviceValidatorMock);
+			string userName = "Sydney";
+			string userEmail = "sydney@email.com";
+			string userPassword = "123";
+
+			//User testUser = userManager.AddUser(userName, userEmail, userPassword);
+
+			Assert.ThrowsException<InvalidDataException>(() => userManager.AddUser(userName, userEmail, userPassword), "Password must contain at least 5 symbols");
+		}
+
+		[TestMethod]
 		public void GetUsers_MainCaseScenario()
 		{
 			List<User> expected = new List<User> {

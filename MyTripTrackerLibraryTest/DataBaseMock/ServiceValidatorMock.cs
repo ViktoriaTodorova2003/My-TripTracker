@@ -36,6 +36,10 @@ namespace MyTripTrackerLibraryTest.DataBaseMock.Storage
 
 		public bool ValidatePassword(string source)
 		{
+			if (resultPassword == false)
+			{
+				throw new InvalidDataException("Password must contain at least 5 symbols");
+			}
 			return resultPassword;
 		}
 
