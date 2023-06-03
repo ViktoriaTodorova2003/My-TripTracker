@@ -9,6 +9,7 @@ namespace DatabaseLibrary.Models
         private int? id;
         private string destination;
         private string hotel;
+		private string type;
         private int rating;
         private int userId;
         private int? conferenceId;
@@ -18,10 +19,11 @@ namespace DatabaseLibrary.Models
 		public Trip()
         { }
 
-        public Trip(int? id, string destination, string hotel, int rating, long timestamp)
+        public Trip(int? id, string destination, string type, string hotel, int rating, long timestamp)
         {
 			this.Id = id;
 			Destination = destination;
+			this.Type = type;
             Hotel = hotel;
             Rating = rating;
             Timestamp = timestamp;
@@ -47,6 +49,12 @@ namespace DatabaseLibrary.Models
             set { hotel = value.Length > 50 ? value[..50] : value; }
         }
 
+		public string Type
+		{
+			get { return type; }
+			set { type = value; }
+		}
+
 		[Required]
 		public int Rating 
         {
@@ -61,11 +69,11 @@ namespace DatabaseLibrary.Models
 			set { userId = value; }
 		}
 
-        public int? ConfrenceId
+/*        public int? ConfrenceId
 		{
             get { return conferenceId; }
             set { conferenceId = value; }
-        }
+        }*/
 
 		/*public int? BusinessTripId
 		{
@@ -81,7 +89,7 @@ namespace DatabaseLibrary.Models
 
 		//[Required]
 		public List<Landmark>? Landmarks { get; set; }
-		public string Type { get; set; }
+		//public string Type { get; set; }
 		public long Timestamp = GetTimestamp(DateTime.Now);
 
 

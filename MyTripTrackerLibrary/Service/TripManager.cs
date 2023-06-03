@@ -81,6 +81,31 @@ namespace MyTripTrackerLibrary.Service
 			return trips;
 		}
 
+		public List<BusinessTrip> GetBusinessTrips()
+		{
+			List<BusinessTrip> allBusinessTrips = new List<BusinessTrip>();
+			TripRepository tripRepository = databaseManager.GetTripRepository();
+			foreach (Trip trip in this.GetTrips())
+			{
+				Console.WriteLine(trip.Type);
+				if (trip.Type == "bussines_trip")
+				{
+					BusinessTrip businessTrip = tripRepository.GetBusinessTripBy(trip.Id);
+					if (businessTrip == null)
+					{
+						continue;
+					}
+					businessTrip.Destination = trip.Destination;
+					businessTrip.Hotel = trip.Hotel;	
+					businessTrip.Rating = trip.Rating;
+					businessTrip.Timestamp= trip.Timestamp;
+					allBusinessTrips.Add(businessTrip);
+				}
+			}
+
+			return allBusinessTrips;
+		}
+
 		public void DeleteTrip(int id)
 		{
 			TripRepository tripRepository = databaseManager.GetTripRepository();

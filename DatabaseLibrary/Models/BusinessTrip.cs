@@ -14,8 +14,8 @@ namespace DatabaseLibrary.Models
 		public string ConferenceTopic { get; set; }
 		public string ConferenceVenue { get; set; }
 
-		public BusinessTrip(int? id, string destination, string hotel, int rating, long timestamp, string conferenceName, string ConferenceTopic, string ConferenceVenue) :
-		   base(id, destination, hotel, rating, timestamp)
+		public BusinessTrip(int? id, string destination, string type, string hotel, int rating, long timestamp, string conferenceName, string ConferenceTopic, string ConferenceVenue) :
+		   base(id, destination, type, hotel, rating, timestamp)
 		{
 			this.Id = id;
 			this.ConferenceName = conferenceName;
@@ -24,13 +24,14 @@ namespace DatabaseLibrary.Models
 		}
 
 		public BusinessTrip(Trip trip, string conferenceName, string ConferenceTopic, string ConferenceVenue) :
-			base(trip.Id, trip.Destination, trip.Hotel, trip.Rating, trip.Timestamp)
+			base(trip.Id, trip.Destination, trip.Type, trip.Hotel, trip.Rating, trip.Timestamp)
 		{
 			this.Type = trip.Type;
 			this.ConferenceName = conferenceName;
 			this.ConferenceTopic = ConferenceTopic;
 			this.ConferenceVenue = ConferenceVenue;
 		}
+		public BusinessTrip() { }
 
 	}
 }

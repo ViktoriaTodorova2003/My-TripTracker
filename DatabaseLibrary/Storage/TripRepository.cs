@@ -30,8 +30,6 @@ namespace DatabaseLibrary.Storage
 			return this.processCreate(sql, data);
 		}
 
-		// Extend To Bussines Trip
-		// TODO: Please Finish This
 		public int? Create(string? userId, BusinessTrip trip)
 		{
 			Console.WriteLine("Bussiness Trip: Create");
@@ -40,13 +38,6 @@ namespace DatabaseLibrary.Storage
 			string sql = "INSERT INTO [BusinessTrip] (Id, ConferenceName, ConferenceVenue, ConferenceTopic) " +
 						 "OUTPUT INSERTED.ID " +
 						 "VALUES (@id, @conferenceName, @conferenceVenue, @conferenceTopic)";
-
-			// TODO: Implement this
-			/* string sql = "INSERT INTO [BusinessTrip] (ConferenceName, ConferenceVenue, ConferenceTopic) " +
-                         "OUTPUT INSERTED.ID " +
-                         "VALUES (@conferenceName, @conferenceVenue, @conferenceTopic)"; */
-
-			// TODO: Fix this
 			Dictionary<string, string> data = new Dictionary<string, string> {
 				{"id", trip.Id.ToString() },
 				{"conferenceName", trip.ConferenceName },
@@ -77,14 +68,55 @@ namespace DatabaseLibrary.Storage
 
 		public List<Trip> GetAll()
 		{
-			List<string> columns = new List<string> { "Id", "Destination", "Hotel", "Rating", "Timestamp" };
+			List<string> columns = new List<string> { "Id", "Destination", "Type", "Hotel", "Rating", "Timestamp" };
 			List<Trip> tripsNoLandmarks = new List<Trip>();
 			foreach (Dictionary<string, string> tripString in this.processList(columns, "Trip"))
 			{
-				Trip trip = new Trip(int.Parse(tripString["Id"]), tripString["Destination"], tripString["Hotel"], int.Parse(tripString["Rating"]), long.Parse(tripString["Timestamp"]));
+				Console.WriteLine("---------------");
+				Console.WriteLine(tripString["Type"]);
+				Console.WriteLine(tripString["Destination"]);
+
+				Trip trip = new Trip(int.Parse(tripString["Id"]), tripString["Destination"], tripString["Type"], tripString["Hotel"], int.Parse(tripString["Rating"]), long.Parse(tripString["Timestamp"]));
+				Console.WriteLine("....................");
+				Console.WriteLine(trip.Type);
+
 				tripsNoLandmarks.Add(trip);
 			}
-			return tripsNoLandmarks; ;
+			return tripsNoLandmarks; 
+		}
+
+		public BusinessTrip GetBusinessTripBy(int? tripId)
+		{
+			List<string> columns = new List<string> { "Id", "ConferenceName", "ConferenceVenue", "ConferenceVenue" };
+			return this.processGetBusinessTripById(columns, "BusinessTrip", tripId);
+		}
+
+		public BusinessTrip processGetBusinessTripById(List<string> columns, string tableName, int? where)
+		{
+			Dictionary<string, string> info;
+			var conn = DBconnection.GetConnection();
+			//check
+			string sql = this.CreateSelectQuery(columns, tableName);
+			char[] charsToTrim = { ';' };
+			sql = sql.Trim(charsToTrim);
+			sql += $"WHERE BusinessTrip.Id = {where};";
+			//to here
+			SqlCommand cmd = new SqlCommand(sql, conn);
+			conn.Open();
+			SqlDataReader dr = cmd.ExecuteReader();
+			if (dr.Read())
+			{
+				BusinessTrip businessTrip = new BusinessTrip();
+				businessTrip.Id = (int)dr[0];
+				businessTrip.ConferenceName = (string)dr[1];
+				businessTrip.ConferenceTopic = (string)dr[2];
+				businessTrip.ConferenceVenue = (string)dr[3];
+				conn.Close();
+				return businessTrip;
+			}
+			conn.Close();
+			return null;
+
 		}
 
 
@@ -161,7 +193,7 @@ namespace DatabaseLibrary.Storage
 				trip.Type = (string)dr[3];
 				trip.Hotel = (string)dr[4];
 				trip.Rating = (byte)dr[5];
-				trip.ConfrenceId = Convert.IsDBNull(dr[6]) ? null : (int?)dr[6];
+				//trip.ConfrenceId = Convert.IsDBNull(dr[6]) ? null : (int?)dr[6];
 				// (condition) ? result if true : result if false
 				trip.Timestamp = (long)dr[7];
 /*				trip.BusinessTripId = Convert.IsDBNull(dr[8]) ? null : (int?)dr[8];
