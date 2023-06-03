@@ -155,20 +155,20 @@ namespace DatabaseLibrary.Storage
 
 		public override void Delete(int? id)
 		{
-			
-			/*Trip thisTrip = this.GetBy(id);
+
+			Trip thisTrip = this.GetBy(id);
 			this.DeleteLandmarksByTripId(id);
 			this.processDelete(id, "Trip");
 			if (thisTrip.Type == "bussines_trip" && thisTrip.Id != null)
 			{
 				this.processDelete(thisTrip.Id, "BusinessTrip");
 			}
-			else if (thisTrip.Type == "personal_trip" && thisTrip.Id != null)
+			else if (thisTrip.Type == "private_trip" && thisTrip.Id != null)
 			{
-
-			}*/
+				this.processDelete(thisTrip.Id, "BusinessTrip");
+			}
 			//Add for personal trip
-			
+
 		}
 
 		public void DeleteLandmarksByTripId(int? tripId)
@@ -202,7 +202,7 @@ namespace DatabaseLibrary.Storage
 
 		public Trip GetBy(int? tripId)
 		{
-			List<string> columns = new List<string> { "Id", "UserId", "Destination", "Type", "Hotel", "Rating", "ConferenceId", "Timestamp", "BusinessTripId", "PersonalTripId" };
+			List<string> columns = new List<string> { "Id", "UserId", "Destination", "Type", "Hotel", "Rating", "Timestamp" };
 			return this.processGetTripById(columns, "Trip", tripId);
 		}
 
@@ -228,7 +228,7 @@ namespace DatabaseLibrary.Storage
 				trip.Rating = (byte)dr[5];
 				//trip.ConfrenceId = Convert.IsDBNull(dr[6]) ? null : (int?)dr[6];
 				// (condition) ? result if true : result if false
-				trip.Timestamp = (long)dr[7];
+				trip.Timestamp = Convert.ToInt64(dr[6]);
 /*				trip.BusinessTripId = Convert.IsDBNull(dr[8]) ? null : (int?)dr[8];
 				trip.PersonalTripId = Convert.IsDBNull(dr[9]) ? null : (int?)dr[9];*/
 				conn.Close();

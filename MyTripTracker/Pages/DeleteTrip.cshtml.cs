@@ -17,15 +17,15 @@ namespace MyTripTracker.Pages
         }
         public void OnGet()
         {
-            try
-            {
+            /*try
+            {*/
                 this.error = null;
                 tripManager.DeleteTrip(this.id);
-            }
+            /*}
             catch (Exception ex)
             {
                 this.error = ex.ToString();
-            }
+            }*/
         }
     }
 }
