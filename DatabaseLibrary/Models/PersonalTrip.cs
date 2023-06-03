@@ -28,5 +28,7 @@ namespace DatabaseLibrary.Models
 			this.TripBudget = tripBudget;
 			this.People = people;
 		}
+
+		public PersonalTrip() { }
 	}
 }

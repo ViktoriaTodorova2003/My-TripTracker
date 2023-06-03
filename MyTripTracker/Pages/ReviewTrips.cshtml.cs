@@ -12,7 +12,8 @@ namespace MyTripTracker.Pages
     public class ReviewTripsModel : PageModel
     {
         TripManager tripManager;
-        public List<BusinessTrip> trips;
+        public List<BusinessTrip> businessTrips;
+        public List<PersonalTrip> personalTrips;
 
         public ReviewTripsModel(TripManager tripManager)
         {
@@ -21,8 +22,9 @@ namespace MyTripTracker.Pages
 
         public void OnGet()
         {
-            this.trips = this.tripManager.GetBusinessTrips();
+            this.businessTrips = this.tripManager.GetBusinessTrips();
+			this.personalTrips = this.tripManager.GetPersonalTrips();
 
-        }
+		}
     }
 }

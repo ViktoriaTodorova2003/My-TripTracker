@@ -91,6 +91,39 @@ namespace DatabaseLibrary.Storage
 			return this.processGetBusinessTripById(columns, "BusinessTrip", tripId);
 		}
 
+		public PersonalTrip GetPersonalTripBy(int? tripId)
+		{
+			List<string> columns = new List<string> { "Id", "TripBudget", "People" };
+			return this.processGetPersonalTripById(columns, "PersonalTrip", tripId);
+		}
+
+		public PersonalTrip processGetPersonalTripById(List<string> columns, string tableName, int? where)
+		{
+			Dictionary<string, string> info;
+			var conn = DBconnection.GetConnection();
+			//check
+			string sql = this.CreateSelectQuery(columns, tableName);
+			char[] charsToTrim = { ';' };
+			sql = sql.Trim(charsToTrim);
+			sql += $"WHERE PersonalTrip.Id = {where};";
+			//to here
+			SqlCommand cmd = new SqlCommand(sql, conn);
+			conn.Open();
+			SqlDataReader dr = cmd.ExecuteReader();
+			if (dr.Read())
+			{
+				PersonalTrip personalTrip = new PersonalTrip();
+				personalTrip.Id = (int)dr[0];
+				personalTrip.TripBudget = (int)dr[1];
+				personalTrip.People = (string)dr[2];				
+				conn.Close();
+				return personalTrip;
+			}
+			conn.Close();
+			return null;
+
+		}
+
 		public BusinessTrip processGetBusinessTripById(List<string> columns, string tableName, int? where)
 		{
 			Dictionary<string, string> info;

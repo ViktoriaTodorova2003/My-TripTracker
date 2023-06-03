@@ -106,6 +106,31 @@ namespace MyTripTrackerLibrary.Service
 			return allBusinessTrips;
 		}
 
+		public List<PersonalTrip> GetPersonalTrips()
+		{
+			List<PersonalTrip> allPersonalTrips = new List<PersonalTrip>();
+			TripRepository tripRepository = databaseManager.GetTripRepository();
+			foreach (Trip trip in this.GetTrips())
+			{
+				//Console.WriteLine(trip.Type);
+				if (trip.Type == "private_trip")
+				{
+					PersonalTrip personalTrip = tripRepository.GetPersonalTripBy(trip.Id);
+					if (personalTrip == null)
+					{
+						continue;
+					}
+					personalTrip.Destination = trip.Destination;
+					personalTrip.Hotel = trip.Hotel;
+					personalTrip.Rating = trip.Rating;
+					personalTrip.Timestamp = trip.Timestamp;
+					allPersonalTrips.Add(personalTrip);
+				}
+			}
+			return allPersonalTrips;
+		}
+
+
 		public void DeleteTrip(int id)
 		{
 			TripRepository tripRepository = databaseManager.GetTripRepository();
