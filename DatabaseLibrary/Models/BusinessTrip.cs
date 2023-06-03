@@ -9,6 +9,7 @@ namespace DatabaseLibrary.Models
 {
 	public class BusinessTrip : Trip
 	{
+		public int? Id { get; set; }
 		public string ConferenceName { get; set; }
 		public string ConferenceTopic { get; set; }
 		public string ConferenceVenue { get; set; }
@@ -16,6 +17,7 @@ namespace DatabaseLibrary.Models
 		public BusinessTrip(int? id, string destination, string hotel, int rating, long timestamp, string conferenceName, string ConferenceTopic, string ConferenceVenue) :
 		   base(id, destination, hotel, rating, timestamp)
 		{
+			this.Id = id;
 			this.ConferenceName = conferenceName;
 			this.ConferenceTopic = ConferenceTopic;
 			this.ConferenceVenue = ConferenceVenue;

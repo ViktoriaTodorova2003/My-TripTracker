@@ -37,9 +37,9 @@ namespace DatabaseLibrary.Storage
 			Console.WriteLine("Bussiness Trip: Create");
 			Console.WriteLine("createBussinesTrip");
 
-			string sql = "INSERT INTO [BusinessTrip] (ConferenceName, ConferenceVenue, ConferenceTopic) " +
+			string sql = "INSERT INTO [BusinessTrip] (Id, ConferenceName, ConferenceVenue, ConferenceTopic) " +
 						 "OUTPUT INSERTED.ID " +
-						 "VALUES (@conferenceName, @conferenceVenue, @conferenceTopic)";
+						 "VALUES (@id, @conferenceName, @conferenceVenue, @conferenceTopic)";
 
 			// TODO: Implement this
 			/* string sql = "INSERT INTO [BusinessTrip] (ConferenceName, ConferenceVenue, ConferenceTopic) " +
@@ -48,6 +48,7 @@ namespace DatabaseLibrary.Storage
 
 			// TODO: Fix this
 			Dictionary<string, string> data = new Dictionary<string, string> {
+				{"id", trip.Id.ToString() },
 				{"conferenceName", trip.ConferenceName },
                 {"conferenceVenue", trip.ConferenceVenue },
                 {"conferenceTopic", trip.ConferenceTopic },
@@ -59,10 +60,11 @@ namespace DatabaseLibrary.Storage
 
 		public int? Create(string? userId, PersonalTrip trip)
 		{
-			string sql = "INSERT INTO [PersonalTrip] (TripBudget, People) " +
+			string sql = "INSERT INTO [PersonalTrip] (Id, TripBudget, People) " +
 						 "OUTPUT INSERTED.ID " +
-						 "VALUES (@tripBudget, @people)";
+						 "VALUES (@Id, @tripBudget, @people)";
 			Dictionary<string, string> data = new Dictionary<string, string> {
+				{"Id", trip.Id.ToString() },
 				{"tripBudget", trip.TripBudget.ToString() },
 				{"people", trip.People }
 			};
@@ -89,13 +91,17 @@ namespace DatabaseLibrary.Storage
 		public override void Delete(int? id)
 		{
 			
-			Trip thisTrip = this.GetBy(id);
+			/*Trip thisTrip = this.GetBy(id);
 			this.DeleteLandmarksByTripId(id);
 			this.processDelete(id, "Trip");
-			if (thisTrip.Type == "bussines_trip" && thisTrip.BusinessTripId != null)
+			if (thisTrip.Type == "bussines_trip" && thisTrip.Id != null)
 			{
-				this.processDelete(thisTrip.BusinessTripId, "BusinessTrip");
+				this.processDelete(thisTrip.Id, "BusinessTrip");
 			}
+			else if (thisTrip.Type == "personal_trip" && thisTrip.Id != null)
+			{
+
+			}*/
 			//Add for personal trip
 			
 		}
@@ -158,8 +164,8 @@ namespace DatabaseLibrary.Storage
 				trip.ConfrenceId = Convert.IsDBNull(dr[6]) ? null : (int?)dr[6];
 				// (condition) ? result if true : result if false
 				trip.Timestamp = (long)dr[7];
-				trip.BusinessTripId = Convert.IsDBNull(dr[8]) ? null : (int?)dr[8];
-				trip.PersonalTripId = Convert.IsDBNull(dr[9]) ? null : (int?)dr[9];
+/*				trip.BusinessTripId = Convert.IsDBNull(dr[8]) ? null : (int?)dr[8];
+				trip.PersonalTripId = Convert.IsDBNull(dr[9]) ? null : (int?)dr[9];*/
 				conn.Close();
 				return trip;
 			}

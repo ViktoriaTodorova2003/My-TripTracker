@@ -62,8 +62,8 @@ namespace MyTripTracker.Pages
 				{
 					if (this.Trip.Type == "bussines_trip")
 					{
-						AddBusinessTripHandler bussinesTripHandler = new AddBusinessTripHandler();
-						tripManager.PostProcessor += bussinesTripHandler.HandleAddBussinesTrip;
+						//AddBusinessTripHandler bussinesTripHandler = new AddBusinessTripHandler();
+						//tripManager.PostProcessor += bussinesTripHandler.HandleAddBussinesTrip;
 						businessTrip = new BusinessTrip(this.Trip, this.ConferenceName, this.ConferenceTopic, this.ConferenceVenue);
 						
 						trip = tripManager.AddTrip(User.FindFirst("id").Value, businessTrip);
@@ -71,8 +71,8 @@ namespace MyTripTracker.Pages
 					}
 					else if (this.Trip.Type == "private_trip")
 					{
-						AddPrivateTripHandler privateTripHandler = new AddPrivateTripHandler();
-						tripManager.PostProcessor += privateTripHandler.HandleAddPrivateTrip;
+						//AddPrivateTripHandler privateTripHandler = new AddPrivateTripHandler();
+						//tripManager.PostProcessor += privateTripHandler.HandleAddPrivateTrip;
 						personalTrip = new PersonalTrip(this.Trip, this.TripBudget, this.People);
 						trip = tripManager.AddTrip(User.FindFirst("id").Value, personalTrip);
 						return new RedirectToPageResult("/AddLandmarks", new { id = trip.Id.ToString() });

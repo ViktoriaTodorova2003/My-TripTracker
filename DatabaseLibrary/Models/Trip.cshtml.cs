@@ -12,8 +12,8 @@ namespace DatabaseLibrary.Models
         private int rating;
         private int userId;
         private int? conferenceId;
-        private int? businessTripId;
-		private int? personalTripId;
+        /*private int? businessTripId;
+		private int? personalTripId;*/
 
 		public Trip()
         { }
@@ -67,7 +67,7 @@ namespace DatabaseLibrary.Models
             set { conferenceId = value; }
         }
 
-		public int? BusinessTripId
+		/*public int? BusinessTripId
 		{
 			get { return businessTripId; }
 			set { businessTripId = value; }
@@ -77,7 +77,7 @@ namespace DatabaseLibrary.Models
 		{
 			get { return personalTripId; }
 			set { personalTripId = value; }
-		}
+		}*/
 
 		//[Required]
 		public List<Landmark>? Landmarks { get; set; }

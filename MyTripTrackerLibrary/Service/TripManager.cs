@@ -40,7 +40,7 @@ namespace MyTripTrackerLibrary.Service
 			{
 				TripRepository tripRepository = databaseManager.GetTripRepository();
 				trip.Id = tripRepository.Create(userId, trip);
-				this.PostProcessor?.Invoke(tripRepository, trip.Id, this.childId);
+				//this.PostProcessor?.Invoke(tripRepository, trip.Id, this.childId);
 				return trip;
 			}
 			catch (ItemCreationException exception)
@@ -53,9 +53,9 @@ namespace MyTripTrackerLibrary.Service
 		public BusinessTrip AddTrip(string? userId, BusinessTrip trip)
 		{
 			TripRepository tripRepository = databaseManager.GetTripRepository();
-			this.childId = tripRepository.Create(userId, trip);
 			Trip tripBase = this.AddTrip(userId, (Trip)trip);
 			trip.Id = tripBase.Id;
+			this.childId = tripRepository.Create(userId, trip);						
 			return trip;
 		}
 
@@ -63,9 +63,9 @@ namespace MyTripTrackerLibrary.Service
 		public PersonalTrip AddTrip(string? userId, PersonalTrip trip)
 		{
 			TripRepository tripRepository = databaseManager.GetTripRepository();
-			this.childId = tripRepository.Create(userId, trip);
 			Trip tripBase = this.AddTrip(userId, (Trip)trip);
 			trip.Id = tripBase.Id;
+			this.childId = tripRepository.Create(userId, trip);			
 			return trip;
 		}
 
