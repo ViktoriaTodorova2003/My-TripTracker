@@ -12,6 +12,7 @@ namespace MyTripTrackerLibraryTest.DataBaseMock
 	{
 		private int userId;
 		private List<User>? users;
+		
 
 		public UserRepositoryMock(int userId, List<User>? users) {
 			this.userId = userId;

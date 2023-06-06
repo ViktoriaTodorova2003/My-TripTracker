@@ -165,7 +165,7 @@ namespace DatabaseLibrary.Storage
 			}
 			else if (thisTrip.Type == "private_trip" && thisTrip.Id != null)
 			{
-				this.processDelete(thisTrip.Id, "BusinessTrip");
+				this.processDelete(thisTrip.Id, "PersonalTrip");
 			}
 			//Add for personal trip
 
@@ -241,18 +241,18 @@ namespace DatabaseLibrary.Storage
 		public void Update(IDictionary<string, string> data)
 		{
 
-			/*			string sql = "";
-						data["password"].ToString();
-						if (data["password"].ToString() == "")
-						{
-							sql = "UPDATE [User] SET Name = @name WHERE Id = @userId;";
-						}
-						else
-						{
-							data["password"] = BCrypt.Net.BCrypt.HashPassword(data["password"].ToString());
-							sql = "UPDATE [User] SET Name = @name, Password = @password WHERE Id = @userId;";
-						}
-						this.processCreate(sql, data);*/
+/*			string sql = "";
+			data["password"].ToString();
+			if (data["password"].ToString() == "")
+			{
+				sql = "UPDATE [User] SET Name = @name WHERE Id = @userId;";
+			}
+			else
+			{
+				data["password"] = BCrypt.Net.BCrypt.HashPassword(data["password"].ToString());
+				sql = "UPDATE [User] SET Name = @name, Password = @password WHERE Id = @userId;";
+			}
+			this.processCreate(sql, data);*/
 		}
 	}
 }

@@ -26,7 +26,41 @@ namespace DatabaseLibrary.Storage
 
 		public override void Delete(int? id)
 		{
+			TripRepository tripRepository = new TripRepository();
+
+			foreach (Trip t in this.GetTripsByUserId(id))
+			{
+				tripRepository.Delete(t.Id);
+			}
 			this.processDelete(id, "User");
+
+		}
+
+		public List<Trip> GetTripsByUserId(int? userId)
+		{
+			var conn = DBconnection.GetConnection();
+			string sql = "SELECT * FROM Trip WHERE UserId = @userId";
+			SqlCommand cmd = new SqlCommand(sql, conn);
+			cmd.Parameters.AddWithValue("@userId", userId);
+
+			conn.Open();
+			SqlDataReader dr = cmd.ExecuteReader();
+			List<Trip> userTrips = new List<Trip>();
+			while (dr.Read())
+			{
+				Trip trip = new Trip();
+				trip.Id = (int)dr[0];
+				trip.UserId = (int)dr[1];
+				trip.Destination = (string)dr[2];
+				trip.Type = (string)dr[3];
+				trip.Hotel = (string)dr[4];
+				trip.Rating = (byte)dr[5];
+				trip.Timestamp = Convert.ToInt64(dr[6]);
+
+				userTrips.Add(trip);
+			}
+			conn.Close();
+			return userTrips;
 		}
 
 		public void Update(User user)

@@ -21,11 +21,11 @@ namespace MyTripTracker.Pages
             {*/
                 this.error = null;
                 tripManager.DeleteTrip(this.id);
-            /*}
-            catch (Exception ex)
+          /*  }*/
+            /*catch (Exception ex)
             {
                 this.error = ex.ToString();
             }*/
-        }
+}
     }
 }
