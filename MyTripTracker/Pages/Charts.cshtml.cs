@@ -22,7 +22,7 @@ namespace MyTripTracker.Pages
 
 		public void OnGet()
         {
-             foreach (Trip t in tripManager.TopThreeRecentTrips())
+             foreach (Trip t in tripManager.TopThreeRecentTrips(int.Parse(User.FindFirst("id").Value)))
             {
                 highestRatedTrips.Add(t);
             }
