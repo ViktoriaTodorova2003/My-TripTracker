@@ -21,9 +21,10 @@ namespace MyTripTrackerLibraryTest
         {
 			TripProcessor tripProcecssor = new TripProcessor();
             List<Trip> testData = this.GetTrips();
-            List<Trip> highestRatedTrips = tripProcecssor.GetHighestRatedTrips(testData);
-            Assert.AreEqual(testData[5].Destination, highestRatedTrips[0].Destination);
-			Assert.AreEqual(testData[5].Rating, highestRatedTrips[0].Rating);
+			List<Trip> expected = this.GetTrips();
+			List<Trip> highestRatedTrips = tripProcecssor.GetHighestRatedTrips(testData);
+            Assert.AreEqual(expected[5].Id, highestRatedTrips[0].Id);
+			Assert.AreEqual(expected[5].Rating, highestRatedTrips[0].Rating);
 		}
 
         [TestMethod]
@@ -31,10 +32,11 @@ namespace MyTripTrackerLibraryTest
         {
 			TripProcessor tripProcecssor = new TripProcessor();
 			List<Trip> testData = this.TopTrips();
+			List<Trip> expected = this.TopTrips();
 			List<Trip> recentTopTrips = tripProcecssor.GetMostRecentTrips(testData);
-            Assert.AreEqual(testData[5].Id, recentTopTrips[0].Id);
-			Assert.AreEqual(testData[4].Id, recentTopTrips[1].Id);
-			Assert.AreEqual(testData[3].Id, recentTopTrips[2].Id);
+            Assert.AreEqual(expected[5].Id, recentTopTrips[0].Id);
+			Assert.AreEqual(expected[4].Id, recentTopTrips[1].Id);
+			Assert.AreEqual(expected[3].Id, recentTopTrips[2].Id);
 		}
 
 
