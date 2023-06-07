@@ -70,20 +70,26 @@ namespace DatabaseLibrary.Storage
 		{
 			List<string> columns = new List<string> { "Id", "Destination", "Type", "Hotel", "Rating", "Timestamp" };
 			List<Trip> tripsNoLandmarks = new List<Trip>();
-			foreach (Dictionary<string, string> tripString in this.processList(columns, "Trip"))
+			foreach (Dictionary<string, string> tripString in this.processList(columns, "Trip", false, null))
 			{
-				Console.WriteLine("---------------");
-				Console.WriteLine(tripString["Type"]);
-				Console.WriteLine(tripString["Destination"]);
-
 				Trip trip = new Trip(int.Parse(tripString["Id"]), tripString["Destination"], tripString["Type"], tripString["Hotel"], int.Parse(tripString["Rating"]), long.Parse(tripString["Timestamp"]));
-				Console.WriteLine("....................");
-				Console.WriteLine(trip.Type);
-
 				tripsNoLandmarks.Add(trip);
 			}
 			return tripsNoLandmarks; 
 		}
+
+		public List<Trip> GetUserTrips(int userId)
+		{
+			List<string> columns = new List<string> { "Id", "Destination", "Type", "Hotel", "Rating", "Timestamp" };
+			List<Trip> tripsNoLandmarks = new List<Trip>();
+			foreach (Dictionary<string, string> tripString in this.processList(columns, "Trip", true, userId))
+			{
+				Trip trip = new Trip(int.Parse(tripString["Id"]), tripString["Destination"], tripString["Type"], tripString["Hotel"], int.Parse(tripString["Rating"]), long.Parse(tripString["Timestamp"]));
+				tripsNoLandmarks.Add(trip);
+			}
+			return tripsNoLandmarks;
+		}
+
 
 		public BusinessTrip GetBusinessTripBy(int? tripId)
 		{
@@ -102,7 +108,7 @@ namespace DatabaseLibrary.Storage
 			Dictionary<string, string> info;
 			var conn = DBconnection.GetConnection();
 			//check
-			string sql = this.CreateSelectQuery(columns, tableName);
+			string sql = this.CreateSelectQuery(columns, tableName, false, null);
 			char[] charsToTrim = { ';' };
 			sql = sql.Trim(charsToTrim);
 			sql += $"WHERE PersonalTrip.Id = {where};";
@@ -129,7 +135,7 @@ namespace DatabaseLibrary.Storage
 			Dictionary<string, string> info;
 			var conn = DBconnection.GetConnection();
 			//check
-			string sql = this.CreateSelectQuery(columns, tableName);
+			string sql = this.CreateSelectQuery(columns, tableName, false, null);
 			char[] charsToTrim = { ';' };
 			sql = sql.Trim(charsToTrim);
 			sql += $"WHERE BusinessTrip.Id = {where};";
@@ -210,7 +216,7 @@ namespace DatabaseLibrary.Storage
 		{
 			Dictionary<string, string> info;
 			var conn = DBconnection.GetConnection();
-			string sql = this.CreateSelectQuery(columns, tableName);
+			string sql = this.CreateSelectQuery(columns, tableName, false, null);
 			char[] charsToTrim = { ';' };
 			sql = sql.Trim(charsToTrim);
 			sql += $"WHERE Trip.Id = {where};";

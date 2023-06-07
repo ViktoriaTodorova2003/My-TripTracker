@@ -88,7 +88,7 @@ namespace DatabaseLibrary.Storage
 		{
 			List<User> users= new List<User>();
 			List<string> columns = new List<string> { "Id", "Name", "Email", "Password" };
-			foreach (Dictionary<string, string> userString in this.processList(columns, "User"))
+			foreach (Dictionary<string, string> userString in this.processList(columns, "User", false, null))
 			{
 				User user = new User(int.Parse(userString["Id"]), userString["Name"], userString["Email"], userString["Password"]);
 				users.Add(user);

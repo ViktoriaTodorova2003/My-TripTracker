@@ -81,11 +81,23 @@ namespace MyTripTrackerLibrary.Service
 			return trips;
 		}
 
-		public List<BusinessTrip> GetBusinessTrips()
+		public List<Trip> GetUserTrips(int userId)
+		{
+			trips.Clear();
+			TripRepository tripRepository = databaseManager.GetTripRepository();
+			foreach (Trip trip in tripRepository.GetUserTrips(userId))
+			{
+				trip.Landmarks = landmarkManager.GetTripLandmarks(trip.Id);
+				trips.Add(trip);
+			}
+			return trips;
+		}
+
+		public List<BusinessTrip> GetBusinessTrips(int userId)
 		{
 			List<BusinessTrip> allBusinessTrips = new List<BusinessTrip>();
 			TripRepository tripRepository = databaseManager.GetTripRepository();
-			foreach (Trip trip in this.GetTrips())
+			foreach (Trip trip in this.GetUserTrips(userId))
 			{
 				Console.WriteLine(trip.Type);
 				if (trip.Type == "bussines_trip")
@@ -106,11 +118,11 @@ namespace MyTripTrackerLibrary.Service
 			return allBusinessTrips;
 		}
 
-		public List<PersonalTrip> GetPersonalTrips()
+		public List<PersonalTrip> GetPersonalTrips(int userId)
 		{
 			List<PersonalTrip> allPersonalTrips = new List<PersonalTrip>();
 			TripRepository tripRepository = databaseManager.GetTripRepository();
-			foreach (Trip trip in this.GetTrips())
+			foreach (Trip trip in GetUserTrips(userId))
 			{
 				//Console.WriteLine(trip.Type);
 				if (trip.Type == "private_trip")

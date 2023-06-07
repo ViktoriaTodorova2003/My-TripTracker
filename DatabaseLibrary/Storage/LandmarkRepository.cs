@@ -32,7 +32,7 @@ namespace DatabaseLibrary.Storage
 		{
 			Dictionary<string, string> info;
 			var conn = DBconnection.GetConnection();
-			string sql = this.CreateSelectQuery(columns, tableName);
+			string sql = this.CreateSelectQuery(columns, tableName, false, null);
 			char[] charsToTrim = { ';' };
 			sql = sql.Trim(charsToTrim);
 			sql += $"WHERE Landmark.TripId = {where};";

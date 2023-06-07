@@ -59,11 +59,11 @@ namespace DatabaseLibrary.Storage
 
 		}
 
-		protected List<Dictionary<string, string>> processList(List<string> columns, string tableName)
+		protected List<Dictionary<string, string>> processList(List<string> columns, string tableName, bool tripByUser, int? userId)
 		{
 			Dictionary<string, string> info;
 			var conn = DBconnection.GetConnection();
-			string sql = this.CreateSelectQuery(columns, tableName);
+			string sql = this.CreateSelectQuery(columns, tableName, tripByUser, userId);
 			SqlCommand cmd = new SqlCommand(sql, conn);
 			conn.Open();
 			SqlDataReader dr = cmd.ExecuteReader();
@@ -161,7 +161,7 @@ namespace DatabaseLibrary.Storage
 			return null;
 		}
 
-		protected string CreateSelectQuery(List<string> columns, string tableName)
+		protected string CreateSelectQuery(List<string> columns, string tableName, bool tripsByUser, int? userId)
 		{
 			string sql = "SELECT ";
 			foreach (string column in columns)
@@ -173,12 +173,20 @@ namespace DatabaseLibrary.Storage
 			sql = sql.Trim(charsToTrim);
 			sql += $" FROM [{tableName}];";
 
+			if (tripsByUser) 
+			{
+				char[] charsToTrimNow = { ';'};
+				sql = sql.Trim(charsToTrimNow);
+
+				sql += $" WHERE UserId = {userId}";
+			}
+
 			return sql;
 		}
 
 		private string CreateGetQueary(List<string> columns, string tableName, string name, string value)
 		{
-			string sql = this.CreateSelectQuery(columns, tableName);
+			string sql = this.CreateSelectQuery(columns, tableName, false, null);
 			char[] charsToTrim = { ';' };
 			sql = sql.Trim(charsToTrim);
 			sql += $" WHERE {name} = @{name};";

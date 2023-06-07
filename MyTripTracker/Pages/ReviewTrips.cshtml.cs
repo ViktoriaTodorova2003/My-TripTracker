@@ -22,8 +22,8 @@ namespace MyTripTracker.Pages
 
         public void OnGet()
         {
-            this.businessTrips = this.tripManager.GetBusinessTrips();
-			this.personalTrips = this.tripManager.GetPersonalTrips();
+            this.businessTrips = this.tripManager.GetBusinessTrips(int.Parse(User.FindFirst("id").Value));
+			this.personalTrips = this.tripManager.GetPersonalTrips(int.Parse(User.FindFirst("id").Value));
 
 		}
     }
