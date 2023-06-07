@@ -102,7 +102,6 @@ namespace MyTripTrackerLibrary.Service
 		{
 			UserRepository userRepository = (UserRepository)databaseManager.GetUserRepository();
 			User user = userRepository.Get(email);
-			Console.WriteLine(user.Password);
 			if (user == null || !BCrypt.Net.BCrypt.Verify(password, user.Password))
 			{
 				return null;

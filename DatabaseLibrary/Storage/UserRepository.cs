@@ -99,7 +99,11 @@ namespace DatabaseLibrary.Storage
 		public User? Get(string email) 
 		{
 			List<string> columns = new List<string> { "Id", "Name", "Email", "Password" };
-			Dictionary<string, string> userDict = this.processGet("Email", email, columns, "User");
+			Dictionary<string, string>? userDict = this.processGet("Email", email, columns, "User");
+			if (userDict == null) 
+			{
+				return null;
+			}
 			return new User(int.Parse(userDict["Id"]), userDict["Name"], userDict["Email"], userDict["Password"]);
 
 		}

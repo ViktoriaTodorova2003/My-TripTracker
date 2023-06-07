@@ -25,7 +25,7 @@ namespace MyTripTracker.Pages
         }
         public IActionResult OnPost()
         {
-            User loggedinUser  = this.userManager.AuthenticateUser(this.User.Email, this.User.Password);
+            User? loggedinUser  = this.userManager.AuthenticateUser(this.User.Email, this.User.Password);
             if (loggedinUser != null)
             {
                 Console.WriteLine($"You have logged in as {User.Email}");
