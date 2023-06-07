@@ -4,38 +4,49 @@
 
 }
 
-<h2 id="title"> Here are all your amazing trips: </h2>
-
-<h5>Your Personal Trips</h5>
-<div class="all-trips">
-	@foreach (var trip in Model.personalTrips)
-	{
-		<a class="details-link" href="/ViewDetailsOfTrip?id=@trip.Id">
-		<div class="individual">
-			<p id="destination-title">@trip.Destination</p>
-			<p id="blacktext-hotel">Hotel: @trip.Hotel</p>
-			<p id="blacktext-rating">Rating: @trip.Rating/5 <a id="delete-trip-button" href="/DeleteTrip?id=@trip.Id">Delete trip</a></p>
-		</div>
-		</a>
-	}
-</div>
+@if (Model.personalTrips.Count != 0 || Model.businessTrips.Count != 0)
+{
+	<h2 id="title"> Here are all your amazing trips: </h2>
+}
+else 
+{
+	<h3> No trips were found</h3>
+}
 
 
+@if (Model.personalTrips.Count != 0)
+{
+	<h5>Your Personal Trips</h5>
+	<div class="all-trips">
+		@foreach (var trip in Model.personalTrips)
+		{
+			<a class="details-link" href="/ViewDetailsOfTrip?id=@trip.Id">
+			<div class="individual">
+				<p id="destination-title">@trip.Destination</p>
+				<p id="blacktext-hotel">Hotel: @trip.Hotel</p>
+				<p id="blacktext-rating">Rating: @trip.Rating/5 <a id="delete-trip-button" href="/DeleteTrip?id=@trip.Id">Delete trip</a></p>
+			</div>
+			</a>
+		}
+	</div>
+}
 
-<h5>Your Business Trips</h5>
-<div class="all-trips">
-	@foreach (var trip in Model.businessTrips)
-	{
-		<a class="details-link" href="/ViewDetailsOfTrip?id=@trip.Id">
-		<div class="individual">
-			<p id="destination-title">@trip.Destination</p>
-			<p id="blacktext-hotel" >Hotel: @trip.Hotel</p>
-			<p id="blacktext-rating" >Rating: @trip.Rating/5 <a id="delete-trip-button" href="/DeleteTrip?id=@trip.Id">Delete trip</a></p>			
-		</div>
-		</a>
-	}
-</div>
-
+@if (Model.businessTrips.Count != 0)
+{
+	<h5>Your Business Trips</h5>
+	<div class="all-trips">
+		@foreach (var trip in Model.businessTrips)
+		{
+			<a class="details-link" href="/ViewDetailsOfTrip?id=@trip.Id">
+			<div class="individual">
+				<p id="destination-title">@trip.Destination</p>
+				<p id="blacktext-hotel" >Hotel: @trip.Hotel</p>
+				<p id="blacktext-rating" >Rating: @trip.Rating/5 <a id="delete-trip-button" href="/DeleteTrip?id=@trip.Id">Delete trip</a></p>			
+			</div>
+			</a>
+		}
+	</div>
+}
 
  @*@foreach(var trip in Model.trips)
  {

@@ -3,17 +3,25 @@
 @{
 }
 
-<h2 id="title">Check out your favourite trips: </h2>
 
-<div class="highest-rated-trips">
-	@foreach(var trip in Model.highestRatedTrips)
-	{
+@if (Model.highestRatedTrips.Count > 0)
+{
+	<h2 id="title">Check out your favourite trips: </h2>
 
-		<div class="individual-trip">
-			<p class="highest-rating">Rating: @trip.Rating</p>
-			<p>@trip.Destination</p>	
-			<p>Hotel: @trip.Hotel</p>
-			@*Add landmarks*@
-		</div>
-	}
-</div>
+	<div class="highest-rated-trips">
+
+		@foreach (var trip in Model.highestRatedTrips)
+		{
+
+				<div class="individual-trip">
+					<p class="highest-rating">Rating: @trip.Rating</p>
+					<p>@trip.Destination</p>	
+					<p>Hotel: @trip.Hotel</p>
+				</div>
+		}
+	</div>
+} 
+else
+{
+	<h3>No trips were found</h3>
+}

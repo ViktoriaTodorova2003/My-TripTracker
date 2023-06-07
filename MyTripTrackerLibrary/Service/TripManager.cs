@@ -149,10 +149,15 @@ namespace MyTripTrackerLibrary.Service
 			tripRepository.Delete(id);
 		}
 
-		public List<Trip> TopThreeRecentTrips(int userId)
+		public List<Trip>? TopThreeRecentTrips(int userId)
 		{
-			List<Trip> topRatedTrips = tripProcessor.GetHighestRatedTrips(this.GetUserTrips(userId));
-			List<Trip> topThreeRecentTrips = tripProcessor.GetMostRecentTrips(topRatedTrips);
+			List<Trip> userTrips = this.GetUserTrips(userId);
+			if ( userTrips.Count == 0)
+			{
+				return null;
+			}
+			List<Trip>? topRatedTrips = tripProcessor.GetHighestRatedTrips(userTrips);
+			List<Trip>? topThreeRecentTrips = tripProcessor.GetMostRecentTrips(topRatedTrips);
 			return topThreeRecentTrips;
 		}
 
