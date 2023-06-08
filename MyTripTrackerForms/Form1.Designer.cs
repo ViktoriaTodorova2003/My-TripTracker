@@ -33,6 +33,7 @@
 			this.btnViewUsers = new System.Windows.Forms.Button();
 			this.btnAddUser = new System.Windows.Forms.Button();
 			this.panel1 = new System.Windows.Forms.Panel();
+			this.btnViewTrips = new System.Windows.Forms.Button();
 			this.panel2.SuspendLayout();
 			this.SuspendLayout();
 			// 
@@ -47,6 +48,7 @@
 			// panel2
 			// 
 			this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(42)))), ((int)(((byte)(42)))), ((int)(((byte)(42)))));
+			this.panel2.Controls.Add(this.btnViewTrips);
 			this.panel2.Controls.Add(this.btnViewUsers);
 			this.panel2.Controls.Add(this.btnAddUser);
 			this.panel2.Location = new System.Drawing.Point(-1, 57);
@@ -86,6 +88,18 @@
 			this.panel1.Size = new System.Drawing.Size(630, 395);
 			this.panel1.TabIndex = 2;
 			// 
+			// btnViewTrips
+			// 
+			this.btnViewTrips.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(42)))), ((int)(((byte)(42)))), ((int)(((byte)(42)))));
+			this.btnViewTrips.ForeColor = System.Drawing.Color.White;
+			this.btnViewTrips.Location = new System.Drawing.Point(-2, 97);
+			this.btnViewTrips.Name = "btnViewTrips";
+			this.btnViewTrips.Size = new System.Drawing.Size(177, 53);
+			this.btnViewTrips.TabIndex = 2;
+			this.btnViewTrips.Text = "View Trips";
+			this.btnViewTrips.UseVisualStyleBackColor = false;
+			this.btnViewTrips.Click += new System.EventHandler(this.button1_Click);
+			// 
 			// AdminMain
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
@@ -108,5 +122,6 @@
 		private Button btnAddUser;
 		private Panel panel1;
 		private Button btnViewUsers;
+		private Button btnViewTrips;
 	}
 }

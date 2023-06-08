@@ -93,6 +93,17 @@ namespace MyTripTrackerLibrary.Service
 			return trips;
 		}
 
+		public List<Trip> GetUserTripsNoLandmarks(int userId)
+		{
+			trips.Clear();
+			TripRepository tripRepository = databaseManager.GetTripRepository();
+			foreach (Trip trip in tripRepository.GetUserTrips(userId))
+			{
+				trips.Add(trip);
+			}
+			return trips;
+		}
+
 		public List<BusinessTrip> GetBusinessTrips(int userId)
 		{
 			List<BusinessTrip> allBusinessTrips = new List<BusinessTrip>();
